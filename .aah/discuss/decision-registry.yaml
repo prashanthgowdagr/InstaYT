@@ -3,7 +3,8 @@ project: InstaYT
 complexity: prod
 archetype: ai-applications
 domain_ids: []
-archetypes: []
+archetypes:
+- ai-applications
 started_at: '2026-09-01'
 pre_resolved:
 - slug_id: custom-ui-required
@@ -20,13 +21,390 @@ pre_resolved:
   activates: []
   notes: 'source-detail: knowledge/project-brief.md · OAuth refresh tokens, temporary
     video files, and upload history all require durable storage'
-decisions: []
+decisions:
+- slug_id: cloud-vs-local
+  area: Deployment
+  question: Where will this system run?
+  options_presented:
+  - cloud
+  - local
+  options_eliminated: []
+  response: local
+  response_type: single-select
+  source: user
+  activates: []
+  notes: User wants personal local tool on their own machine — no cloud hosting, no
+    cloud cost
+- slug_id: compliance-regimes
+  area: Compliance
+  question: Which compliance regimes apply?
+  options_presented:
+  - none
+  - gdpr
+  - soc2
+  - hipaa
+  options_eliminated: []
+  response: none
+  response_type: multi-select
+  source: user
+  activates: []
+  notes: Personal-use tool, no regulated data
+- slug_id: docker-installed
+  area: Tooling
+  question: Do you have Docker installed?
+  options_presented:
+  - 'yes'
+  - 'no'
+  options_eliminated: []
+  response: 'yes'
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Docker available on dev machine
+- slug_id: business-domain
+  area: Domain & Archetype
+  question: Which business domain(s) does this project target?
+  options_presented: []
+  options_eliminated: []
+  response: none
+  response_type: free-text
+  source: user
+  activates: []
+  notes: No matching harness domain brief — InstaYT is a content-creator tool outside
+    the financial-services taxonomy
+- slug_id: technical-archetype
+  area: Domain & Archetype
+  question: Which technical archetype(s) apply?
+  options_presented:
+  - ai-applications
+  - none
+  options_eliminated:
+  - aws-native-services
+  - ai-infra-platforms
+  response: ai-applications
+  response_type: multi-select
+  source: user
+  activates: []
+  notes: confirmed ai-applications — LLM-powered metadata generation (descriptions,
+    hashtags, keywords) is core to the app
+- slug_id: upload-flow-type
+  area: Business Problem & Outcomes
+  question: When should the YouTube upload fire?
+  options_presented:
+  - user-confirms
+  - auto-upload
+  options_eliminated: []
+  response: user-confirms
+  response_type: single-select
+  source: user
+  activates: []
+  notes: User wants to review and edit AI-generated metadata before confirming upload
+    — aligns with ai-applications HitL pattern
+- slug_id: processing-scope
+  area: Business Problem & Outcomes
+  question: How many videos should the app handle at once?
+  options_presented:
+  - single
+  - batch
+  options_eliminated: []
+  response: single
+  response_type: single-select
+  source: user
+  activates: []
+  notes: One video at a time — keeps UX and queue management simple for personal use
+- slug_id: ingestion-input-methods
+  area: Instagram Ingestion & Video Processing
+  question: What input methods should the app support?
+  options_presented:
+  - both-url-and-upload
+  - url-only
+  - upload-only
+  options_eliminated: []
+  response: both-url-and-upload
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Both URL paste and direct file upload supported
+- slug_id: watermark-handling
+  area: Instagram Ingestion & Video Processing
+  question: How should Instagram watermarks be handled?
+  options_presented:
+  - keep-as-is
+  - remove-with-crop
+  - user-toggle
+  options_eliminated: []
+  response: keep-as-is
+  response_type: single-select
+  source: user
+  activates: []
+  notes: No watermark removal — simpler implementation, avoids legal risk
+- slug_id: video-duration-handling
+  area: Instagram Ingestion & Video Processing
+  question: If source video > 60 seconds, what happens?
+  options_presented:
+  - auto-trim-first-60s
+  - reject-too-long
+  - user-trim-ui
+  options_eliminated: []
+  response: user-trim-ui
+  response_type: single-select
+  source: user
+  activates: []
+  notes: UI trim control — user picks start/end for the 60s segment to keep
+- slug_id: video-crop-strategy
+  area: Instagram Ingestion & Video Processing
+  question: How to handle non-9:16 aspect ratios?
+  options_presented:
+  - auto-center-crop
+  - letterbox-blurred-background
+  - black-padding
+  options_eliminated: []
+  response: letterbox-blurred-background
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Blurred background pillarbox — popular YouTube Shorts aesthetic
+- slug_id: llm-provider
+  area: AI Metadata Generation
+  question: Which LLM provider for metadata generation?
+  options_presented:
+  - openai-gpt4o
+  - google-gemini
+  - anthropic-claude
+  - local-ollama
+  options_eliminated:
+  - openai-gpt4o
+  - anthropic-claude
+  - local-ollama
+  response: google-gemini
+  response_type: single-select
+  source: user
+  activates: []
+  notes: 'Google Gemini free tier only — Google AI Studio API (no Vertex AI, no paid
+    tier). User constraint: strictly no paid LLM API. Native video understanding is
+    a bonus.'
+- slug_id: niche-detection-method
+  area: AI Metadata Generation
+  question: How should the AI detect the video niche/topic?
+  options_presented:
+  - ai-frames-only
+  - user-hint-only
+  - both-ai-plus-user-override
+  options_eliminated: []
+  response: both-ai-plus-user-override
+  response_type: single-select
+  source: user
+  activates: []
+  notes: AI analyses frames to auto-detect niche and pre-fills field; user can edit
+    before metadata generation
+- slug_id: metadata-outputs
+  area: AI Metadata Generation
+  question: What metadata should the AI generate?
+  options_presented:
+  - title-description
+  - hashtags
+  - keywords-tags
+  - category
+  options_eliminated: []
+  response:
+  - title-description
+  - hashtags
+  - keywords-tags
+  - category
+  response_type: multi-select
+  source: user
+  activates: []
+  notes: 'All metadata outputs required: title, description, hashtags, keywords/tags,
+    category — user explicitly wants everything needed to make the video trend'
+- slug_id: ai-failure-fallback
+  area: AI Metadata Generation
+  question: If Gemini API fails, what happens?
+  options_presented:
+  - empty-fields-manual
+  - block-retry
+  - template-fallback
+  options_eliminated: []
+  response: empty-fields-manual
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Show empty metadata form on AI failure — user fills in manually before uploading
+- slug_id: youtube-oauth-flow
+  area: YouTube Upload & OAuth
+  question: How to authenticate with Google/YouTube?
+  options_presented:
+  - oauth2-browser
+  - service-account
+  options_eliminated: []
+  response: oauth2-browser
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Standard OAuth 2.0 browser login — one-time browser consent, refresh token
+    stored locally for subsequent sessions
+- slug_id: upload-retry-strategy
+  area: YouTube Upload & OAuth
+  question: If YouTube upload fails, what happens?
+  options_presented:
+  - auto-retry-then-error
+  - notify-manual-retry
+  - background-queue-retry
+  options_eliminated: []
+  response: notify-manual-retry
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Immediate failure notification with manual retry button — user controls when
+    to retry
+- slug_id: local-db-choice
+  area: Data & State Architecture
+  question: Where to store persistent data?
+  options_presented:
+  - sqlite
+  - json-files
+  - in-memory-only
+  options_eliminated: []
+  response: sqlite
+  response_type: single-select
+  source: user
+  activates: []
+  notes: SQLite — single .db file for upload history and app settings, no server needed
+- slug_id: oauth-token-storage
+  area: Data & State Architecture
+  question: How to store the Google OAuth refresh token?
+  options_presented:
+  - encrypted-file
+  - os-credential-store
+  - plain-json
+  options_eliminated: []
+  response: encrypted-file
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Encrypted token file in app data folder — more secure than plain text; avoids
+    OS keyring complexity
+- slug_id: ui-component-library
+  area: UI/UX & Accessibility
+  question: React UI component library?
+  options_presented:
+  - tailwind-shadcn
+  - ant-design
+  - tailwind-only
+  options_eliminated: []
+  response: tailwind-shadcn
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Tailwind CSS + shadcn/ui — fast to build, accessible components, no bundle
+    bloat
+- slug_id: upload-history-ui
+  area: UI/UX & Accessibility
+  question: Should the app show upload history?
+  options_presented:
+  - yes-with-dashboard
+  - no-session-only
+  options_eliminated: []
+  response: yes-with-dashboard
+  response_type: single-select
+  source: user
+  activates: []
+  notes: 'History dashboard showing each upload: title, date, status, YouTube link'
+- slug_id: api-key-storage
+  area: Security & Secrets
+  question: How to store the Gemini API key?
+  options_presented:
+  - env-file
+  - os-credential-store
+  - app-settings-encrypted
+  options_eliminated: []
+  response: app-settings-encrypted
+  response_type: single-select
+  source: user
+  activates: []
+  notes: User pastes key into app settings UI; app encrypts and stores in SQLite —
+    no .env file needed
+- slug_id: instagram-access-scope
+  area: Security & Secrets
+  question: Private Instagram Reels support?
+  options_presented:
+  - public-only
+  - private-via-cookie
+  options_eliminated: []
+  response: public-only
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Public reels only — no Instagram login or cookie handling required
+- slug_id: dev-run-approach
+  area: Dev Setup, Quality & Ops
+  question: How to run the app locally?
+  options_presented:
+  - docker-compose
+  - bare-python-npm
+  options_eliminated: []
+  response: docker-compose
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Docker Compose — single command starts FastAPI backend + React frontend +
+    SQLite; reproducible and isolated
+- slug_id: ffmpeg-dependency
+  area: Dev Setup, Quality & Ops
+  question: How to handle FFmpeg dependency?
+  options_presented:
+  - bundled-in-docker
+  - require-host-install
+  options_eliminated: []
+  response: bundled-in-docker
+  response_type: single-select
+  source: user
+  activates: []
+  notes: FFmpeg bundled inside Docker image — no host install needed; automatic when
+    using Docker Compose
+- slug_id: encryption-key-management
+  area: Security & Secrets
+  question: Where to store the encryption key for secrets?
+  options_presented:
+  - machine-derived
+  - user-master-password
+  - os-credential-manager
+  options_eliminated: []
+  response: machine-derived
+  response_type: single-select
+  source: user
+  activates: []
+  notes: Key derived from machine-specific data (hardware ID + salt) — no user friction,
+    not portable across machines
+  emergent: true
 deferred_ideas: []
 constraint_audit:
-  passed: null
+  passed: true
+  ran_at: '2026-09-01'
+  checks:
+    A_mandatory_coverage:
+      result: pass
+      detail: clean
+    B_forbidden_options:
+      result: pass
+      detail: clean
+    C_whitelist:
+      result: pass
+      detail: clean
+    D_service_scope:
+      result: pass
+      detail: clean
+    E_mandated_options:
+      result: pass
+      detail: clean
+    F_provenance:
+      result: pass
+      detail: clean
   violations: []
+  flags: []
+  warnings: []
 active_references:
   computed_at: '2026-09-01'
   guidance_references: []
   domain_brief_paths: []
-  archetype_playbook_paths: []
+  archetype_playbook_paths:
+  - build-playbooks/ai-applications/build-playbook.yaml
