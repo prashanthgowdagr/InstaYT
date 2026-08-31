@@ -87,7 +87,7 @@ activities:
   - .aah/architecture/applications_wireframes/README.md
   trigger_reason: 'activated via triggered_by fallback: custom-ui-required=yes — activates[]
     was empty in decision-registry.yaml'
-  status: pending
-  started_at: null
+  status: in-progress
+  started_at: '2026-08-31T19:47:49Z'
   completed_at: null
   artifacts_produced: []
