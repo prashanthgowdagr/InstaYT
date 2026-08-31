@@ -1,0 +1,11 @@
+version: 1
+project_id: "InstaYT"
+last_updated: "2026-08-31T18:55:17Z"
+last_updated_after_feature: null
+tech_patterns: []
+integrations: []
+project_knowledge: []
+consumption_views:
+  quick_context: ""
+  style_guide: ""
+  known_concerns: ""
