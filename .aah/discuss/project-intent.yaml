@@ -1,0 +1,43 @@
+raw_statement: >
+  A full-stack app where the user pastes an Instagram Reels URL or uploads a video
+  directly. The app converts and adjusts the video to YouTube Shorts format (vertical
+  9:16, ≤60s), generates niche-relevant and trending descriptions, hashtags, and
+  keywords matched to the video content using AI, and uploads the result to the user's
+  connected personal Google/YouTube account as a YouTube Short.
+
+target_areas:
+  - video-ingestion          # paste IG reel URL or upload raw video file
+  - video-processing         # FFmpeg-based conversion to YT Shorts spec (9:16, ≤60s, resolution/bitrate)
+  - ai-metadata-generation   # LLM-generated trending descriptions, hashtags, keywords per video niche
+  - youtube-upload           # YouTube Data API v3 — publish as Short to user's channel
+  - google-oauth-auth        # Google OAuth 2.0 to connect user's personal YouTube account
+  - frontend-ui              # React UI — URL paste, file upload, metadata preview, upload status
+  - backend-api              # Python (FastAPI) — orchestrates ingestion, processing, AI, upload
+
+constraints:
+  - single-user personal use (no multi-tenancy required)
+  - output must conform to YouTube Shorts spec (vertical 9:16, ≤60 seconds)
+  - Google OAuth 2.0 required for YouTube upload
+  - Instagram content access via URL download (yt-dlp or equivalent) — no official IG API
+
+integration_surface:
+  count: 2
+  systems:
+    - name: YouTube Data API v3
+      auth: Google OAuth 2.0
+      purpose: upload video, set title/description/tags/category as Short
+    - name: Instagram Reels (via yt-dlp)
+      auth: none (public URLs) or session cookie (private)
+      purpose: download source video from IG reel URL
+
+process_flow:
+  - User pastes IG reel URL or uploads video file via React frontend
+  - Backend downloads/receives video → validates duration/format
+  - FFmpeg converts to 9:16 vertical crop, trims to ≤60s, normalises resolution/bitrate
+  - LLM analyses video (frame samples or user-supplied niche hint) → generates description, hashtags, keywords
+  - User previews generated metadata → can edit before uploading
+  - Backend uses YouTube Data API v3 to upload as Short to connected Google account
+  - User sees upload status / YouTube video link on completion
+
+end_users:
+  - Single personal user (the app owner) managing their own YouTube channel

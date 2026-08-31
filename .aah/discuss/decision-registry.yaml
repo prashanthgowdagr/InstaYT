@@ -1,0 +1,32 @@
+schema_version: '1.0'
+project: InstaYT
+complexity: prod
+archetype: ai-applications
+domain_ids: []
+archetypes: []
+started_at: '2026-09-01'
+pre_resolved:
+- slug_id: custom-ui-required
+  value: 'yes'
+  source: inferred
+  locked: true
+  activates: []
+  notes: 'source-detail: knowledge/project-brief.md · React frontend explicitly chosen
+    in stack; UI is primary user surface for paste/upload/preview/status'
+- slug_id: data-storage-present
+  value: 'yes'
+  source: inferred
+  locked: true
+  activates: []
+  notes: 'source-detail: knowledge/project-brief.md · OAuth refresh tokens, temporary
+    video files, and upload history all require durable storage'
+decisions: []
+deferred_ideas: []
+constraint_audit:
+  passed: null
+  violations: []
+active_references:
+  computed_at: '2026-09-01'
+  guidance_references: []
+  domain_brief_paths: []
+  archetype_playbook_paths: []
