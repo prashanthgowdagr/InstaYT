@@ -1,17 +1,17 @@
 {
-  "total_all_tokens": 12910592,
-  "total_io_tokens": 91310,
-  "total_cache_tokens": 12819282,
-  "total_input_tokens": 231,
-  "total_output_tokens": 91079,
-  "total_cache_read_tokens": 12508164,
-  "total_cache_creation_tokens": 311118,
-  "session_count": 1,
-  "updated_at": "2026-08-31T19:40:29.707639+00:00",
+  "total_all_tokens": 13142357,
+  "total_io_tokens": 92071,
+  "total_cache_tokens": 13050286,
+  "total_input_tokens": 243,
+  "total_output_tokens": 91828,
+  "total_cache_read_tokens": 12678676,
+  "total_cache_creation_tokens": 371610,
+  "session_count": 2,
+  "updated_at": "2026-08-31T19:41:58.666662+00:00",
   "sessions": [
     {
       "session_id": "2fb6c847-e394-45db-b79b-d35d59b40176",
-      "timestamp": "2026-08-31T19:40:29.707639+00:00",
+      "timestamp": "2026-08-31T19:41:28.986131+00:00",
       "input_tokens": 231,
       "output_tokens": 91079,
       "cache_read_input_tokens": 12508164,
@@ -41,19 +41,43 @@
           "total_all_tokens": 11390598
         }
       }
+    },
+    {
+      "session_id": "12d5219e-a521-4b9a-98ba-b7f9ee5ad927",
+      "timestamp": "2026-08-31T19:41:58.666662+00:00",
+      "input_tokens": 12,
+      "output_tokens": 749,
+      "cache_read_input_tokens": 170512,
+      "cache_creation_input_tokens": 60492,
+      "total_io_tokens": 761,
+      "total_cache_tokens": 231004,
+      "total_all_tokens": 231765,
+      "main_thread_tokens": 231765,
+      "subagent_tokens": 0,
+      "by_phase": {
+        "architecture": {
+          "input_tokens": 12,
+          "output_tokens": 749,
+          "cache_read_input_tokens": 170512,
+          "cache_creation_input_tokens": 60492,
+          "total_io_tokens": 761,
+          "total_cache_tokens": 231004,
+          "total_all_tokens": 231765
+        }
+      }
     }
   ],
   "models": [
     {
       "model": "claude-sonnet-4-6",
-      "sessions": 1,
-      "input_tokens": 231,
-      "output_tokens": 91079,
-      "cache_read_input_tokens": 12508164,
-      "cache_creation_input_tokens": 311118,
-      "total_io_tokens": 91310,
-      "total_cache_tokens": 12819282,
-      "total_all_tokens": 12910592
+      "sessions": 2,
+      "input_tokens": 243,
+      "output_tokens": 91828,
+      "cache_read_input_tokens": 12678676,
+      "cache_creation_input_tokens": 371610,
+      "total_io_tokens": 92071,
+      "total_cache_tokens": 13050286,
+      "total_all_tokens": 13142357
     }
   ]
 }
