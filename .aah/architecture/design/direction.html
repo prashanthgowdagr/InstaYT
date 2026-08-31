@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direction B — The Split</title>
+<style>
+  :root {
+    --ink: #080D08;
+    --surface: #0E170E;
+    --card: #162416;
+    --accent: #22C55E;
+    --accent-bright: #86EFAC;
+    --accent-glow: rgba(34,197,94,0.2);
+    --text: #ECFCE5;
+    --text-muted: #6EE7B7;
+    --text-dim: #4B6F5A;
+    --border: #1A3020;
+    --border-strong: #22C55E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ink); color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* [F] TopNav — wide rail, left-aligned brand */
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 52px; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-logo { font-size: 17px; font-weight: 800; letter-spacing: -0.5px; }
+  .topnav-logo span { color: var(--accent); }
+  .topnav-links { display: flex; gap: 8px; }
+  .topnav-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px; transition: background .15s, color .15s;
+  }
+  .topnav-links a:hover { background: var(--card); color: var(--text); }
+  .tag-badge { font-size: 10px; color: var(--accent); background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); border-radius: 4px; padding: 2px 6px; font-weight: 700; letter-spacing: .5px; }
+  .region-tag { font-size: 10px; color: var(--accent); background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); border-radius: 4px; padding: 2px 6px; font-weight: 700; letter-spacing: .4px; }
+
+  /* [E] Stepper — full-width top bar */
+  .stepper-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 40px; }
+  .stepper { display: flex; align-items: stretch; height: 48px; }
+  .step {
+    display: flex; align-items: center; gap: 10px; padding: 0 24px;
+    border-right: 1px solid var(--border); font-size: 13px; font-weight: 500;
+    color: var(--text-dim); position: relative; cursor: default;
+  }
+  .step:last-child { border-right: none; }
+  .step.active { color: var(--text); background: var(--card); }
+  .step.active::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--text-dim);
+  }
+  .step.active .step-num { background: var(--accent); color: #071A0D; }
+
+  /* Main — two-column split */
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .page-title-row { padding: 36px 40px 0; }
+  .page-title { font-size: 26px; font-weight: 800; letter-spacing: -0.8px; }
+  .page-sub { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+  .split-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border); margin: 32px 40px 0; border-radius: 14px; overflow: hidden;
+    flex: 1;
+  }
+  .split-panel { background: var(--card); padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .split-panel-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); display: flex; justify-content: space-between; align-items: center;
+  }
+  .split-panel-title { font-size: 20px; font-weight: 700; }
+  .split-panel-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* [A] ★ URL panel */
+  .url-input {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 13px 16px; font-size: 14px; color: var(--text); outline: none; width: 100%;
+    transition: border-color .2s;
+  }
+  .url-input::placeholder { color: var(--text-dim); }
+  .url-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .btn-primary {
+    background: var(--accent); color: #071A0D; font-weight: 800; font-size: 14px;
+    border: none; border-radius: 8px; padding: 13px 0; cursor: pointer; width: 100%;
+    letter-spacing: .3px; transition: background .15s;
+  }
+  .btn-primary:hover { background: #16A34A; }
+
+  /* [C] Upload panel */
+  @keyframes dash-spin {
+    to { stroke-dashoffset: -20; }
+  }
+  .upload-zone {
+    flex: 1; border: 2px dashed var(--border); border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 32px 20px; cursor: pointer; transition: border-color .2s, background .2s;
+    min-height: 180px;
+  }
+  .upload-zone:hover { border-color: var(--accent); background: rgba(34,197,94,.04); }
+  .upload-arrow { font-size: 40px; opacity: .5; }
+  .upload-label { font-size: 15px; font-weight: 600; }
+  .upload-sub { font-size: 13px; color: var(--text-muted); text-align: center; }
+  .upload-sub span { color: var(--accent); font-weight: 600; cursor: pointer; }
+  .upload-formats { font-size: 12px; color: var(--text-dim); }
+  .btn-secondary {
+    background: transparent; color: var(--accent); font-weight: 700; font-size: 13px;
+    border: 1.5px solid var(--accent); border-radius: 8px; padding: 11px 24px; cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-secondary:hover { background: rgba(34,197,94,.08); }
+
+  /* [D] Status bar */
+  .status-row {
+    display: flex; align-items: center; gap: 12px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px;
+    margin: 0 40px 24px; opacity: .45;
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
+  .status-text { font-size: 14px; color: var(--text-dim); flex: 1; }
+  .status-meta { font-size: 11px; color: var(--text-dim); }
+
+  /* Legend */
+  .legend {
+    margin: 24px 40px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .legend-header { background: var(--surface); padding: 10px 16px; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: .8px; text-transform: uppercase; }
+  .legend-row { display: flex; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--border); font-size: 12px; align-items: baseline; }
+  .legend-tag { min-width: 28px; font-weight: 700; color: var(--accent); }
+  .legend-role { min-width: 90px; color: var(--text); font-weight: 500; }
+  .legend-detail { color: var(--text-muted); }
+  .viewport-note { font-size: 11px; color: var(--text-dim); text-align: center; padding: 16px 0 24px; letter-spacing: .4px; }
+
+  .direction-badge {
+    position: fixed; bottom: 16px; right: 16px;
+    background: var(--accent); color: #071A0D; font-size: 12px; font-weight: 800;
+    padding: 8px 16px; border-radius: 999px; box-shadow: 0 4px 16px rgba(34,197,94,.4);
+    letter-spacing: .4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- [F] TopNav -->
+<nav class="topnav">
+  <div class="topnav-logo">Insta<span>YT</span> <span class="tag-badge">[F]</span></div>
+  <div class="topnav-links">
+    <a href="#">History</a>
+    <a href="#">Settings</a>
+  </div>
+</nav>
+
+<!-- [E] Stepper -->
+<div class="stepper-wrap">
+  <div class="stepper">
+    <div class="step active"><div class="step-num">1</div>Ingest</div>
+    <div class="step"><div class="step-num">2</div>Process</div>
+    <div class="step"><div class="step-num">3</div>Metadata</div>
+    <div class="step"><div class="step-num">4</div>Upload</div>
+    <div style="display:flex;align-items:center;padding:0 16px;margin-left:auto"><span class="tag-badge">[E]</span></div>
+  </div>
+</div>
+
+<!-- Page title -->
+<div class="main">
+  <div class="page-title-row">
+    <div class="page-title">Add a video</div>
+    <div class="page-sub">Paste a public Instagram Reel link, or upload a video file directly.</div>
+  </div>
+
+  <!-- [A] + [C] Split grid -->
+  <div class="split-grid">
+
+    <!-- Left: URL paste -->
+    <div class="split-panel">
+      <div class="split-panel-label">
+        <span>★ Option 1 — Instagram Reel URL</span>
+        <span class="region-tag">[A] hero</span>
+      </div>
+      <div class="split-panel-title">Paste a Reel link</div>
+      <div class="split-panel-desc">InstaYT downloads the video automatically via yt-dlp. Only public reels are supported — no Instagram login needed.</div>
+      <input class="url-input" type="text" placeholder="https://www.instagram.com/reel/…" />
+      <button class="btn-primary">Download Reel</button>
+    </div>
+
+    <!-- Right: File upload -->
+    <div class="split-panel">
+      <div class="split-panel-label">
+        <span>Option 2 — Local file</span>
+        <span class="region-tag">[C]</span>
+      </div>
+      <div class="split-panel-title">Upload a video file</div>
+      <div class="split-panel-desc">Already have the video? Drag it here or browse to select. Any vertical video works — not just Instagram content.</div>
+      <div class="upload-zone">
+        <div class="upload-arrow">⬆</div>
+        <div class="upload-label">Drag &amp; drop your video</div>
+        <div class="upload-sub">or <span>click to browse</span></div>
+        <div class="upload-formats">MP4, MOV, AVI · max 500 MB</div>
+      </div>
+      <button class="btn-secondary">Browse Files</button>
+    </div>
+
+  </div>
+
+  <!-- [D] Status row -->
+  <div class="status-row" style="margin-top:20px">
+    <div class="status-dot"></div>
+    <div class="status-text">No video loaded yet — waiting for input</div>
+    <div class="status-meta">State: idle</div>
+    <span class="region-tag">[D]</span>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-header">Region Legend</div>
+    <div class="legend-row"><span class="legend-tag">[F]</span><span class="legend-role">TopNav</span><span class="legend-detail">Logo + nav links. No backend call. States: —</span></div>
+    <div class="legend-row"><span class="legend-tag">[E]</span><span class="legend-role">Stepper</span><span class="legend-detail">4-step progress (tab-style). No backend call. States: active, future, complete.</span></div>
+    <div class="legend-row"><span class="legend-tag">[A] ★</span><span class="legend-role">URL Input</span><span class="legend-detail">data: POST /api/ingest/url. States: empty, filled, submitting, error.</span></div>
+    <div class="legend-row"><span class="legend-tag">[C]</span><span class="legend-role">Upload Zone</span><span class="legend-detail">data: POST /api/ingest/upload. States: idle, drag-over, uploading, error.</span></div>
+    <div class="legend-row"><span class="legend-tag">[D]</span><span class="legend-role">Status</span><span class="legend-detail">data: GET /api/ingest/{id}/status. States: hidden, downloading, validating, ready, error.</span></div>
+  </div>
+  <div class="viewport-note">viewport: desktop-first (1280px min)</div>
+</div>
+
+<div class="direction-badge">Direction B — "The Split"</div>
+</body>
+</html>

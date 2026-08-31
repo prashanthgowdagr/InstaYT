@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 — Ingest (entry) | InstaYT</title>
+<style>
+/* Chrome tokens (Direction B — The Split) */
+:root {
+  --ch-ink: #080D08; --ch-surface: #0E170E; --ch-card: #162416;
+  --ch-accent: #22C55E; --ch-accent-bright: #86EFAC;
+  --ch-text: #ECFCE5; --ch-muted: #6EE7B7; --ch-dim: #4B6F5A;
+  --ch-border: #1A3020; --ch-glow: rgba(34,197,94,0.2);
+  /* Canvas tokens (neutral grayscale) */
+  --cv-bg: #1C1C1E; --cv-surface: #242428; --cv-card: #2D2D30;
+  --cv-border: #3A3A3E; --cv-text: #E5E5E7; --cv-muted: #8E8E93; --cv-dim: #48484A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ch-ink);color:var(--ch-text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+
+/* Chrome */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:52px;background:var(--ch-surface);border-bottom:1px solid var(--ch-border)}
+.topnav-logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.topnav-logo em{color:var(--ch-accent);font-style:normal}
+.topnav-links{display:flex;gap:8px}
+.topnav-links a{color:var(--ch-muted);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.topnav-links a:hover{background:var(--ch-card);color:var(--ch-text)}
+.tag-c{font-size:10px;color:var(--ch-accent);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:.4px}
+
+.stepper-wrap{background:var(--ch-surface);border-bottom:1px solid var(--ch-border);padding:0 40px}
+.stepper{display:flex;align-items:stretch;height:48px}
+.step{display:flex;align-items:center;gap:10px;padding:0 24px;border-right:1px solid var(--ch-border);font-size:13px;font-weight:500;color:var(--ch-dim);position:relative}
+.step:last-child{border-right:none}
+.step.active{color:var(--ch-text);background:var(--ch-card)}
+.step.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ch-accent)}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--ch-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ch-dim)}
+.step.active .step-n{background:var(--ch-accent);color:#071A0D}
+
+/* Canvas */
+.page-title-row{padding:32px 40px 0;background:var(--cv-bg)}
+.page-title{font-size:22px;font-weight:700;color:var(--cv-text);letter-spacing:-.5px}
+.page-sub{font-size:13px;color:var(--cv-muted);margin-top:4px}
+
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--cv-border);margin:24px 40px 0;border-radius:12px;overflow:hidden;flex:1}
+.panel{background:var(--cv-card);padding:28px;display:flex;flex-direction:column;gap:16px}
+.panel-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--cv-muted);display:flex;justify-content:space-between;align-items:center}
+.panel-title{font-size:18px;font-weight:700;color:var(--cv-text)}
+.panel-desc{font-size:13px;color:var(--cv-muted);line-height:1.5}
+
+.cv-input{background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--cv-text);outline:none;width:100%}
+.cv-input::placeholder{color:var(--cv-dim)}
+.cv-btn{background:var(--cv-dim);color:var(--cv-text);font-weight:700;font-size:14px;border:none;border-radius:8px;padding:13px 0;cursor:pointer;width:100%;opacity:.7}
+.cv-btn-outline{background:transparent;color:var(--cv-muted);font-weight:600;font-size:13px;border:1.5px solid var(--cv-border);border-radius:8px;padding:11px 0;cursor:pointer;width:100%}
+
+.upload-zone{flex:1;border:2px dashed var(--cv-border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 16px;min-height:160px;cursor:pointer;background:var(--cv-surface)}
+.upload-icon{font-size:28px;opacity:.4;color:var(--cv-muted)}
+.upload-lbl{font-size:14px;font-weight:600;color:var(--cv-text)}
+.upload-sub{font-size:12px;color:var(--cv-muted);text-align:center}
+.upload-sub span{text-decoration:underline;cursor:pointer}
+.upload-fmt{font-size:11px;color:var(--cv-dim)}
+
+.status-row{display:flex;align-items:center;gap:12px;background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:10px;padding:12px 18px;margin:0 40px 16px;opacity:.4}
+.s-dot{width:8px;height:8px;border-radius:50%;background:var(--cv-dim);flex-shrink:0}
+.s-text{font-size:13px;color:var(--cv-dim);flex:1}
+
+.legend{margin:20px 40px 0;border:1px solid var(--cv-border);border-radius:10px;overflow:hidden}
+.leg-h{background:var(--cv-surface);padding:8px 16px;font-size:11px;font-weight:700;color:var(--cv-muted);letter-spacing:.8px;text-transform:uppercase}
+.leg-r{display:flex;gap:10px;padding:7px 16px;border-top:1px solid var(--cv-border);font-size:11px;align-items:baseline}
+.leg-t{min-width:28px;font-weight:700;color:var(--cv-muted)}
+.leg-role{min-width:80px;color:var(--cv-text);font-weight:500}
+.leg-d{color:var(--cv-muted)}
+.vp{font-size:11px;color:var(--cv-dim);text-align:center;padding:14px 0 24px;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-logo">Insta<em>YT</em> <span class="tag-c">[F]</span></div>
+  <div class="topnav-links"><a href="#">History</a><a href="#">Settings</a></div>
+</nav>
+<div class="stepper-wrap">
+  <div class="stepper">
+    <div class="step active"><div class="step-n">1</div>Ingest</div>
+    <div class="step"><div class="step-n">2</div>Process</div>
+    <div class="step"><div class="step-n">3</div>Metadata</div>
+    <div class="step"><div class="step-n">4</div>Upload</div>
+    <div style="display:flex;align-items:center;padding:0 16px;margin-left:auto"><span class="tag-c">[E]</span></div>
+  </div>
+</div>
+
+<div style="flex:1;display:flex;flex-direction:column;background:var(--cv-bg)">
+  <div class="page-title-row">
+    <div class="page-title">Add a video</div>
+    <div class="page-sub">Paste a public Instagram Reel link, or upload a video file directly.</div>
+  </div>
+
+  <div class="split-grid">
+    <div class="panel">
+      <div class="panel-label"><span>★ Paste Instagram Reel URL</span><span class="tag-c">[A] hero</span></div>
+      <div class="panel-title">Download from Instagram</div>
+      <div class="panel-desc">InstaYT downloads the video via yt-dlp. Only public reels supported — no Instagram login needed.</div>
+      <input class="cv-input" type="text" placeholder="https://www.instagram.com/reel/…" />
+      <button class="cv-btn">Download Reel</button>
+    </div>
+    <div class="panel">
+      <div class="panel-label"><span>Upload a local file</span><span class="tag-c">[C]</span></div>
+      <div class="panel-title">Upload a video file</div>
+      <div class="panel-desc">Already have the file? Drag it here or browse. Any vertical video works — not just Instagram content.</div>
+      <div class="upload-zone">
+        <div class="upload-icon">⬆</div>
+        <div class="upload-lbl">Drag & drop your video</div>
+        <div class="upload-sub">or <span>click to browse</span></div>
+        <div class="upload-fmt">MP4, MOV, AVI · max 500 MB</div>
+      </div>
+      <button class="cv-btn-outline">Browse Files</button>
+    </div>
+  </div>
+
+  <div class="status-row" style="margin-top:16px">
+    <div class="s-dot"></div>
+    <div class="s-text">Waiting for input · state: idle</div>
+    <span class="tag-c">[D]</span>
+  </div>
+
+  <div class="legend">
+    <div class="leg-h">Region Legend · Spine: "Add a video to convert"</div>
+    <div class="leg-r"><span class="leg-t">[F]</span><span class="leg-role">TopNav</span><span class="leg-d">Logo + nav links. No backend call. States: —</span></div>
+    <div class="leg-r"><span class="leg-t">[E]</span><span class="leg-role">Stepper</span><span class="leg-d">4-step tab strip. States: active, future, complete. No backend call.</span></div>
+    <div class="leg-r"><span class="leg-t">[A] ★</span><span class="leg-role">URL Input</span><span class="leg-d">POST /api/ingest/url. States: empty, filled, submitting, error (invalid URL / download failed).</span></div>
+    <div class="leg-r"><span class="leg-t">[C]</span><span class="leg-role">Upload Zone</span><span class="leg-d">POST /api/ingest/upload. States: idle, drag-over, uploading, error (format / size).</span></div>
+    <div class="leg-r"><span class="leg-t">[D]</span><span class="leg-role">Status</span><span class="leg-d">GET /api/ingest/{id}/status. States: hidden, downloading, validating, ready (advances stepper), error.</span></div>
+  </div>
+  <div class="vp">viewport: desktop-first (1280px min)</div>
+</div>
+</body>
+</html>

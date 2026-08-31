@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 — Processing | InstaYT</title>
+<style>
+:root {
+  --ch-ink:#080D08;--ch-surface:#0E170E;--ch-card:#162416;
+  --ch-accent:#22C55E;--ch-text:#ECFCE5;--ch-muted:#6EE7B7;--ch-dim:#4B6F5A;--ch-border:#1A3020;
+  --cv-bg:#1C1C1E;--cv-surface:#242428;--cv-card:#2D2D30;
+  --cv-border:#3A3A3E;--cv-text:#E5E5E7;--cv-muted:#8E8E93;--cv-dim:#48484A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ch-ink);color:var(--ch-text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:52px;background:var(--ch-surface);border-bottom:1px solid var(--ch-border)}
+.topnav-logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.topnav-logo em{color:var(--ch-accent);font-style:normal}
+.topnav-links{display:flex;gap:8px}
+.topnav-links a{color:var(--ch-muted);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.tag-c{font-size:10px;color:var(--ch-accent);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:.4px}
+.stepper-wrap{background:var(--ch-surface);border-bottom:1px solid var(--ch-border);padding:0 40px}
+.stepper{display:flex;align-items:stretch;height:48px}
+.step{display:flex;align-items:center;gap:10px;padding:0 24px;border-right:1px solid var(--ch-border);font-size:13px;font-weight:500;color:var(--ch-dim);position:relative}
+.step:last-child{border-right:none}
+.step.done{color:var(--ch-muted)}
+.step.done .step-n{background:var(--ch-card);color:var(--ch-muted)}
+.step.active{color:var(--ch-text);background:var(--ch-card)}
+.step.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ch-accent)}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--ch-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ch-dim)}
+.step.active .step-n{background:var(--ch-accent);color:#071A0D}
+.step.done .step-n::before{content:'✓'}
+
+/* Canvas */
+.cv{background:var(--cv-bg);flex:1;display:flex;flex-direction:column}
+.page-header{padding:32px 40px 0}
+.page-title{font-size:22px;font-weight:700;color:var(--cv-text);letter-spacing:-.5px}
+.page-sub{font-size:13px;color:var(--cv-muted);margin-top:4px}
+
+.split-grid{display:grid;grid-template-columns:3fr 2fr;gap:1px;background:var(--cv-border);margin:24px 40px 0;border-radius:12px;overflow:hidden}
+.panel{background:var(--cv-card);padding:28px;display:flex;flex-direction:column;gap:16px}
+.panel-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--cv-muted);display:flex;justify-content:space-between;align-items:center}
+.panel-title{font-size:18px;font-weight:700;color:var(--cv-text)}
+
+/* Source video info card */
+.info-card{background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-field label{display:block;font-size:11px;color:var(--cv-dim);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.info-field span{font-size:13px;color:var(--cv-text);font-weight:500}
+
+/* Trim control */
+.trim-section{background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:8px;padding:18px}
+.trim-label{font-size:12px;font-weight:700;color:var(--cv-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;justify-content:space-between}
+.trim-timeline{height:6px;background:var(--cv-dim);border-radius:3px;position:relative;margin:12px 0}
+.trim-range{position:absolute;left:0;right:40%;top:0;height:100%;background:var(--cv-muted);border-radius:3px}
+.trim-thumb{position:absolute;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:var(--cv-text);border:2px solid var(--cv-card);cursor:pointer}
+.trim-thumb.left{left:0}
+.trim-thumb.right{right:40%}
+.trim-inputs{display:flex;justify-content:space-between;gap:12px}
+.trim-input-g label{font-size:11px;color:var(--cv-dim);display:block;margin-bottom:4px}
+.trim-input-g input{background:var(--cv-card);border:1.5px solid var(--cv-border);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--cv-text);outline:none;width:100%;font-family:monospace}
+.trim-note{font-size:11px;color:var(--cv-dim);margin-top:8px}
+
+.cv-btn{background:var(--cv-dim);color:var(--cv-text);font-weight:700;font-size:14px;border:none;border-radius:8px;padding:13px 0;cursor:pointer;width:100%;opacity:.7}
+.cv-btn-outline{background:transparent;color:var(--cv-muted);font-weight:600;font-size:13px;border:1.5px solid var(--cv-border);border-radius:8px;padding:10px 0;cursor:pointer;width:100%}
+
+/* Output preview panel */
+.thumb-box{background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:8px;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;max-height:220px;overflow:hidden}
+.thumb-placeholder{text-align:center;color:var(--cv-dim)}
+.thumb-placeholder div{font-size:28px;opacity:.4;margin-bottom:8px}
+.thumb-placeholder p{font-size:12px}
+
+.spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--cv-border);font-size:12px}
+.spec-row:last-child{border-bottom:none}
+.spec-k{color:var(--cv-dim)}
+.spec-v{color:var(--cv-text);font-weight:500;font-family:monospace;font-size:11px}
+
+/* Progress bar */
+.progress-wrap{margin:0 40px 12px;background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:10px;padding:14px 20px;opacity:.35}
+.prog-label{font-size:12px;color:var(--cv-muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.prog-bar{height:6px;background:var(--cv-border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--cv-muted);width:0%}
+
+.legend{margin:16px 40px 0;border:1px solid var(--cv-border);border-radius:10px;overflow:hidden}
+.leg-h{background:var(--cv-surface);padding:8px 16px;font-size:11px;font-weight:700;color:var(--cv-muted);letter-spacing:.8px;text-transform:uppercase}
+.leg-r{display:flex;gap:10px;padding:7px 16px;border-top:1px solid var(--cv-border);font-size:11px;align-items:baseline}
+.leg-t{min-width:28px;font-weight:700;color:var(--cv-muted)}
+.leg-role{min-width:80px;color:var(--cv-text);font-weight:500}
+.leg-d{color:var(--cv-muted)}
+.vp{font-size:11px;color:var(--cv-dim);text-align:center;padding:14px 0 24px;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-logo">Insta<em>YT</em> <span class="tag-c">[F]</span></div>
+  <div class="topnav-links"><a href="#">History</a><a href="#">Settings</a></div>
+</nav>
+<div class="stepper-wrap">
+  <div class="stepper">
+    <div class="step done"><div class="step-n"></div>Ingest</div>
+    <div class="step active"><div class="step-n">2</div>Process</div>
+    <div class="step"><div class="step-n">3</div>Metadata</div>
+    <div class="step"><div class="step-n">4</div>Upload</div>
+    <div style="display:flex;align-items:center;padding:0 16px;margin-left:auto"><span class="tag-c">[E]</span></div>
+  </div>
+</div>
+
+<div class="cv">
+  <div class="page-header">
+    <div class="page-title">Convert to YouTube Shorts spec</div>
+    <div class="page-sub">Set your trim points (if needed) and convert to 9:16 vertical with blurred background.</div>
+  </div>
+
+  <div class="split-grid">
+    <!-- Left: Trim + Process -->
+    <div class="panel">
+      <div class="panel-label"><span>★ Source video + trim controls</span><span class="tag-c">[A] hero</span></div>
+      <div class="panel-title">Trim &amp; process</div>
+
+      <!-- Source info -->
+      <div class="info-card">
+        <div class="info-field"><label>Filename</label><span>my-reel-video.mp4</span></div>
+        <div class="info-field"><label>Duration</label><span>1m 23s (83s)</span></div>
+        <div class="info-field"><label>Resolution</label><span>1080 × 1920</span></div>
+        <div class="info-field"><label>Format</label><span>MP4 / H.264</span></div>
+      </div>
+
+      <!-- Trim control (shown because duration > 60s) -->
+      <div class="trim-section">
+        <div class="trim-label">
+          <span>Trim to ≤ 60s <span class="tag-c">[B]</span></span>
+          <span style="font-size:11px;color:var(--cv-dim);font-weight:400">Video > 60s — trim required</span>
+        </div>
+        <div class="trim-timeline">
+          <div class="trim-range"></div>
+          <div class="trim-thumb left"></div>
+          <div class="trim-thumb right"></div>
+        </div>
+        <div class="trim-inputs">
+          <div class="trim-input-g"><label>Start</label><input type="text" value="0:00" /></div>
+          <div class="trim-input-g"><label>End</label><input type="text" value="0:55" /></div>
+        </div>
+        <div class="trim-note">Selected: 55s (5s under limit) · drag handles or type timestamps</div>
+      </div>
+
+      <button class="cv-btn">Convert Video →</button>
+      <button class="cv-btn-outline">← Back to Ingest</button>
+    </div>
+
+    <!-- Right: Output preview -->
+    <div class="panel">
+      <div class="panel-label"><span>Output preview</span><span class="tag-c">[C]</span></div>
+      <div class="panel-title">Processed output</div>
+
+      <div class="thumb-box">
+        <div class="thumb-placeholder">
+          <div>🎬</div>
+          <p>Preview appears after processing</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="spec-row"><span class="spec-k">Output format</span><span class="spec-v">1080 × 1920, H.264</span></div>
+        <div class="spec-row"><span class="spec-k">Aspect ratio</span><span class="spec-v">9:16 (blurred pillarbox)</span></div>
+        <div class="spec-row"><span class="spec-k">Duration</span><span class="spec-v">≤ 60s</span></div>
+        <div class="spec-row"><span class="spec-k">Bitrate</span><span class="spec-v">~8 Mbps</span></div>
+        <div class="spec-row"><span class="spec-k">Status</span><span class="spec-v">Waiting for conversion…</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [D] Progress (shown during FFmpeg run) -->
+  <div class="progress-wrap" style="margin-top:16px">
+    <div class="prog-label"><span>Converting… <span class="tag-c">[D]</span></span><span>0%</span></div>
+    <div class="prog-bar"><div class="prog-fill"></div></div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-h">Region Legend · Spine: "Convert your video to YouTube Shorts spec"</div>
+    <div class="leg-r"><span class="leg-t">[F]</span><span class="leg-role">TopNav</span><span class="leg-d">Logo + nav. States: —</span></div>
+    <div class="leg-r"><span class="leg-t">[E]</span><span class="leg-role">Stepper</span><span class="leg-d">Step 1 done, Step 2 active. No backend call.</span></div>
+    <div class="leg-r"><span class="leg-t">[A] ★</span><span class="leg-role">Trim + Process</span><span class="leg-d">POST /api/process/{id} (trim_start, trim_end). States: idle, converting, done, error.</span></div>
+    <div class="leg-r"><span class="leg-t">[B]</span><span class="leg-role">Trim Control</span><span class="leg-d">No backend call (UI-only). States: hidden (≤60s), visible (>60s — required).</span></div>
+    <div class="leg-r"><span class="leg-t">[C]</span><span class="leg-role">Output Preview</span><span class="leg-d">GET /api/process/{id}/status. States: empty, ready (thumbnail shown).</span></div>
+    <div class="leg-r"><span class="leg-t">[D]</span><span class="leg-role">Progress Bar</span><span class="leg-d">GET /api/process/{id}/status (poll). States: hidden, active (0–100%), done, error.</span></div>
+  </div>
+  <div class="vp">viewport: desktop-first (1280px min)</div>
+</div>
+</body>
+</html>
