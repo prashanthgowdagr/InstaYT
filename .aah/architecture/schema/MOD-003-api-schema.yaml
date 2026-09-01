@@ -19,12 +19,12 @@ paths:
             schema:
               $ref: "#/components/schemas/GenerateMetadataRequest"
       responses:
-        "200":
-          description: "Metadata generated (or empty draft if Gemini unavailable)."
+        "202":
+          description: "Metadata generation accepted. Poll GET /api/metadata/{metadata_id} until status != generating."
           content:
             "application/json":
               schema:
-                $ref: "#/components/schemas/MetadataDraftResponse"
+                $ref: "#/components/schemas/MetadataJobAccepted"
         "404":
           description: "Process job not found."
           content:
@@ -114,6 +114,17 @@ components:
           type: string
           description: "YouTube category name."
 
+    MetadataJobAccepted:
+      type: object
+      required: ["metadata_id", "status"]
+      properties:
+        metadata_id:
+          type: string
+          description: "UUID for the new metadata draft record. Poll GET /api/metadata/{metadata_id} for completion."
+        status:
+          type: string
+          description: "Always 'generating' on 202 response."
+
     MetadataDraftResponse:
       type: object
       required: ["id", "process_id", "ai_generated"]
@@ -142,6 +153,9 @@ components:
         category:
           type: string
           description: "YouTube category."
+        status:
+          type: string
+          description: "Draft status: generating, ready, error."
         ai_generated:
           type: boolean
           description: "True if Gemini generated the metadata; false if empty/manual fallback."
