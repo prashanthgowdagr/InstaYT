@@ -9,32 +9,32 @@
     "failed": 0,
     "skipped": 0,
     "errors": 0,
-    "duration_s": 20.243
+    "duration_s": 23.295
   },
   "test_cases": [
     {
       "name": "test_f_mod_001_status_unknown_id_returns_404",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 1.897
+      "duration_s": 2.667
     },
     {
       "name": "test_f_mod_001_status_known_id_returns_200",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.049
+      "duration_s": 0.051
     },
     {
       "name": "test_f_mod_001_status_error_response_has_required_fields",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_001_url_non_instagram_domain_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_001_url_non_instagram_error_message_content",
@@ -46,73 +46,73 @@
       "name": "test_f_mod_001_url_valid_instagram_returns_202",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 4.232
+      "duration_s": 4.8
     },
     {
       "name": "test_f_mod_001_url_valid_instagram_initial_status_pending",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 3.546
+      "duration_s": 3.189
     },
     {
       "name": "test_f_mod_001_url_ytdlp_failure_sets_error_status",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 2.953
+      "duration_s": 3.446
     },
     {
       "name": "test_f_mod_001_url_non_http_scheme_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 0.004
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_001_url_job_stored_in_db",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 2.424
+      "duration_s": 3.977
     },
     {
       "name": "test_f_mod_001_upload_valid_video_returns_202",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.031
+      "duration_s": 0.035
     },
     {
       "name": "test_f_mod_001_upload_valid_returns_job_id",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.042
+      "duration_s": 0.105
     },
     {
       "name": "test_f_mod_001_upload_oversized_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 3.146
+      "duration_s": 3.068
     },
     {
       "name": "test_f_mod_001_upload_non_video_mime_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.004
+      "duration_s": 0.009
     },
     {
       "name": "test_f_mod_001_upload_unknown_type_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.003
+      "duration_s": 0.009
     },
     {
       "name": "test_f_mod_001_upload_job_source_type_is_file",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.057
+      "duration_s": 0.086
     }
   ],
   "failures": [],
-  "stdout": "ngest::test_f_mod_001_url_non_instagram_error_message_content PASSED [ 31%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_returns_202 PASSED [ 37%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_initial_status_pending PASSED [ 43%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_ytdlp_failure_sets_error_status PASSED [ 50%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_http_scheme_returns_422 PASSED [ 56%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_job_stored_in_db PASSED [ 62%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_video_returns_202 PASSED [ 68%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_returns_job_id PASSED [ 75%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_oversized_returns_422 PASSED [ 81%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_non_video_mime_returns_422 PASSED [ 87%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_unknown_type_returns_422 PASSED [ 93%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_job_source_type_is_file PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-093826d9-cyjc26hu\\junit.xml -\r\n======================= 16 passed, 1 warning in 20.25s ========================\r\n",
-  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 2.03s\n",
-  "timestamp": "2026-09-01T16:36:44.882915+00:00",
+  "stdout": "ngest::test_f_mod_001_url_non_instagram_error_message_content PASSED [ 31%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_returns_202 PASSED [ 37%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_initial_status_pending PASSED [ 43%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_ytdlp_failure_sets_error_status PASSED [ 50%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_http_scheme_returns_422 PASSED [ 56%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_job_stored_in_db PASSED [ 62%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_video_returns_202 PASSED [ 68%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_returns_job_id PASSED [ 75%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_oversized_returns_422 PASSED [ 81%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_non_video_mime_returns_422 PASSED [ 87%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_unknown_type_returns_422 PASSED [ 93%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_job_source_type_is_file PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-456f4012-rct7n0vx\\junit.xml -\r\n======================= 16 passed, 1 warning in 23.31s ========================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 1.87s\n",
+  "timestamp": "2026-09-01T16:37:44.488233+00:00",
   "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
   "subject_unchanged": true,
   "schema_version": 2,
@@ -122,7 +122,7 @@
     "rel_path": ".",
     "branch": "develop",
     "commit_sha": "09400cf2d42bc7a433e81708fc67670baa95b38280af35bceb6197d3b7bc818d",
-    "head_sha": "341cf72ffedfa69d5ef0594735c779928ba9b7a4",
+    "head_sha": "127147b1a890d587e876a4fa8abb622d9482e00c",
     "clean": true
   },
   "inputs": {
@@ -153,8 +153,8 @@
       "-v"
     ],
     "cwd": ".",
-    "started_at": "2026-09-01T16:36:03.752077+00:00",
-    "finished_at": "2026-09-01T16:36:45.826921+00:00",
+    "started_at": "2026-09-01T16:36:57.493177+00:00",
+    "finished_at": "2026-09-01T16:37:45.712475+00:00",
     "exit_code": 0
   },
   "status": "pass",
@@ -163,20 +163,20 @@
       "present": true,
       "name": "junit.xml",
       "count": 1,
-      "sha256": "8ce14949d550c6226f54038fd9d6bbb6214091775d044fb687e67dc6ac485ea3"
+      "sha256": "19818c87e4a52ee8f651bea19446efd8bcad9e466ab6932e82e26437d833eb8b"
     }
   },
-  "run_id": "aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-093826d9",
+  "run_id": "aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-456f4012",
   "setup_status": "not_applicable",
   "cleanup": {
     "transport": "none",
     "action": "cleanup_namespace",
-    "namespace": "aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-093826d9",
+    "namespace": "aah-projects-w-f-mod-001-implementer-f-mod-001-attempt-1-456f4012",
     "removed": [],
     "leftover": [],
     "errors": [],
     "stopped": true,
-    "timestamp": "2026-09-01T16:36:45.826945+00:00"
+    "timestamp": "2026-09-01T16:37:45.712498+00:00"
   },
   "attestation": {
     "method": "subprocess",
@@ -196,13 +196,13 @@
       "F-MOD-001-attempt-1"
     ],
     "exit_code": 0,
-    "stdout_sha256": "a249d66f03063bf2cee016e21489b6074bbc574d8e8e2d0d7affe72819129061",
-    "stderr_sha256": "85ba914d6618f581c54b4959182e366f3005803e3170609aad3b6aa6c94b8972",
-    "duration_ms": 41074,
-    "host_pid": 22600,
-    "timestamp": "2026-09-01T16:36:46.942636+00:00",
+    "stdout_sha256": "02168a1532bd25cc3fd1d518d894a660907c5a25a008ba46018b7f5ac5d52495",
+    "stderr_sha256": "261cf25f27d02d233ce9d1f11b1f97e786547ff21df3ca4422cd362a4f0e88c9",
+    "duration_ms": 46960,
+    "host_pid": 12064,
+    "timestamp": "2026-09-01T16:37:47.113241+00:00",
     "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
     "schema_version": 1,
-    "signature": "d470c27180c531d54b65f546ed48e4df1c6c7ce8e9c62bfcdc7de7cbd3453a67"
+    "signature": "b9589273e80451bfb23564cccf5dd32d290fe23ffeeed558b9fbb2efd7b9d96f"
   }
 }
