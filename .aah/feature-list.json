@@ -152,7 +152,7 @@
       "passes": false
     },
     {
-      "status": "pending",
+      "status": "implementing",
       "id": "F-MOD-002",
       "title": "FFmpeg Video Processing and Trim UI",
       "module_ref": "MOD-002",
@@ -421,7 +421,7 @@
       "passes": false
     },
     {
-      "status": "implementing",
+      "status": "done",
       "id": "F-MOD-006",
       "title": "Settings Page and Gemini API Key Storage",
       "module_ref": "MOD-006",
