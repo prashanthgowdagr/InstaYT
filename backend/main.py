@@ -26,6 +26,8 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from api.ingest import router as ingest_router
+
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
@@ -57,6 +59,8 @@ class HealthResponse(BaseModel):
 
 
 # ── Routes ────────────────────────────────────────────────────────────────────
+
+app.include_router(ingest_router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"])
