@@ -35,7 +35,7 @@ All tables are connected through a single linear chain. `process_jobs` reference
 
 | Entity | Key Fields | Relationships | Volume |
 |--------|-----------|---------------|--------|
-| `process_jobs` | id (UUID PK), ingest_id (UUID FK → ingest_jobs), trim_start (INTEGER default 0), trim_end (INTEGER nullable), output_path (TEXT nullable), status (ENUM: pending, converting, done, error), created_at (DATETIME) | Belongs to ingest_jobs (1:1); referenced by metadata_drafts | Low |
+| `process_jobs` | id (UUID PK), ingest_id (UUID FK → ingest_jobs), trim_start (INTEGER default 0), trim_end (INTEGER nullable), output_path (TEXT nullable), thumbnail_path (TEXT nullable), status (ENUM: pending, converting, done, error), created_at (DATETIME) | Belongs to ingest_jobs (1:1); referenced by metadata_drafts | Low |
 
 ### MOD-003 — AI Metadata Generation
 
@@ -48,7 +48,7 @@ All tables are connected through a single linear chain. `process_jobs` reference
 | Entity | Key Fields | Relationships | Volume |
 |--------|-----------|---------------|--------|
 | `uploads` | id (UUID PK), metadata_id (UUID FK → metadata_drafts), youtube_video_id (TEXT nullable), youtube_url (TEXT nullable), status (ENUM: pending, uploading, success, failed), error_message (TEXT nullable), created_at (DATETIME), updated_at (DATETIME) | Belongs to metadata_drafts (1:1) | Grows over time — history records |
-| OAuth refresh token | Encrypted file on local filesystem (not in DB). Machine-derived AES key. File path configured via env var. | — | Single file |
+| OAuth refresh token | Encrypted file on local filesystem (not in DB). Machine-derived AES key. File path configured via `OAUTH_TOKEN_FILE` env var (required; validated by `config/env_check.py` at startup). | — | Single file |
 
 ### MOD-005 — Upload History Dashboard
 
@@ -85,6 +85,7 @@ erDiagram
         int trim_start
         int trim_end
         string output_path
+        string thumbnail_path
         string status "pending converting done error"
         datetime created_at
     }
@@ -129,7 +130,7 @@ erDiagram
 | `metadata_drafts` | SQLite | Write-once on generate, updated on user edit, read by id | PK (id), FK (process_id) | None |
 | `uploads` | SQLite | Write-once on upload start, updated on status change; read-heavy for history list | PK (id), FK (metadata_id), status (for filter queries) | None |
 | `app_settings` | SQLite | Written once per key (Gemini API key save); read on every metadata generate request | PK (key) | In-process (single-request lifetime) |
-| OAuth refresh token | Encrypted local file | Write on OAuth callback, read on every upload; deleted on disconnect | — | In-process (per-request decrypt) |
+| OAuth refresh token | Encrypted local file (path = `OAUTH_TOKEN_FILE` env var) | Write on OAuth callback, read on every upload; deleted on disconnect | — | In-process (per-request decrypt) |
 
 ---
 

@@ -82,7 +82,7 @@ Six screens were proposed, iterated to user satisfaction, and confirmed without 
 | 04-upload-result | [G/H/I] Status panels | Poll upload progress + result | `GET /api/upload/{id}/status` | No |
 | 05-history | [A] Table | Paginated upload history | `GET /api/history` | No |
 | 05-history | [B] Filter/sort | Filtered history | `GET /api/history?status=&sort=` | No |
-| 06-settings | [A] Gemini key | Read/write encrypted API key | `GET/PUT /api/settings/gemini-key` | No |
+| 06-settings | [A] Gemini key | Read/write encrypted API key | `GET /api/settings · PUT /api/settings/gemini-key` | No |
 | 06-settings | [B] OAuth section | Read OAuth connection status | `GET /api/auth/youtube/status` | No |
 | 06-settings | [B] Disconnect btn | Revoke OAuth token | `DELETE /api/auth/youtube` | No |
 

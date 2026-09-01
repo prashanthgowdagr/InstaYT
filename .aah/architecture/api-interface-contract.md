@@ -279,6 +279,7 @@ InstaYT is a single-user local tool running entirely on `localhost`. There is **
 | Outbound auth (YouTube) | OAuth 2.0 Bearer token (refresh → access token exchange per request) |
 | Outbound auth (Gemini) | API key in Authorization header (encrypted at rest, decrypted per request) |
 | YouTube OAuth scopes | `https://www.googleapis.com/auth/youtube.upload` |
+| OAuth token file path | Controlled by `OAUTH_TOKEN_FILE` env var. Required at startup — `config/env_check.py` fails with `ERR_CDR_78_EX_CONFIG` if unset. |
 
 ---
 
