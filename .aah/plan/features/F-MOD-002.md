@@ -90,17 +90,27 @@ produces:
 ## Constraints
 
 ## Applicable Standards
-- Total rules: 19
+- Total rules: 33
 - Critical:
   - PY-SEC-001
   - PY-SEC-002
   - PY-SEC-003
+  - TS-SEC-001
+  - TS-SEC-002
+  - FA-SEC-001
+  - FA-SEC-002
   - RX-SEC-001
   - RX-SEC-002
 - High:
   - PY-SEC-004
   - PY-TEST-001
   - PY-ERR-001
+  - TS-TYPE-001
+  - TS-TYPE-002
+  - TS-TEST-001
+  - TS-ERR-001
+  - FA-ARCH-001
+  - FA-ARCH-002
   - RX-ARCH-001
   - RX-ARCH-002
   - RX-A11Y-001
@@ -108,9 +118,13 @@ produces:
   - PY-ERR-002
   - PY-PERF-001
   - PY-PERF-002
+  - TS-TYPE-003
+  - FA-PERF-001
+  - FA-PERF-002
   - RX-A11Y-002
   - RX-PERF-001
 - Low:
   - PY-CONV-001
   - PY-CONV-002
   - PY-CONV-003
+  - TS-CONV-001

@@ -1,4 +1,4 @@
-generated_at: '2026-09-01T10:56:06.055452+00:00'
+generated_at: '2026-09-01T12:24:46.493263+00:00'
 project: InstaYT
 stack:
   language: ''
@@ -7,7 +7,7 @@ stack:
 sources:
 - type: industry-default
   file: industry-defaults.yaml
-  rules_loaded: 19
+  rules_loaded: 33
 rules:
 - id: PY-SEC-001
   category: security
@@ -32,6 +32,37 @@ rules:
     query strings, headers, file uploads, and webhook payloads.
   remediation: Use Pydantic models, marshmallow schemas, or cerberus for input validation
     at the boundary.
+  source: industry-default
+- id: TS-SEC-001
+  category: security
+  priority: critical
+  description: No hardcoded credentials, API keys, tokens, or secrets in source code
+    or client-side bundles.
+  remediation: Use environment variables with typed config objects, or a secrets manager.
+  source: industry-default
+- id: TS-SEC-002
+  category: security
+  priority: critical
+  description: 'Prevent XSS: never insert unsanitized user input into innerHTML or
+    dangerouslySetInnerHTML.'
+  remediation: Use textContent, sanitize with DOMPurify, or use framework-provided
+    escaping.
+  source: industry-default
+- id: FA-SEC-001
+  category: security
+  priority: critical
+  description: CORS must be configured with explicit allowed origins. Never use allow_origins=['*']
+    in production. Allow only specific, known frontend domains.
+  remediation: Set allow_origins to a list of specific domains loaded from environment
+    config.
+  source: industry-default
+- id: FA-SEC-002
+  category: security
+  priority: critical
+  description: Protect sensitive endpoints with authentication middleware. Use OAuth2PasswordBearer
+    or API key dependency for all non-public routes.
+  remediation: Add security dependency via Depends(get_current_user) or Depends(verify_api_key)
+    to protected routes.
   source: industry-default
 - id: RX-SEC-001
   category: security
@@ -72,6 +103,52 @@ rules:
     catch specific exception types.
   remediation: Replace bare except with specific exceptions (ValueError, KeyError,
     ConnectionError, etc.).
+  source: industry-default
+- id: TS-TYPE-001
+  category: type_safety
+  priority: high
+  description: Never use 'any' type. Use 'unknown' for truly unknown types and narrow
+    with type guards.
+  remediation: Replace 'any' with specific types, union types, generics, or 'unknown'
+    with runtime checks.
+  source: industry-default
+- id: TS-TYPE-002
+  category: type_safety
+  priority: high
+  description: 'Enable strict mode in tsconfig.json: strict: true (includes strictNullChecks,
+    noImplicitAny, strictFunctionTypes).'
+  remediation: 'Set "strict": true in tsconfig.json compilerOptions.'
+  source: industry-default
+- id: TS-TEST-001
+  category: testing
+  priority: high
+  description: New feature code must have at least 80% line coverage with functional
+    tests. No mock frameworks allowed.
+  remediation: Add functional tests with real services. Use type-safe test utilities.
+  source: industry-default
+- id: TS-ERR-001
+  category: error_handling
+  priority: high
+  description: Define typed error classes instead of throwing plain strings or generic
+    Error. Use Result types for recoverable failures.
+  remediation: Create custom error classes extending Error, or use a Result<T, E>
+    pattern.
+  source: industry-default
+- id: FA-ARCH-001
+  category: architecture
+  priority: high
+  description: Use FastAPI Depends() for all shared resources — database sessions,
+    auth, configuration, external clients. Never use module-level globals for stateful
+    resources.
+  remediation: Create dependency functions and inject via Depends() in route parameters.
+  source: industry-default
+- id: FA-ARCH-002
+  category: architecture
+  priority: high
+  description: Use Pydantic BaseModel for all request bodies, response schemas, and
+    configuration. Never accept raw dict or untyped JSON.
+  remediation: Define Pydantic models for every request/response shape and use them
+    as route parameter types.
   source: industry-default
 - id: RX-ARCH-001
   category: architecture
@@ -125,6 +202,28 @@ rules:
   remediation: Use yield, itertools, or database cursors with fetchmany() instead
     of fetchall().
   source: industry-default
+- id: TS-TYPE-003
+  category: type_safety
+  priority: medium
+  description: Use discriminated unions instead of optional properties for mutually
+    exclusive states. Avoid boolean flags that create invalid states.
+  remediation: Model states as union types with a literal discriminant field.
+  source: industry-default
+- id: FA-PERF-001
+  category: performance
+  priority: medium
+  description: Use async def for all route handlers that perform I/O (database, HTTP,
+    file). Do not mix sync blocking calls inside async routes.
+  remediation: Convert route handlers to async def and use async database drivers
+    (asyncpg, motor) and async HTTP clients (httpx).
+  source: industry-default
+- id: FA-PERF-002
+  category: performance
+  priority: medium
+  description: Use connection pooling for database connections. Configure pool_size
+    and max_overflow in SQLAlchemy create_engine or use asyncpg pool.
+  remediation: Set pool_size=5, max_overflow=10 in engine config, or use asyncpg.create_pool().
+  source: industry-default
 - id: RX-A11Y-002
   category: accessibility
   priority: medium
@@ -162,10 +261,17 @@ rules:
     third-party, local. Use absolute imports.'
   remediation: Reorder imports following PEP 8 / isort conventions.
   source: industry-default
+- id: TS-CONV-001
+  category: conventions
+  priority: low
+  description: Use camelCase for variables/functions, PascalCase for classes/interfaces/types/enums,
+    UPPER_SNAKE_CASE for constants.
+  remediation: Rename identifiers to match TypeScript conventions.
+  source: industry-default
 summary:
-  total: 19
-  critical: 5
-  high: 6
-  medium: 5
-  low: 3
+  total: 33
+  critical: 9
+  high: 12
+  medium: 8
+  low: 4
   disabled: []

@@ -178,7 +178,7 @@
         "F-MOD-002",
         "F-MOD-006"
       ],
-      "api_contracts": "```yaml\nproduces:\n  - operation_id: generate_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: GenerateMetadataRequest\n    response_schema: MetadataJobAccepted\n  - operation_id: get_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: null\n    response_schema: MetadataDraftResponse\n  - operation_id: update_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: UpdateMetadataRequest\n    response_schema: MetadataDraftResponse\n```",
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: generate_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: GenerateMetadataRequest\n    response_schema: MetadataJobAccepted\n  - operation_id: get_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: null\n    response_schema: MetadataDraftResponse\n  - operation_id: update_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: UpdateMetadataRequest\n    response_schema: MetadataDraftResponse\nconsumes:\n  - operation_id: get_process_status\n    schema_file: schema/MOD-002-api-schema.yaml\n    request_schema: null\n    response_schema: ProcessJobResponse\n```",
       "required_env": [
         "DATABASE_URL"
       ],
