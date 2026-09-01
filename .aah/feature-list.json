@@ -373,7 +373,7 @@
       "passes": false
     },
     {
-      "status": "implementing",
+      "status": "done",
       "id": "F-MOD-005",
       "title": "Upload History Dashboard with Paginated Uploads Table",
       "module_ref": "MOD-005",
