@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — Video Ingestion (MOD-001)"
+  version: "1.0.0"
+  description: |
+    Video ingestion API. Accepts a public Instagram Reel URL or a direct file upload,
+    validates and stores the video, returns an ingest job record.
+
+paths:
+  "/api/ingest/url":
+    post:
+      operationId: "ingest_from_url"
+      summary: "Download a public Instagram Reel by URL via yt-dlp."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/IngestUrlRequest"
+      responses:
+        "202":
+          description: "Ingestion job accepted and started."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/IngestJobResponse"
+        "422":
+          description: "Validation error — invalid URL or non-Instagram domain."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/ingest/upload":
+    post:
+      operationId: "ingest_from_upload"
+      summary: "Upload a local video file directly."
+      requestBody:
+        required: true
+        content:
+          "multipart/form-data":
+            schema:
+              $ref: "#/components/schemas/IngestUploadRequest"
+      responses:
+        "202":
+          description: "Ingestion job accepted."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/IngestJobResponse"
+        "422":
+          description: "Validation error — unsupported file type or size exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/ingest/{ingest_id}/status":
+    parameters:
+      - name: "ingest_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+    get:
+      operationId: "get_ingest_status"
+      summary: "Poll ingestion job status."
+      responses:
+        "200":
+          description: "Current ingest job state."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/IngestJobResponse"
+        "404":
+          description: "Ingest job not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    IngestUrlRequest:
+      type: object
+      required: ["url"]
+      properties:
+        url:
+          type: string
+          description: "Public Instagram Reel URL (must be instagram.com domain)."
+
+    IngestUploadRequest:
+      type: object
+      required: ["file"]
+      properties:
+        file:
+          type: string
+          format: binary
+          description: "Video file (mp4, mov, avi accepted). Max 500MB."
+
+    IngestJobResponse:
+      type: object
+      required: ["id", "status"]
+      properties:
+        id:
+          type: string
+          description: "Ingest job UUID."
+        source_type:
+          type: string
+          description: "Source type: url or file."
+        status:
+          type: string
+          description: "Job status: pending, downloading, validating, ready, error."
+        duration_s:
+          type: integer
+          description: "Video duration in seconds (set when status=ready)."
+        error_message:
+          type: string
+          description: "Error detail when status=error."
+
+    ErrorResponse:
+      type: object
+      required: ["error", "message"]
+      properties:
+        error:
+          type: string
+          description: "Machine-readable error code."
+        message:
+          type: string
+          description: "Human-readable error description."
+        details:
+          type: object
+          description: "Optional structured error detail."

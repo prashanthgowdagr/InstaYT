@@ -1,0 +1,118 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — Video Processing (MOD-002)"
+  version: "1.0.0"
+  description: |
+    Video processing API. Runs the FFmpeg pipeline to convert ingested video to
+    YouTube Shorts spec (9:16 blurred pillarbox, H.264 1080x1920, optional trim to 60s).
+
+paths:
+  "/api/process/{ingest_id}":
+    parameters:
+      - name: "ingest_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+    post:
+      operationId: "start_processing"
+      summary: "Start FFmpeg conversion for an ingested video."
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/ProcessRequest"
+      responses:
+        "202":
+          description: "Processing job accepted."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ProcessJobResponse"
+        "404":
+          description: "Ingest job not found or not in ready state."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Invalid trim parameters."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/process/{process_id}/status":
+    parameters:
+      - name: "process_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+    get:
+      operationId: "get_process_status"
+      summary: "Poll FFmpeg conversion job status."
+      responses:
+        "200":
+          description: "Current process job state."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ProcessJobResponse"
+        "404":
+          description: "Process job not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    ProcessRequest:
+      type: object
+      required: []
+      properties:
+        trim_start:
+          type: integer
+          description: "Trim start position in seconds (default 0). Only relevant when source > 60s."
+        trim_end:
+          type: integer
+          description: "Trim end position in seconds. Segment length must be <= 60s."
+
+    ProcessJobResponse:
+      type: object
+      required: ["id", "status"]
+      properties:
+        id:
+          type: string
+          description: "Process job UUID."
+        ingest_id:
+          type: string
+          description: "Parent ingest job UUID."
+        status:
+          type: string
+          description: "Job status: pending, converting, done, error."
+        output_path:
+          type: string
+          description: "Local path to processed video file (set when status=done)."
+        thumbnail_url:
+          type: string
+          description: "URL to extracted thumbnail image for preview (set when status=done)."
+        error_message:
+          type: string
+          description: "Error detail when status=error."
+
+    ErrorResponse:
+      type: object
+      required: ["error", "message"]
+      properties:
+        error:
+          type: string
+          description: "Machine-readable error code."
+        message:
+          type: string
+          description: "Human-readable error description."
+        details:
+          type: object
+          description: "Optional structured error detail."
