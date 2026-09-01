@@ -3,9 +3,10 @@ info:
   title: "InstaYT — Settings and Secrets (MOD-006)"
   version: "1.0.0"
   description: |
-    Settings API for managing the Gemini API key and reading OAuth connection status.
+    Settings API for managing the Gemini API key.
     All secrets are encrypted at rest using a machine-derived AES key (hardware ID + salt).
     The raw key is never returned in any response.
+    OAuth connection status is managed by MOD-004 (GET /api/auth/youtube/status).
 
 paths:
   "/api/settings":
