@@ -31,9 +31,11 @@ _db_fd, _db_path = tempfile.mkstemp(suffix=".db", prefix="instayt_test_")
 os.close(_db_fd)
 
 # ── Environment seed ──────────────────────────────────────────────────────────
-# Use setdefault so real env values (e.g. from a .env populated by the user)
-# are never overridden; placeholder values make check_env() pass.
-os.environ.setdefault("DATABASE_URL", f"sqlite:///{_db_path}")
+# DATABASE_URL is force-set to an isolated temp file — tests must be isolated
+# and must not write into the source tree.  All other vars use setdefault so
+# a developer who sets them externally (e.g. for integration work) keeps
+# their values.
+os.environ["DATABASE_URL"] = f"sqlite:///{_db_path}"
 os.environ.setdefault("GOOGLE_CLIENT_ID", "test-google-client-id")
 os.environ.setdefault("GOOGLE_CLIENT_SECRET", "test-google-client-secret")
 os.environ.setdefault("OAUTH_TOKEN_FILE", str(PROJECT_ROOT / ".oauth_test_token.json"))

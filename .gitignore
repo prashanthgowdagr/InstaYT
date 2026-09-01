@@ -33,6 +33,7 @@ node_modules/
 # Python
 __pycache__/
 *.py[cod]
+*.db
 *.pyo
 .venv/
 venv/
