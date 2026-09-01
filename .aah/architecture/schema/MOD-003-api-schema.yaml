@@ -1,0 +1,161 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — AI Metadata (MOD-003)"
+  version: "1.0.0"
+  description: |
+    AI metadata generation and editing API. Sends processed video frames to Google
+    Gemini API for niche detection and full metadata generation. Stores and returns
+    editable metadata drafts. On Gemini failure, returns an empty draft for manual entry.
+
+paths:
+  "/api/metadata/generate":
+    post:
+      operationId: "generate_metadata"
+      summary: "Generate AI metadata from processed video frames via Gemini."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/GenerateMetadataRequest"
+      responses:
+        "200":
+          description: "Metadata generated (or empty draft if Gemini unavailable)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/MetadataDraftResponse"
+        "404":
+          description: "Process job not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/metadata/{metadata_id}":
+    parameters:
+      - name: "metadata_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+    get:
+      operationId: "get_metadata"
+      summary: "Retrieve saved metadata draft."
+      responses:
+        "200":
+          description: "Metadata draft."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/MetadataDraftResponse"
+        "404":
+          description: "Metadata draft not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: "update_metadata"
+      summary: "Save user edits to metadata draft."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/UpdateMetadataRequest"
+      responses:
+        "200":
+          description: "Updated metadata draft."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/MetadataDraftResponse"
+        "404":
+          description: "Metadata draft not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    GenerateMetadataRequest:
+      type: object
+      required: ["process_id"]
+      properties:
+        process_id:
+          type: string
+          description: "UUID of the completed process job."
+        niche_hint:
+          type: string
+          description: "Optional user-provided niche hint to guide AI generation (e.g. 'fitness', 'cooking')."
+
+    UpdateMetadataRequest:
+      type: object
+      required: []
+      properties:
+        niche:
+          type: string
+          description: "Video niche or topic category."
+        title:
+          type: string
+          description: "YouTube video title."
+        description:
+          type: string
+          description: "YouTube video description."
+        hashtags:
+          type: string
+          description: "Comma-separated hashtags (e.g. '#fitness,#workout')."
+        keywords:
+          type: string
+          description: "Comma-separated keyword tags."
+        category:
+          type: string
+          description: "YouTube category name."
+
+    MetadataDraftResponse:
+      type: object
+      required: ["id", "process_id", "ai_generated"]
+      properties:
+        id:
+          type: string
+          description: "Metadata draft UUID."
+        process_id:
+          type: string
+          description: "Parent process job UUID."
+        niche:
+          type: string
+          description: "Detected or user-provided niche."
+        title:
+          type: string
+          description: "Video title (AI-generated or empty)."
+        description:
+          type: string
+          description: "Video description (AI-generated or empty)."
+        hashtags:
+          type: string
+          description: "Comma-separated hashtags."
+        keywords:
+          type: string
+          description: "Comma-separated keywords."
+        category:
+          type: string
+          description: "YouTube category."
+        ai_generated:
+          type: boolean
+          description: "True if Gemini generated the metadata; false if empty/manual fallback."
+
+    ErrorResponse:
+      type: object
+      required: ["error", "message"]
+      properties:
+        error:
+          type: string
+          description: "Machine-readable error code."
+        message:
+          type: string
+          description: "Human-readable error description."
+        details:
+          type: object
+          description: "Optional structured error detail."

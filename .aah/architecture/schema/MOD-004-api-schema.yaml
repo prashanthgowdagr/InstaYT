@@ -1,0 +1,190 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — YouTube OAuth and Upload (MOD-004)"
+  version: "1.0.0"
+  description: |
+    Google OAuth 2.0 flow and YouTube Data API v3 upload. Manages one-time browser
+    consent, encrypted refresh token storage, and resumable video uploads as YouTube Shorts.
+
+paths:
+  "/api/auth/youtube":
+    get:
+      operationId: "initiate_youtube_oauth"
+      summary: "Initiate Google OAuth 2.0 browser consent flow. Returns redirect URL."
+      responses:
+        "200":
+          description: "OAuth redirect URL to open in browser."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/OAuthInitiateResponse"
+    delete:
+      operationId: "disconnect_youtube"
+      summary: "Revoke and delete the stored OAuth refresh token."
+      responses:
+        "200":
+          description: "Token revoked and deleted."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/OAuthStatusResponse"
+
+  "/api/auth/youtube/callback":
+    get:
+      operationId: "youtube_oauth_callback"
+      summary: "OAuth 2.0 callback — exchanges auth code for refresh token and stores encrypted."
+      parameters:
+        - name: "code"
+          in: "query"
+          required: true
+          schema:
+            type: "string"
+            description: "Authorization code from Google OAuth."
+        - name: "state"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            description: "CSRF state parameter."
+      responses:
+        "200":
+          description: "OAuth complete. Refresh token stored encrypted."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/OAuthStatusResponse"
+        "400":
+          description: "OAuth error or invalid authorization code."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/auth/youtube/status":
+    get:
+      operationId: "get_youtube_auth_status"
+      summary: "Check whether a valid Google OAuth token exists."
+      responses:
+        "200":
+          description: "OAuth connection status."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/OAuthStatusResponse"
+
+  "/api/upload":
+    post:
+      operationId: "start_upload"
+      summary: "Upload the processed video to YouTube as a Short."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/UploadRequest"
+      responses:
+        "202":
+          description: "Upload job accepted and started."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/UploadJobResponse"
+        "400":
+          description: "OAuth not connected or metadata not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/upload/{upload_id}/status":
+    parameters:
+      - name: "upload_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+    get:
+      operationId: "get_upload_status"
+      summary: "Poll YouTube upload job status."
+      responses:
+        "200":
+          description: "Current upload job state."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/UploadJobResponse"
+        "404":
+          description: "Upload job not found."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    OAuthInitiateResponse:
+      type: object
+      required: ["redirect_url"]
+      properties:
+        redirect_url:
+          type: string
+          description: "Google OAuth consent page URL. Open in browser to initiate consent."
+
+    OAuthStatusResponse:
+      type: object
+      required: ["connected"]
+      properties:
+        connected:
+          type: boolean
+          description: "Whether a valid encrypted refresh token exists."
+        email:
+          type: string
+          description: "Connected Google account email (present when connected=true)."
+
+    UploadRequest:
+      type: object
+      required: ["metadata_id"]
+      properties:
+        metadata_id:
+          type: string
+          description: "UUID of the confirmed metadata draft to upload."
+
+    UploadJobResponse:
+      type: object
+      required: ["id", "status"]
+      properties:
+        id:
+          type: string
+          description: "Upload job UUID."
+        metadata_id:
+          type: string
+          description: "Metadata draft UUID used for this upload."
+        status:
+          type: string
+          description: "Job status: pending, uploading, success, failed."
+        youtube_video_id:
+          type: string
+          description: "YouTube video ID (set when status=success)."
+        youtube_url:
+          type: string
+          description: "Full YouTube Shorts URL (set when status=success)."
+        progress_pct:
+          type: integer
+          description: "Upload progress 0-100 (set during status=uploading)."
+        error_message:
+          type: string
+          description: "Error detail when status=failed."
+
+    ErrorResponse:
+      type: object
+      required: ["error", "message"]
+      properties:
+        error:
+          type: string
+          description: "Machine-readable error code."
+        message:
+          type: string
+          description: "Human-readable error description."
+        details:
+          type: object
+          description: "Optional structured error detail."
