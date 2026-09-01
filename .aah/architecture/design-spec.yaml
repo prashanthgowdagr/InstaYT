@@ -379,7 +379,7 @@ screens:
           - set
           - editing
           - saving
-        data: "GET/PUT /api/settings/gemini-key"
+        data: "GET /api/settings · PUT /api/settings/gemini-key"
       - tag: B
         role: secondary
         compose: "Google account card (right column) — connected state (email + Disconnect) or not-connected state (Connect button → OAuth)"
