@@ -1,0 +1,97 @@
+{
+  "feature_id": "F-MOD-000",
+  "passed": false,
+  "error": "Invalid project .env: .env line 32: duplicate key 'DATABASE_URL'; .env line 33: duplicate key 'ENCRYPTION_KEY_SALT'; .env line 34: duplicate key 'FRONTEND_URL'; .env line 35: duplicate key 'GOOGLE_CLIENT_ID'; .env line 36: duplicate key 'GOOGLE_CLIENT_SECRET'; .env line 37: duplicate key 'OAUTH_TOKEN_FILE'",
+  "command": "uv run --directory backend python -m pytest tests/ -v",
+  "timestamp": "2026-09-01T14:51:07.092608+00:00",
+  "setup_status": "no_signal",
+  "block": true,
+  "env_validation_errors": [
+    "Invalid project .env: .env line 32: duplicate key 'DATABASE_URL'; .env line 33: duplicate key 'ENCRYPTION_KEY_SALT'; .env line 34: duplicate key 'FRONTEND_URL'; .env line 35: duplicate key 'GOOGLE_CLIENT_ID'; .env line 36: duplicate key 'GOOGLE_CLIENT_SECRET'; .env line 37: duplicate key 'OAUTH_TOKEN_FILE'"
+  ],
+  "schema_version": 2,
+  "producer": "run_feature_tests",
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "43c6698c0d2f4429ecaee37adca015140e0d17b98bb56043466c0ddcee7ca658",
+    "head_sha": "a034bbe69a66e2a93f1304cdb6cb2df03b70329a",
+    "clean": true
+  },
+  "inputs": {
+    "contract_hash": "3b40cb3187b8593be913e6c793898dd164535f03b491ec9a26a83e19faaa558e",
+    "test_input_hash": "374e9a75290add6fdfd021f3c13414bcdc1f29abf046a1e8c3b4a9287500dfca",
+    "test_paths": [
+      "backend/tests/test_f_mod_000.py"
+    ]
+  },
+  "execution": {
+    "actor": "implementer",
+    "attempt_id": "F-MOD-000-attempt-1",
+    "argv": [
+      "uv",
+      "run",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-09-01T14:51:04.960010+00:00",
+    "finished_at": "2026-09-01T14:51:07.092636+00:00",
+    "exit_code": 1
+  },
+  "status": "no_signal",
+  "artifacts": {
+    "junit_xml": {
+      "present": false
+    },
+    "failure_bundle": {
+      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+      "manifest": "reproduction.json",
+      "manifest_sha256": "d4e7d2e1f251d73ad7d5f6decd43298589778dcb2011b43eba3caced24080998"
+    }
+  },
+  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T14:51:07.092645+00:00"
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_feature_tests",
+      "--feature-id",
+      "F-MOD-000",
+      "--project-path",
+      "C:\\Users\\prashgr\\Music\\Projects",
+      "--subject-branch",
+      "develop",
+      "--actor",
+      "implementer",
+      "--attempt-id",
+      "F-MOD-000-attempt-1"
+    ],
+    "exit_code": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e14190e345830fa8069bf8b8707b0f2c751b07dc4bdbb40dd69142132c561e52",
+    "duration_ms": 2132,
+    "host_pid": 31916,
+    "timestamp": "2026-09-01T14:51:07.578325+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "95042d948ceddef01f64a914ca326d114ce094551973fddc85840db732c3051a"
+  }
+}
