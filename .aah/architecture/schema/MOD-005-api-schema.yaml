@@ -1,0 +1,90 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — Upload History (MOD-005)"
+  version: "1.0.0"
+  description: |
+    Upload history API. Returns paginated, filterable list of all past upload jobs
+    joined with their metadata drafts for display in the history dashboard.
+
+paths:
+  "/api/history":
+    get:
+      operationId: "list_upload_history"
+      summary: "Get paginated upload history with metadata titles."
+      parameters:
+        - name: "status"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            description: "Filter by upload status: pending, uploading, success, failed."
+        - name: "sort"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            description: "Sort order: newest (default) or oldest."
+        - name: "page"
+          in: "query"
+          required: false
+          schema:
+            type: "integer"
+            description: "Page number, 1-indexed (default 1)."
+        - name: "per_page"
+          in: "query"
+          required: false
+          schema:
+            type: "integer"
+            description: "Items per page (default 20, max 100)."
+      responses:
+        "200":
+          description: "Paginated upload history list."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/HistoryListResponse"
+
+components:
+  schemas:
+    HistoryItem:
+      type: object
+      required: ["id", "status", "created_at"]
+      properties:
+        id:
+          type: string
+          description: "Upload job UUID."
+        title:
+          type: string
+          description: "Video title from metadata_drafts (may be empty if AI generation failed)."
+        status:
+          type: string
+          description: "Upload status: pending, uploading, success, failed."
+        youtube_url:
+          type: string
+          description: "YouTube Shorts URL (present when status=success)."
+        created_at:
+          type: string
+          format: "date-time"
+          description: "Upload job creation timestamp."
+
+    HistoryListResponse:
+      type: object
+      required: ["items", "total", "page", "per_page"]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoryItem"
+          description: "Upload history records for the current page."
+        total:
+          type: integer
+          description: "Total matching records across all pages."
+        page:
+          type: integer
+          description: "Current page number."
+        per_page:
+          type: integer
+          description: "Items per page."
+        total_pages:
+          type: integer
+          description: "Total number of pages."

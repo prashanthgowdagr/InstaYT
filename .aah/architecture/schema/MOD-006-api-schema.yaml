@@ -1,0 +1,103 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — Settings and Secrets (MOD-006)"
+  version: "1.0.0"
+  description: |
+    Settings API for managing the Gemini API key and reading OAuth connection status.
+    All secrets are encrypted at rest using a machine-derived AES key (hardware ID + salt).
+    The raw key is never returned in any response.
+
+paths:
+  "/api/settings":
+    get:
+      operationId: "get_settings"
+      summary: "Get current app settings. API key values are always masked."
+      responses:
+        "200":
+          description: "App settings with masked key values."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/SettingsResponse"
+
+  "/api/settings/gemini-key":
+    put:
+      operationId: "save_gemini_key"
+      summary: "Encrypt and store the Gemini API key in SQLite."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/SaveGeminiKeyRequest"
+      responses:
+        "200":
+          description: "Key saved successfully. Returns masked confirmation."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/SettingsResponse"
+        "422":
+          description: "Invalid key format."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/api/settings/auth-status":
+    get:
+      operationId: "get_settings_auth_status"
+      summary: "Read OAuth connection state for display in Settings screen."
+      responses:
+        "200":
+          description: "OAuth connection status for the settings page."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/SettingsAuthStatusResponse"
+
+components:
+  schemas:
+    SaveGeminiKeyRequest:
+      type: object
+      required: ["key"]
+      properties:
+        key:
+          type: string
+          description: "Plaintext Gemini API key (must start with AIzaSy). Encrypted before storage — never persisted in plaintext."
+
+    SettingsResponse:
+      type: object
+      required: ["gemini_key_set"]
+      properties:
+        gemini_key_set:
+          type: boolean
+          description: "Whether a Gemini API key has been saved."
+        gemini_key_masked:
+          type: string
+          description: "Last 4 characters of the key with rest masked (e.g. '...X4aB'). Absent if key not set."
+
+    SettingsAuthStatusResponse:
+      type: object
+      required: ["connected"]
+      properties:
+        connected:
+          type: boolean
+          description: "Whether a valid Google OAuth refresh token exists."
+        email:
+          type: string
+          description: "Connected Google account email (present when connected=true)."
+
+    ErrorResponse:
+      type: object
+      required: ["error", "message"]
+      properties:
+        error:
+          type: string
+          description: "Machine-readable error code."
+        message:
+          type: string
+          description: "Human-readable error description."
+        details:
+          type: object
+          description: "Optional structured error detail."
