@@ -77,7 +77,7 @@ into the root first, then run the same command. Commit the configs with this mod
 
 ## Test Config
 
-- command: uv run --directory backend pytest tests/ -v
+- command: uv run --directory backend python -m pytest tests/ -v
 - test_paths:
   - backend/tests/test_f_mod_000.py
 
