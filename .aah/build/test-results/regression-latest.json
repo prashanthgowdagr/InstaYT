@@ -1,0 +1,148 @@
+{
+  "status": "fail",
+  "passed": false,
+  "exit_code": 2,
+  "command": "uv run --python 3.12 --with-requirements backend/requirements.txt --with pytest python -m pytest backend/tests/ -v --tb=short --junitxml=C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-won_znod.xml",
+  "total_features_tested": 7,
+  "summary": {
+    "total": 7,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 7,
+    "duration_s": 1.971
+  },
+  "test_cases": [
+    {
+      "name": "tests.test_f_mod_000",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_001",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_002",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_003",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_004",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_005",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    },
+    {
+      "name": "tests.test_f_mod_006",
+      "classname": "",
+      "status": "error",
+      "duration_s": 0.0
+    }
+  ],
+  "failures": [
+    {
+      "name": "tests.test_f_mod_000",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_000.py:24: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_001",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_001.py:23: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_002",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_002.py:29: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_003",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_003.py:28: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_004",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_004.py:30: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_005",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_005.py:27: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    },
+    {
+      "name": "tests.test_f_mod_006",
+      "classname": "",
+      "message": "collection failure",
+      "traceback": "backend\\tests\\test_f_mod_006.py:24: in <module>\n    from fastapi.testclient import TestClient\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\n    from starlette.testclient import TestClient as TestClient  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+    }
+  ],
+  "stdout_tail": "e-packages\\starlette\\testclient.py:41: in <module>\r\n    raise RuntimeError(\r\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\r\nE   You can install this with:\r\nE       $ pip install httpx2\r\n__________________ ERROR collecting tests/test_f_mod_006.py ___________________\r\nbackend\\tests\\test_f_mod_006.py:24: in <module>\r\n    from fastapi.testclient import TestClient\r\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\fastapi\\testclient.py:1: in <module>\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n..\\..\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-0b6d4f98-qulm48jg\\cache\\uv\\archive-v0\\Fwte0Eu9uPvFOIRj\\Lib\\site-packages\\starlette\\testclient.py:41: in <module>\r\n    raise RuntimeError(\r\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\r\nE   You can install this with:\r\nE       $ pip install httpx2\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-won_znod.xml -\r\n=========================== short test summary info ===========================\r\nERROR backend\\tests\\test_f_mod_000.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_001.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_002.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_003.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_004.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_005.py - RuntimeError: The starlette.testclien...\r\nERROR backend\\tests\\test_f_mod_006.py - RuntimeError: The starlette.testclien...\r\n!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!\r\n============================== 7 errors in 2.03s ==============================\r\n",
+  "stderr_tail": "Downloading pygments (1.2MiB)\nDownloading cryptography (3.7MiB)\nDownloading sqlalchemy (2.1MiB)\nDownloading pydantic-core (1.9MiB)\n Downloaded pydantic-core\n Downloaded cryptography\n Downloaded sqlalchemy\n Downloaded pygments\nInstalled 33 packages in 2.98s\n",
+  "timestamp": "2026-09-01T19:20:33.770182+00:00",
+  "subject": {
+    "branch": "develop",
+    "commit_sha": "82c714b85a05837a56e7186c192858e04392b6a504e22cd99376c6cd8655ba5f"
+  },
+  "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-regression-regression-attempt-0b6d4f98",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T19:20:33.770319+00:00"
+  },
+  "artifacts": {
+    "failure_bundle": {
+      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-regression-regression-attempt-0b6d4f98",
+      "manifest": "reproduction.json"
+    }
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_regression_suite",
+      "--project-path",
+      "C:\\Users\\prashgr\\Music\\Projects",
+      "--subject-branch",
+      "develop"
+    ],
+    "exit_code": 2,
+    "stdout_sha256": "231276eaa9180a8f701b408eece10ecabdb400718aaeb698f8aa160551c0570b",
+    "stderr_sha256": "987655283da4626a9cd592999b82af49f2a3d2496824047e3dea80e6370fb25f",
+    "duration_ms": 35890,
+    "host_pid": 33408,
+    "timestamp": "2026-09-01T19:20:35.348245+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "900172e1e1e70f77cb2c2b903887b5f34dd3a97d0cf9bc1f2ceb2f37ded4092c"
+  }
+}

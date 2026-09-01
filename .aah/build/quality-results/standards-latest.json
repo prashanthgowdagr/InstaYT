@@ -1,0 +1,82 @@
+{
+  "scope": "project",
+  "wave": null,
+  "scopes": [
+    {
+      "stack": "python",
+      "root": "backend",
+      "files": []
+    },
+    {
+      "stack": "node",
+      "root": "frontend",
+      "files": []
+    }
+  ],
+  "overall_passed": true,
+  "verdict": "PASS",
+  "status": "pass",
+  "linting": {
+    "passed": true,
+    "status": "pass",
+    "message": "linting completed for 2 package scopes"
+  },
+  "static_analysis": {
+    "passed": true,
+    "status": "pass",
+    "message": "static_analysis completed for 2 package scopes"
+  },
+  "coverage": {
+    "passed": true,
+    "status": "not_applicable"
+  },
+  "type_check": {
+    "passed": true,
+    "status": "not_applicable"
+  },
+  "findings": {
+    "linting": "=== python:backend ===\nAll checks passed!\n\n=== node:frontend ===\n\n> instayt-frontend@0.1.0 lint\n> eslint .\n\n\nC:\\Users\\prashgr\\Music\\Projects\\frontend\\src\\components\\Layout.tsx\n  2:10  warning  'cn' is defined but never used  @typescript-eslint/no-unused-vars\n\n\u00e2\u0153\u2013 1 problem (0 errors, 1 warning)\n\n",
+    "static_analysis": "=== python:backend ===\n_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html\",\r\n      \"test_id\": \"B603\",\r\n      \"test_name\": \"subprocess_without_shell_equals_true\"\r\n    },\r\n    {\r\n      \"code\": \"82     try:\\n83         result = subprocess.run(\\n84             [\\n85                 \\\"ffprobe\\\",\\n86                 \\\"-v\\\",\\n87                 \\\"quiet\\\",\\n88                 \\\"-print_format\\\",\\n89                 \\\"json\\\",\\n90                 \\\"-show_entries\\\",\\n91                 \\\"format=duration\\\",\\n92                 file_path,\\n93             ],\\n94             capture_output=True,\\n95             text=True,\\n96             timeout=30,\\n97             check=False,\\n98         )\\n99         if result.returncode == 0:\\n\",\r\n      \"col_offset\": 17,\r\n      \"end_col_offset\": 9,\r\n      \"filename\": \".\\\\services\\\\yt_dlp_service.py\",\r\n      \"issue_confidence\": \"HIGH\",\r\n      \"issue_cwe\": {\r\n        \"id\": 78,\r\n        \"link\": \"https://cwe.mitre.org/data/definitions/78.html\"\r\n      },\r\n      \"issue_severity\": \"LOW\",\r\n      \"issue_text\": \"Starting a process with a partial executable path\",\r\n      \"line_number\": 83,\r\n      \"line_range\": [\r\n        83,\r\n        84,\r\n        85,\r\n        86,\r\n        87,\r\n        88,\r\n        89,\r\n        90,\r\n        91,\r\n        92,\r\n        93,\r\n        94,\r\n        95,\r\n        96,\r\n        97,\r\n        98\r\n      ],\r\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html\",\r\n      \"test_id\": \"B607\",\r\n      \"test_name\": \"start_process_with_partial_path\"\r\n    },\r\n    {\r\n      \"code\": \"82     try:\\n83         result = subprocess.run(\\n84             [\\n85                 \\\"ffprobe\\\",\\n86                 \\\"-v\\\",\\n87                 \\\"quiet\\\",\\n88                 \\\"-print_format\\\",\\n89                 \\\"json\\\",\\n90                 \\\"-show_entries\\\",\\n91                 \\\"format=duration\\\",\\n92                 file_path,\\n93             ],\\n94             capture_output=True,\\n95             text=True,\\n96             timeout=30,\\n97             check=False,\\n98         )\\n99         if result.returncode == 0:\\n\",\r\n      \"col_offset\": 17,\r\n      \"end_col_offset\": 9,\r\n      \"filename\": \".\\\\services\\\\yt_dlp_service.py\",\r\n      \"issue_confidence\": \"HIGH\",\r\n      \"issue_cwe\": {\r\n        \"id\": 78,\r\n        \"link\": \"https://cwe.mitre.org/data/definitions/78.html\"\r\n      },\r\n      \"issue_severity\": \"LOW\",\r\n      \"issue_text\": \"subprocess call - check for execution of untrusted input.\",\r\n      \"line_number\": 83,\r\n      \"line_range\": [\r\n        83,\r\n        84,\r\n        85,\r\n        86,\r\n        87,\r\n        88,\r\n        89,\r\n        90,\r\n        91,\r\n        92,\r\n        93,\r\n        94,\r\n        95,\r\n        96,\r\n        97,\r\n        98\r\n      ],\r\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html\",\r\n      \"test_id\": \"B603\",\r\n      \"test_name\": \"subprocess_without_shell_equals_true\"\r\n    }\r\n  ]\r\n}\n=== node:frontend ===\n"
+  },
+  "commands": {
+    "linting": [
+      "uv run --python 3.12 --no-project --with ruff ruff check . --output-format=concise",
+      "npm run lint"
+    ],
+    "static_analysis": [
+      "uv run --python 3.12 --no-project --with bandit bandit -r . --exclude ./.aah,./.claude,./.git,./.venv,./__pycache__,./node_modules,./tests,./venv -f json",
+      "npx eslint . --rule '{\"no-eval\": \"error\"}' --format=json"
+    ]
+  },
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "82c714b85a05837a56e7186c192858e04392b6a504e22cd99376c6cd8655ba5f",
+    "head_sha": "6692a636f9bafc14e4523ca9b211be33bbbcf623",
+    "clean": true
+  },
+  "schema_version": 1,
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.quality_checks",
+      "run-project",
+      "--project-path",
+      "C:\\Users\\prashgr\\Music\\Projects",
+      "--subject-branch",
+      "develop"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "62e5aa978084d90925b01162e04a03007e5b8c840c20ffc69c423b06a6071f61",
+    "stderr_sha256": "dc9a8c11aa5f63503f2c07621c0051113e9ade99720a6e926daded145b0fa258",
+    "duration_ms": 121061,
+    "host_pid": 19892,
+    "timestamp": "2026-09-01T19:19:34.670990+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "2c1ca2d3be1df676f833ee78b4aaa6fe8c5a06a19ef6e72ff425e8e4e5660bf3"
+  }
+}
