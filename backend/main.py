@@ -27,6 +27,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from api.auth import router as auth_router
+from api.history import router as history_router
 from api.ingest import router as ingest_router
 from api.metadata import router as metadata_router
 from api.process import router as process_router
@@ -66,6 +67,7 @@ class HealthResponse(BaseModel):
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 app.include_router(auth_router)
+app.include_router(history_router)
 app.include_router(ingest_router)
 app.include_router(process_router)
 app.include_router(settings_router)
