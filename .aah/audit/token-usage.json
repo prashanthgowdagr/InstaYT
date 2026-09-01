@@ -1,13 +1,13 @@
 {
-  "total_all_tokens": 137308714,
-  "total_io_tokens": 749363,
-  "total_cache_tokens": 136559351,
-  "total_input_tokens": 1774,
-  "total_output_tokens": 747589,
-  "total_cache_read_tokens": 131906941,
-  "total_cache_creation_tokens": 4652410,
+  "total_all_tokens": 148928657,
+  "total_io_tokens": 805223,
+  "total_cache_tokens": 148123434,
+  "total_input_tokens": 1901,
+  "total_output_tokens": 803322,
+  "total_cache_read_tokens": 143100772,
+  "total_cache_creation_tokens": 5022662,
   "session_count": 2,
-  "updated_at": "2026-09-01T17:59:12.329758+00:00",
+  "updated_at": "2026-09-01T18:27:58.107899+00:00",
   "sessions": [
     {
       "session_id": "2fb6c847-e394-45db-b79b-d35d59b40176",
@@ -44,16 +44,16 @@
     },
     {
       "session_id": "12d5219e-a521-4b9a-98ba-b7f9ee5ad927",
-      "timestamp": "2026-09-01T17:59:12.329758+00:00",
-      "input_tokens": 1543,
-      "output_tokens": 656510,
-      "cache_read_input_tokens": 119398777,
-      "cache_creation_input_tokens": 4341292,
-      "total_io_tokens": 658053,
-      "total_cache_tokens": 123740069,
-      "total_all_tokens": 124398122,
-      "main_thread_tokens": 42479941,
-      "subagent_tokens": 81918181,
+      "timestamp": "2026-09-01T18:27:58.107899+00:00",
+      "input_tokens": 1670,
+      "output_tokens": 712243,
+      "cache_read_input_tokens": 130592608,
+      "cache_creation_input_tokens": 4711544,
+      "total_io_tokens": 713913,
+      "total_cache_tokens": 135304152,
+      "total_all_tokens": 136018065,
+      "main_thread_tokens": 43887249,
+      "subagent_tokens": 92130816,
       "by_phase": {
         "architecture": {
           "input_tokens": 411,
@@ -74,13 +74,13 @@
           "total_all_tokens": 14516422
         },
         "build": {
-          "input_tokens": 852,
-          "output_tokens": 281744,
-          "cache_read_input_tokens": 79822358,
-          "cache_creation_input_tokens": 2382586,
-          "total_io_tokens": 282596,
-          "total_cache_tokens": 82204944,
-          "total_all_tokens": 82487540
+          "input_tokens": 979,
+          "output_tokens": 337477,
+          "cache_read_input_tokens": 91016189,
+          "cache_creation_input_tokens": 2752838,
+          "total_io_tokens": 338456,
+          "total_cache_tokens": 93769027,
+          "total_all_tokens": 94107483
         }
       }
     }
@@ -89,13 +89,13 @@
     {
       "model": "claude-sonnet-4-6",
       "sessions": 2,
-      "input_tokens": 1774,
-      "output_tokens": 747589,
-      "cache_read_input_tokens": 131906941,
-      "cache_creation_input_tokens": 4652410,
-      "total_io_tokens": 749363,
-      "total_cache_tokens": 136559351,
-      "total_all_tokens": 137308714
+      "input_tokens": 1901,
+      "output_tokens": 803322,
+      "cache_read_input_tokens": 143100772,
+      "cache_creation_input_tokens": 5022662,
+      "total_io_tokens": 805223,
+      "total_cache_tokens": 148123434,
+      "total_all_tokens": 148928657
     }
   ]
 }
