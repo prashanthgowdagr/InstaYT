@@ -1,0 +1,2 @@
+warning: `--extra dev` has no effect when used outside of a project
+C:\Users\prashgr\Music\Projects\backend\.venv\Scripts\python.exe: No module named pytest

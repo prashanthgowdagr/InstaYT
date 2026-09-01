@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-2-6e4a4f2a",
+  "created_at": "2026-09-01T15:03:49.879791+00:00",
+  "subject": {
+    "commit_sha": "43c6698c0d2f4429ecaee37adca015140e0d17b98bb56043466c0ddcee7ca658",
+    "branch": "develop",
+    "rel_path": "."
+  },
+  "execution": {
+    "argv": [
+      "uv",
+      "run",
+      "--extra",
+      "dev",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/",
+      "-v"
+    ],
+    "cwd": ".",
+    "adapter": "Python,FastAPI,React,TypeScript,SQLite,SQLAlchemy,Alembic,Tailwind CSS,shadcn/ui,Docker Compose,FFmpeg,yt-dlp,google-generativeai",
+    "seed": null,
+    "started_at": "2026-09-01T15:03:37.743259+00:00",
+    "finished_at": "2026-09-01T15:03:49.877009+00:00",
+    "exit_code": 1
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": null,
+    "docker": null
+  },
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-2-6e4a4f2a",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T15:03:49.862087+00:00"
+  },
+  "diagnostic": null,
+  "logs": {
+    "stderr": {
+      "file": "stderr.log",
+      "sha256": "13fecd3c1124bc762e9974a878305ec1cd22742b15a9bac88c17ff1ae4ff8509",
+      "bytes": 158
+    },
+    "stdout": {
+      "file": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "dropped_log_streams": [],
+  "retention": {
+    "local_log_days": 30,
+    "metadata_retention": "milestone",
+    "source": "fixed"
+  }
+}
