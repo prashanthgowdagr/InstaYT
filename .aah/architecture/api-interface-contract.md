@@ -249,7 +249,6 @@ Poll `GET /api/metadata/{metadata_id}` — when `status=ready` the full metadata
 |----------|--------|---------|------|--------|
 | `/api/settings` | GET | Fetch current settings (keys masked) | none | planned |
 | `/api/settings/gemini-key` | PUT | Encrypt and store Gemini API key | none | planned |
-| `/api/settings/auth-status` | GET | Read OAuth connection state | none | planned |
 
 ### 2. Request / Response Contracts
 
