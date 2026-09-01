@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design token CSS variables ───────────────────────────────────────────────
+   Mirrors .aah/architecture/design-spec.yaml tokens exactly.
+   Component styles reference var(--<token>) — never ad-hoc hex values.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --ink: #080d08;
+  --surface: #0e170e;
+  --card: #162416;
+  --accent: #22c55e;
+  --accent-bright: #86efac;
+  --accent-glow: rgba(34, 197, 94, 0.2);
+  --text: #ecfce5;
+  --text-muted: #6ee7b7;
+  --text-dim: #4b6f5a;
+  --border: #1a3020;
+  --border-strong: #22c55e;
+
+  /* Spacing tokens */
+  --page-padding: 40px;
+  --section-gap: 24px;
+  --panel-internal: 28px;
+  --field-gap: 15px;
+
+  /* Radius tokens */
+  --radius-card: 12px;
+  --radius-inner: 8px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}

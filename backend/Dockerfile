@@ -1,0 +1,36 @@
+# InstaYT backend Dockerfile
+#
+# Build context: project root (./)
+# Run: docker compose up (see docker-compose.yml)
+#
+# FFmpeg is installed inside the image so no host install is required.
+# The Python path is set to /app so both `config.*` and application modules
+# are importable without sys.path manipulation.
+
+FROM python:3.11-slim
+
+# ── System dependencies: FFmpeg ───────────────────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Working directory ─────────────────────────────────────────────────────────
+WORKDIR /app
+
+# ── Python dependencies ───────────────────────────────────────────────────────
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Application code ──────────────────────────────────────────────────────────
+# Copy backend source tree (includes backend/config/env_check.py → /app/config/).
+COPY backend/ /app/
+
+# ── Environment ───────────────────────────────────────────────────────────────
+# PYTHONPATH=/app ensures `from config.env_check import check_env` resolves
+# to /app/config/env_check.py when running from any sub-directory.
+ENV PYTHONPATH=/app
+
+# ── Entrypoint ────────────────────────────────────────────────────────────────
+# Run Alembic migrations then start the server.
+# The `&&` ensures a migration failure prevents the server from starting.
+CMD alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8000
