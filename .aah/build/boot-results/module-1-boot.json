@@ -1,0 +1,10 @@
+{
+  "module": 1,
+  "feature": "F-MOD-001",
+  "all_healthy": true,
+  "logs": ".aah/build/boot-logs/",
+  "services": [
+    {"name": "backend", "url": "http://localhost:8000/health", "http_code": 200, "healthy": true, "pid": 1979},
+    {"name": "frontend", "url": "http://localhost:5173", "http_code": 200, "healthy": true, "pid": 2005}
+  ]
+}

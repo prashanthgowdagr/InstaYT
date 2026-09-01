@@ -1,0 +1,9 @@
+services:
+  - name: backend
+    cwd: backend
+    command: uv run --with python-dotenv python -m uvicorn main:app --port 8000 --env-file ../.env
+    health: http://localhost:8000/health
+  - name: frontend
+    cwd: frontend
+    command: npm run dev
+    health: http://localhost:5173
