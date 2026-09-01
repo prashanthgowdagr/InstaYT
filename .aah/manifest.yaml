@@ -4,7 +4,8 @@ current_phase: plan
 complexity_tier: null
 completed_artifacts: []
 stack_choices:
-  primary: python,react
+  primary: Python,FastAPI,React,TypeScript,SQLite,SQLAlchemy,Alembic,Tailwind CSS,shadcn/ui,Docker
+    Compose,FFmpeg,yt-dlp,google-generativeai
 features:
   runtime_profile_v1: report_only
   runtime_cloud_probes_v1: false
@@ -22,4 +23,4 @@ delegated_to: null
 delegation_timestamp: null
 synthesis_mode: null
 created_at: '2026-08-31T18:55:17.490214+00:00'
-updated_at: '2026-09-01T10:54:38.384247+00:00'
+updated_at: '2026-09-01T10:56:11.514017+00:00'
