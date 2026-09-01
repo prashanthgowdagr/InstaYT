@@ -110,6 +110,10 @@ produces:
 
 ## Test Config
 
+- command: uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/test_f_mod_004.py -v
+- test_paths:
+  - backend/tests/test_f_mod_004.py
+
 ## Constraints
 
 ## Applicable Standards
