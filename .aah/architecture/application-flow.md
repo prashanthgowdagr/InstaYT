@@ -293,7 +293,9 @@ sequenceDiagram
     GOAUTH-->>API: refresh_token
     API->>API: Encrypt refresh token (machine-derived key)
     API->>API: Write encrypted token file
-    API-->>FE: {status: connected, email}
+    API-->>FE: 302 redirect to http://localhost:5173/auth/callback?status=connected
+    FE->>API: GET /api/auth/youtube/status
+    API-->>FE: {connected: true, email}
 
     U->>FE: Review metadata summary, click Upload
     FE->>API: POST /api/upload {metadata_id}

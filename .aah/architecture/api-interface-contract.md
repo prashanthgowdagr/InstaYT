@@ -163,7 +163,7 @@ One doc covers all modules. Detailed per-module OpenAPI 3.1 contracts live in `.
 
 **Query params:** `code` (required), `state` (optional)
 
-**Response (200)** — OAuthStatusResponse (connected=true, email)
+**Response (302)** — Returns 302 redirect to `http://localhost:5173/auth/callback?status=connected` — not a JSON response. The browser follows the redirect back to the React SPA, which then calls `GET /api/auth/youtube/status` to retrieve the connected state and email.
 
 #### GET /api/auth/youtube/status
 

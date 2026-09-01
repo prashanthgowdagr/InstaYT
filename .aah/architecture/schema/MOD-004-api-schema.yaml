@@ -47,12 +47,13 @@ paths:
             type: "string"
             description: "CSRF state parameter."
       responses:
-        "200":
-          description: "OAuth complete. Refresh token stored encrypted."
-          content:
-            "application/json":
+        "302":
+          description: "OAuth complete — redirect browser back to React SPA at http://localhost:5173/auth/callback with status query param."
+          headers:
+            Location:
               schema:
-                $ref: "#/components/schemas/OAuthStatusResponse"
+                type: string
+              description: "Redirect target, e.g. http://localhost:5173/auth/callback?status=connected"
         "400":
           description: "OAuth error or invalid authorization code."
           content:
