@@ -65,6 +65,7 @@ class MetadataDraft(Base):
 
     id = Column(String, primary_key=True)  # UUID
     process_id = Column(String, ForeignKey("process_jobs.id"), nullable=False)
+    status = Column(String, nullable=False, default="generating")  # generating|ready
     niche = Column(String, nullable=True)
     title = Column(String, nullable=True)
     description = Column(String, nullable=True)

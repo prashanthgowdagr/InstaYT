@@ -27,6 +27,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from api.ingest import router as ingest_router
+from api.metadata import router as metadata_router
 from api.process import router as process_router
 from api.settings import router as settings_router
 
@@ -65,6 +66,7 @@ class HealthResponse(BaseModel):
 app.include_router(ingest_router)
 app.include_router(process_router)
 app.include_router(settings_router)
+app.include_router(metadata_router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"])
