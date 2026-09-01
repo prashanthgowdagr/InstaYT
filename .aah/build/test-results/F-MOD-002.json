@@ -1,0 +1,220 @@
+{
+  "feature_id": "F-MOD-002",
+  "passed": true,
+  "exit_code": 0,
+  "command": "uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/test_f_mod_002.py -v",
+  "summary": {
+    "total": 18,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 2,
+    "errors": 0,
+    "duration_s": 6.878
+  },
+  "test_cases": [
+    {
+      "name": "test_f_mod_002_unknown_ingest_id_returns_404",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 3.977
+    },
+    {
+      "name": "test_f_mod_002_non_ready_ingest_returns_404",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.02
+    },
+    {
+      "name": "test_f_mod_002_error_status_ingest_returns_404",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.019
+    },
+    {
+      "name": "test_f_mod_002_source_file_missing_returns_404",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.021
+    },
+    {
+      "name": "test_f_mod_002_trim_window_exceeds_60s_returns_422",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.023
+    },
+    {
+      "name": "test_f_mod_002_trim_window_exactly_60s_is_accepted",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.088
+    },
+    {
+      "name": "test_f_mod_002_trim_end_lte_trim_start_returns_422",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.049
+    },
+    {
+      "name": "test_f_mod_002_ready_ingest_with_existing_file_returns_202",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.104
+    },
+    {
+      "name": "test_f_mod_002_response_has_converting_status",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.087
+    },
+    {
+      "name": "test_f_mod_002_creates_process_job_row_in_db",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.299
+    },
+    {
+      "name": "test_f_mod_002_duplicate_submissions_create_distinct_rows",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.322
+    },
+    {
+      "name": "test_f_mod_002_ffmpeg_failure_sets_status_error",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.111
+    },
+    {
+      "name": "test_f_mod_002_trim_params_stored_in_db",
+      "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
+      "status": "passed",
+      "duration_s": 0.089
+    },
+    {
+      "name": "test_f_mod_002_status_unknown_id_returns_404",
+      "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
+      "status": "passed",
+      "duration_s": 0.012
+    },
+    {
+      "name": "test_f_mod_002_status_known_id_returns_200",
+      "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
+      "status": "passed",
+      "duration_s": 0.174
+    },
+    {
+      "name": "test_f_mod_002_status_response_has_required_fields",
+      "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
+      "status": "passed",
+      "duration_s": 0.11
+    },
+    {
+      "name": "test_f_mod_002_ffmpeg_success_transitions_to_done",
+      "classname": "tests.test_f_mod_002.TestFMod002FfmpegPipeline",
+      "status": "skipped",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_002_output_is_1080x1920_h264",
+      "classname": "tests.test_f_mod_002.TestFMod002FfmpegPipeline",
+      "status": "skipped",
+      "duration_s": 0.0
+    }
+  ],
+  "failures": [],
+  "stdout": "s_422 PASSED [ 38%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ready_ingest_with_existing_file_returns_202 PASSED [ 44%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_response_has_converting_status PASSED [ 50%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_creates_process_job_row_in_db PASSED [ 55%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_duplicate_submissions_create_distinct_rows PASSED [ 61%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ffmpeg_failure_sets_status_error PASSED [ 66%]\r\ntests/test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_params_stored_in_db PASSED [ 72%]\r\ntests/test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_unknown_id_returns_404 PASSED [ 77%]\r\ntests/test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_known_id_returns_200 PASSED [ 83%]\r\ntests/test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_response_has_required_fields PASSED [ 88%]\r\ntests/test_f_mod_002.py::TestFMod002FfmpegPipeline::test_f_mod_002_ffmpeg_success_transitions_to_done SKIPPED [ 94%]\r\ntests/test_f_mod_002.py::TestFMod002FfmpegPipeline::test_f_mod_002_output_is_1080x1920_h264 SKIPPED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-002-implementer-f-mod-002-attempt-1-21e3b78e-1qlojbaz\\junit.xml -\r\n================== 16 passed, 2 skipped, 1 warning in 6.89s ===================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 1.40s\n",
+  "timestamp": "2026-09-01T17:53:29.969264+00:00",
+  "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
+  "subject_unchanged": true,
+  "schema_version": 2,
+  "producer": "run_feature_tests",
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "b53a57536bdac9edddc30146a85f2767a8fe716266a525fcc1dd6322fe93b3a6",
+    "head_sha": "9e7acdc698b335f39a376159b2c62ff0a0dbd2c3",
+    "clean": true
+  },
+  "inputs": {
+    "contract_hash": "5c0c11d9f407c575c1c03fe729634f6211b384567a3356fab335ed112526e703",
+    "test_input_hash": "47f0e9a0195ce5ad478b94b83cb25799af118c887d5bf524398eeafed7daa749",
+    "test_paths": [
+      "backend/tests/test_f_mod_002.py"
+    ]
+  },
+  "execution": {
+    "actor": "implementer",
+    "attempt_id": "F-MOD-002-attempt-1",
+    "argv": [
+      "uv",
+      "run",
+      "--with",
+      "pytest",
+      "--with",
+      "httpx",
+      "--with",
+      "pytest-anyio",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_f_mod_002.py",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-09-01T17:53:01.840265+00:00",
+    "finished_at": "2026-09-01T17:53:30.894690+00:00",
+    "exit_code": 0
+  },
+  "status": "pass",
+  "artifacts": {
+    "junit_xml": {
+      "present": true,
+      "name": "junit.xml",
+      "count": 1,
+      "sha256": "d3f34cabab3a6caeefabab7b5c85cf5dffaa2c87d99e2a3db3ea042665078fb2"
+    }
+  },
+  "run_id": "aah-projects-w-f-mod-002-implementer-f-mod-002-attempt-1-21e3b78e",
+  "setup_status": "not_applicable",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-002-implementer-f-mod-002-attempt-1-21e3b78e",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T17:53:30.894727+00:00"
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_feature_tests",
+      "--feature-id",
+      "F-MOD-002",
+      "--project-path",
+      "C:/Users/prashgr/Music/Projects",
+      "--subject-branch",
+      "develop",
+      "--actor",
+      "implementer",
+      "--attempt-id",
+      "F-MOD-002-attempt-1"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "7a50a4e578e39ebdf914f42ffb9cb7192d5c16b477daa1bec2a2ba75510a0cde",
+    "stderr_sha256": "7bab5555e4f5446c8ffe8dbaab348078924689ac3e39f8e281d9c8542892fdb5",
+    "duration_ms": 28101,
+    "host_pid": 34704,
+    "timestamp": "2026-09-01T17:53:32.323750+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "4e4873a0e43792d7b406f9105d7805fa7c5694b36574135e07dd01664a945cc4"
+  }
+}
