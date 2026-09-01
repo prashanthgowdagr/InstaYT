@@ -200,14 +200,19 @@ sequenceDiagram
     activate GEM
     GEM-->>API: title, description, hashtags, keywords, category, niche
     deactivate GEM
-    API->>DB: INSERT metadata_drafts (ai_generated=true)
-    API-->>FE: metadata object
+    API->>DB: INSERT metadata_drafts (ai_generated=true, status=generating)
+    API-->>FE: 202 {metadata_id, status: generating}
+    loop Poll until status != generating
+        FE->>API: GET /api/metadata/{metadata_id}
+        API-->>FE: {status: ready, ...metadata fields}
+    end
     FE-->>U: Show pre-filled editable metadata form
 
     alt Gemini API failure
         GEM-->>API: Error response
-        API->>DB: INSERT metadata_drafts (ai_generated=false, empty fields)
-        API-->>FE: {ai_generated: false, fields: empty}
+        API->>DB: INSERT metadata_drafts (ai_generated=false, status=ready, empty fields)
+        API-->>FE: 202 {metadata_id, status: generating}
+        Note over FE,API: Poll resolves to status=ready with empty fields
         FE-->>U: Show empty form with warning banner
     end
 ```

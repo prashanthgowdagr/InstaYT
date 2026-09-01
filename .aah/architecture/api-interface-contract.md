@@ -114,12 +114,22 @@ One doc covers all modules. Detailed per-module OpenAPI 3.1 contracts live in `.
 | `process_id` | string (UUID) | yes | Must reference a completed process_jobs record |
 | `niche_hint` | string | no | Optional topic hint to improve AI accuracy |
 
-**Response (200)** — MetadataDraftResponse
+**Response (202)** — MetadataJobAccepted
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `metadata_id` | string | UUID of the new metadata draft. Poll `GET /api/metadata/{metadata_id}` until `status != generating`. |
+| `status` | string | Always `generating` on 202 |
+
+Poll `GET /api/metadata/{metadata_id}` — when `status=ready` the full metadata fields are populated. On Gemini failure, `status=ready` with empty fields and `ai_generated=false`.
+
+**Metadata draft fields (from GET /api/metadata/{id})**
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | Metadata draft UUID |
 | `process_id` | string | Parent process job UUID |
+| `status` | string | `generating`, `ready`, `error` |
 | `niche` | string | Detected or user-provided niche |
 | `title` | string | AI-generated or empty |
 | `description` | string | AI-generated or empty |
