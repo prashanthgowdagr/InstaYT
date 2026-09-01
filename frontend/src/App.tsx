@@ -28,6 +28,7 @@ export default function App() {
         <Route path="/processing" element={<ProcessingPage />} />
         <Route path="/metadata" element={<MetadataPage />} />
         <Route path="/upload" element={<UploadPage />} />
+        <Route path="/auth/callback" element={<UploadPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>

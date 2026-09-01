@@ -91,6 +91,7 @@ class Upload(Base):
     youtube_video_id = Column(String, nullable=True)
     youtube_url = Column(String, nullable=True)
     status = Column(String, nullable=False, default="pending")  # pending|uploading|success|failed
+    progress_pct = Column(Integer, nullable=True, default=0)
     error_message = Column(String, nullable=True)
     created_at = Column(
         DateTime, nullable=False, default=datetime.datetime.utcnow
