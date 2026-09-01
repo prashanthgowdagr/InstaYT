@@ -1,0 +1,1 @@
+Invalid project .env: .env line 32: duplicate key 'DATABASE_URL'; .env line 33: duplicate key 'ENCRYPTION_KEY_SALT'; .env line 34: duplicate key 'FRONTEND_URL'; .env line 35: duplicate key 'GOOGLE_CLIENT_ID'; .env line 36: duplicate key 'GOOGLE_CLIENT_SECRET'; .env line 37: duplicate key 'OAUTH_TOKEN_FILE'
