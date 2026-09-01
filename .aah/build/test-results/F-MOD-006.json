@@ -1,0 +1,202 @@
+{
+  "feature_id": "F-MOD-006",
+  "passed": true,
+  "exit_code": 0,
+  "command": "uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/test_f_mod_006.py -v",
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "duration_s": 3.268
+  },
+  "test_cases": [
+    {
+      "name": "test_f_mod_006_get_no_key_returns_200",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.473
+    },
+    {
+      "name": "test_f_mod_006_get_no_key_gemini_key_set_false",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.015
+    },
+    {
+      "name": "test_f_mod_006_get_no_key_no_masked_field",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.018
+    },
+    {
+      "name": "test_f_mod_006_get_with_key_gemini_key_set_true",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.044
+    },
+    {
+      "name": "test_f_mod_006_get_with_key_masked_format",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.018
+    },
+    {
+      "name": "test_f_mod_006_get_no_raw_ciphertext_in_response",
+      "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
+      "status": "passed",
+      "duration_s": 0.014
+    },
+    {
+      "name": "test_f_mod_006_put_valid_key_returns_200",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.008
+    },
+    {
+      "name": "test_f_mod_006_put_valid_key_returns_gemini_key_set_true",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.01
+    },
+    {
+      "name": "test_f_mod_006_put_valid_key_returns_correct_masked_suffix",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.01
+    },
+    {
+      "name": "test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.004
+    },
+    {
+      "name": "test_f_mod_006_put_invalid_key_error_message_contains_aizasy",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.003
+    },
+    {
+      "name": "test_f_mod_006_put_invalid_key_no_write_to_db",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.015
+    },
+    {
+      "name": "test_f_mod_006_put_upserts_no_duplicate_rows",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.049
+    },
+    {
+      "name": "test_f_mod_006_put_update_new_key_reflects_in_response",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.037
+    },
+    {
+      "name": "test_f_mod_006_put_update_new_key_reflects_in_get",
+      "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
+      "status": "passed",
+      "duration_s": 0.038
+    }
+  ],
+  "failures": [],
+  "stdout": "SSED [ 26%]\r\ntests/test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_with_key_masked_format PASSED [ 33%]\r\ntests/test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_raw_ciphertext_in_response PASSED [ 40%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_200 PASSED [ 46%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_gemini_key_set_true PASSED [ 53%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_correct_masked_suffix PASSED [ 60%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422 PASSED [ 66%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_error_message_contains_aizasy PASSED [ 73%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_write_to_db PASSED [ 80%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_upserts_no_duplicate_rows PASSED [ 86%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_response PASSED [ 93%]\r\ntests/test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_get PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-006-implementer-f-mod-006-attempt-1-5223f85c-upg2b6on\\junit.xml -\r\n======================== 15 passed, 1 warning in 3.27s ========================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 1.97s\n",
+  "timestamp": "2026-09-01T17:14:17.317156+00:00",
+  "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
+  "subject_unchanged": true,
+  "schema_version": 2,
+  "producer": "run_feature_tests",
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "cb8e74141ecbca6f625e2573929d74ae0af9c4b38d313665e420e3cf9966e0bd",
+    "head_sha": "d16132882f3ef20bdaa61709c44791702aa0987b",
+    "clean": true
+  },
+  "inputs": {
+    "contract_hash": "a9247b2622b84ce6ef7eea64f12ec7371da68e34ec4fe257082ebb1f338293f5",
+    "test_input_hash": "8ee3fdfe3c60a66ea7469d8603dfb895927175c47fb106f6e83dc4834aef3ced",
+    "test_paths": [
+      "backend/tests/test_f_mod_006.py"
+    ]
+  },
+  "execution": {
+    "actor": "implementer",
+    "attempt_id": "F-MOD-006-attempt-1",
+    "argv": [
+      "uv",
+      "run",
+      "--with",
+      "pytest",
+      "--with",
+      "httpx",
+      "--with",
+      "pytest-anyio",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_f_mod_006.py",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-09-01T17:13:51.649884+00:00",
+    "finished_at": "2026-09-01T17:14:18.171386+00:00",
+    "exit_code": 0
+  },
+  "status": "pass",
+  "artifacts": {
+    "junit_xml": {
+      "present": true,
+      "name": "junit.xml",
+      "count": 1,
+      "sha256": "06dd3f990257e7e33b1d4735fee886f4d69fa98ee5de6dc2b5b529f4a67c9d48"
+    }
+  },
+  "run_id": "aah-projects-w-f-mod-006-implementer-f-mod-006-attempt-1-5223f85c",
+  "setup_status": "not_applicable",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-006-implementer-f-mod-006-attempt-1-5223f85c",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T17:14:18.171410+00:00"
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_feature_tests",
+      "--feature-id",
+      "F-MOD-006",
+      "--project-path",
+      "C:\\Users\\prashgr\\Music\\Projects",
+      "--subject-branch",
+      "develop",
+      "--actor",
+      "implementer",
+      "--attempt-id",
+      "F-MOD-006-attempt-1"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b9e38a599b6bc8e9c55dbdf567f089df07d74de2d4c8c30c06478c66329ea65e",
+    "stderr_sha256": "0da795a0b214cc76673b4edf6b920fb15b642aa4e3c9bbbf4dced7e27e3b48b8",
+    "duration_ms": 25631,
+    "host_pid": 30024,
+    "timestamp": "2026-09-01T17:14:18.854738+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "fb2e6595e5a770b03c889f34235e2a83c7a8e633b5b9e61ebfa9d381fc9e2bf4"
+  }
+}
