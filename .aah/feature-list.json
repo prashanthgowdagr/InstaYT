@@ -1,7 +1,7 @@
 {
   "features": [
     {
-      "status": "implementing",
+      "status": "done",
       "id": "F-MOD-000",
       "title": "Walking Skeleton: Docker Compose + FastAPI + React Bootstrap",
       "module_ref": "MOD-000",
@@ -80,7 +80,7 @@
       "passes": false
     },
     {
-      "status": "pending",
+      "status": "implementing",
       "id": "F-MOD-001",
       "title": "Video Ingestion from URL or File Upload",
       "module_ref": "MOD-001",
