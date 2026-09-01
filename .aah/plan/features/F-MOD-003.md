@@ -73,6 +73,12 @@ produces:
     schema_file: schema/MOD-003-api-schema.yaml
     request_schema: UpdateMetadataRequest
     response_schema: MetadataDraftResponse
+
+consumes:
+  - operation_id: get_process_status
+    schema_file: schema/MOD-002-api-schema.yaml
+    request_schema: null
+    response_schema: ProcessJobResponse
 ```
 
 ## Required Env Variables
