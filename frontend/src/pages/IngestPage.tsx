@@ -422,7 +422,7 @@ function StatusBar({
   onReady,
 }: {
   jobId: string | null;
-  onReady: () => void;
+  onReady: (ingestId: string, durationS: number) => void;
 }) {
   const [barState, setBarState] = useState<StatusBarState>("hidden");
   const [errorMsg, setErrorMsg] = useState("");
@@ -463,7 +463,7 @@ function StatusBar({
         } else if (s === "ready") {
           setBarState("ready");
           stopPolling();
-          onReady();
+          onReady(jobId, data.duration_s ?? 0);
         } else if (s === "error") {
           setBarState("error");
           setErrorMsg(data.error_message ?? "An error occurred during ingest");
@@ -561,9 +561,15 @@ export function IngestPage() {
     setActiveJobId(jobId);
   }, []);
 
-  const handleReady = useCallback(() => {
-    navigate("/processing");
-  }, [navigate]);
+  const handleReady = useCallback(
+    (ingestId: string, durationS: number) => {
+      // Store ingest context for ProcessingPage to read
+      sessionStorage.setItem("instayt_ingest_id", ingestId);
+      sessionStorage.setItem("instayt_duration_s", String(durationS));
+      navigate("/processing");
+    },
+    [navigate]
+  );
 
   return (
     <div

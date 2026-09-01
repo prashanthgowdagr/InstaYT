@@ -49,6 +49,7 @@ class ProcessJob(Base):
     output_path = Column(String, nullable=True)
     thumbnail_path = Column(String, nullable=True)
     status = Column(String, nullable=False, default="pending")  # pending|converting|done|error
+    error_message = Column(String, nullable=True)
     created_at = Column(
         DateTime, nullable=False, default=datetime.datetime.utcnow
     )
