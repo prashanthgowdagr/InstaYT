@@ -9,14 +9,14 @@
     "failed": 0,
     "skipped": 0,
     "errors": 0,
-    "duration_s": 16.32
+    "duration_s": 12.723
   },
   "test_cases": [
     {
       "name": "test_f_mod_004_google_client_id_in_required_env",
       "classname": "tests.test_f_mod_004.TestFMod004EnvVars",
       "status": "passed",
-      "duration_s": 0.307
+      "duration_s": 0.296
     },
     {
       "name": "test_f_mod_004_google_client_secret_in_required_env",
@@ -40,37 +40,37 @@
       "name": "test_f_mod_004_initiate_oauth_returns_200",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 5.082
+      "duration_s": 4.374
     },
     {
       "name": "test_f_mod_004_initiate_oauth_response_has_redirect_url",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_004_initiate_oauth_redirect_url_starts_with_google",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_004_callback_missing_code_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthCallback",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_004_callback_missing_code_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthCallback",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_004_status_no_token_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.016
     },
     {
       "name": "test_f_mod_004_status_no_token_file_response_shape",
@@ -82,127 +82,127 @@
       "name": "test_f_mod_004_status_with_token_file_returns_connected_true",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.029
+      "duration_s": 0.139
     },
     {
       "name": "test_f_mod_004_status_with_token_file_returns_email",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.031
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_004_disconnect_no_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.007
     },
     {
       "name": "test_f_mod_004_disconnect_with_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 1.329
+      "duration_s": 0.89
     },
     {
       "name": "test_f_mod_004_disconnect_deletes_token_file",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 0.351
+      "duration_s": 0.268
     },
     {
       "name": "test_f_mod_004_upload_no_token_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.028
+      "duration_s": 0.033
     },
     {
       "name": "test_f_mod_004_upload_no_token_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.033
+      "duration_s": 0.012
     },
     {
       "name": "test_f_mod_004_upload_invalid_metadata_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.268
+      "duration_s": 0.037
     },
     {
       "name": "test_f_mod_004_upload_valid_returns_202",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.173
+      "duration_s": 0.091
     },
     {
       "name": "test_f_mod_004_upload_response_has_id",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.108
+      "duration_s": 0.078
     },
     {
       "name": "test_f_mod_004_upload_response_has_status",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.085
+      "duration_s": 0.081
     },
     {
       "name": "test_f_mod_004_upload_creates_db_row",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.11
+      "duration_s": 0.094
     },
     {
       "name": "test_f_mod_004_upload_status_unknown_id_returns_404",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.027
+      "duration_s": 0.015
     },
     {
       "name": "test_f_mod_004_upload_status_unknown_id_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.019
+      "duration_s": 0.014
     },
     {
       "name": "test_f_mod_004_upload_status_known_id_returns_200",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.107
+      "duration_s": 0.094
     },
     {
       "name": "test_f_mod_004_upload_status_response_has_required_fields",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.077
+      "duration_s": 0.097
     },
     {
       "name": "test_f_mod_004_upload_status_id_matches",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.113
+      "duration_s": 0.095
     },
     {
       "name": "test_f_mod_004_upload_status_failed_has_error_message",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.107
+      "duration_s": 0.122
     },
     {
       "name": "test_f_mod_004_upload_retry_creates_new_row",
       "classname": "tests.test_f_mod_004.TestFMod004UploadRetry",
       "status": "passed",
-      "duration_s": 0.131
+      "duration_s": 0.23
     },
     {
       "name": "test_f_mod_004_upload_retry_retains_failed_row",
       "classname": "tests.test_f_mod_004.TestFMod004UploadRetry",
       "status": "passed",
-      "duration_s": 0.162
+      "duration_s": 0.129
     }
   ],
   "failures": [],
-  "stdout": "tartUpload::test_f_mod_004_upload_valid_returns_202 PASSED [ 64%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_id PASSED [ 67%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_status PASSED [ 70%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_creates_db_row PASSED [ 74%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_returns_404 PASSED [ 77%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_error_shape PASSED [ 80%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_known_id_returns_200 PASSED [ 83%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_response_has_required_fields PASSED [ 87%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_id_matches PASSED [ 90%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_failed_has_error_message PASSED [ 93%]\r\ntests/test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_creates_new_row PASSED [ 96%]\r\ntests/test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_retains_failed_row PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-8eb38c1a-hl1x8lq3\\junit.xml -\r\n======================= 31 passed, 1 warning in 16.34s ========================\r\n",
-  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 2.49s\n",
-  "timestamp": "2026-09-01T18:48:56.673121+00:00",
+  "stdout": "tartUpload::test_f_mod_004_upload_valid_returns_202 PASSED [ 64%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_id PASSED [ 67%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_status PASSED [ 70%]\r\ntests/test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_creates_db_row PASSED [ 74%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_returns_404 PASSED [ 77%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_error_shape PASSED [ 80%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_known_id_returns_200 PASSED [ 83%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_response_has_required_fields PASSED [ 87%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_id_matches PASSED [ 90%]\r\ntests/test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_failed_has_error_message PASSED [ 93%]\r\ntests/test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_creates_new_row PASSED [ 96%]\r\ntests/test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_retains_failed_row PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-be1f0897-awbbv83c\\junit.xml -\r\n======================= 31 passed, 1 warning in 12.73s ========================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 1.97s\n",
+  "timestamp": "2026-09-01T18:49:49.997627+00:00",
   "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
   "subject_unchanged": true,
   "schema_version": 2,
@@ -212,7 +212,7 @@
     "rel_path": ".",
     "branch": "develop",
     "commit_sha": "ea3bc4b6e46c08626fa87ebe755f7d60cae45f2a01515441806a2af807fa1182",
-    "head_sha": "00c1a720cb77797dbc5ed6030eb39a78b95ca8b2",
+    "head_sha": "c2ea7773d994fde12ef2a33e8cf99e76e26c68cc",
     "clean": true
   },
   "inputs": {
@@ -243,8 +243,8 @@
       "-v"
     ],
     "cwd": ".",
-    "started_at": "2026-09-01T18:48:08.862966+00:00",
-    "finished_at": "2026-09-01T18:48:59.446591+00:00",
+    "started_at": "2026-09-01T18:49:11.527072+00:00",
+    "finished_at": "2026-09-01T18:49:51.844359+00:00",
     "exit_code": 0
   },
   "status": "pass",
@@ -253,20 +253,20 @@
       "present": true,
       "name": "junit.xml",
       "count": 1,
-      "sha256": "1e00b7d85d62a4c7398c5baba7de97d28867452e1a71887fdcb01a802666d147"
+      "sha256": "ba4025996b1a3c26cc8a150866838a64faa97e5c9413ba9ea5cd650ea95b1c65"
     }
   },
-  "run_id": "aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-8eb38c1a",
+  "run_id": "aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-be1f0897",
   "setup_status": "not_applicable",
   "cleanup": {
     "transport": "none",
     "action": "cleanup_namespace",
-    "namespace": "aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-8eb38c1a",
+    "namespace": "aah-projects-w-f-mod-004-implementer-f-mod-004-attempt-1-be1f0897",
     "removed": [],
     "leftover": [],
     "errors": [],
     "stopped": true,
-    "timestamp": "2026-09-01T18:48:59.446643+00:00"
+    "timestamp": "2026-09-01T18:49:51.844395+00:00"
   },
   "attestation": {
     "method": "subprocess",
@@ -286,13 +286,13 @@
       "F-MOD-004-attempt-1"
     ],
     "exit_code": 0,
-    "stdout_sha256": "bb1dbf0c118be238a6548947d35be4f2096c5937aceeca504cc4dc5343121adf",
-    "stderr_sha256": "a164812e7cefd14c1d92ab206b23bee25ae9ad4563272ec58e1f0556f65ccc26",
-    "duration_ms": 47774,
-    "host_pid": 12060,
-    "timestamp": "2026-09-01T18:49:02.565274+00:00",
+    "stdout_sha256": "8db4c59202d822e1bd14dc8e54dcd838b036982c4273ddb43c3ed908fa635a10",
+    "stderr_sha256": "0da795a0b214cc76673b4edf6b920fb15b642aa4e3c9bbbf4dced7e27e3b48b8",
+    "duration_ms": 38437,
+    "host_pid": 22748,
+    "timestamp": "2026-09-01T18:49:53.912533+00:00",
     "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
     "schema_version": 1,
-    "signature": "e27df8062cc6cc3b77fe4546e1c4b39f6ff9b96c4116a72be4696c9b333eb688"
+    "signature": "287d8f7bc5b0be2e0258c4eef80f46a5aeec29ae950fa48f34a6c4874faab66a"
   }
 }
