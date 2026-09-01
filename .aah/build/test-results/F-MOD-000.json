@@ -1,23 +1,139 @@
 {
   "feature_id": "F-MOD-000",
   "passed": false,
-  "exit_code": 1,
-  "command": "uv run --extra dev --directory backend python -m pytest tests/ -v",
+  "exit_code": 0,
+  "command": "uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/ -v",
   "summary": {
-    "total": 0,
-    "passed": 0,
+    "total": 19,
+    "passed": 19,
     "failed": 0,
     "skipped": 0,
     "errors": 0,
-    "duration_s": 0.0
+    "duration_s": 8.51
   },
-  "test_cases": [],
+  "test_cases": [
+    {
+      "name": "test_f_mod_000_env_check_raises_for_single_missing_var",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
+      "status": "passed",
+      "duration_s": 0.007
+    },
+    {
+      "name": "test_f_mod_000_env_check_lists_all_missing_vars",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
+      "status": "passed",
+      "duration_s": 0.001
+    },
+    {
+      "name": "test_f_mod_000_required_env_contains_all_six_vars",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_env_check_passes_when_all_vars_present",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
+      "status": "passed",
+      "duration_s": 0.001
+    },
+    {
+      "name": "test_f_mod_000_health_returns_200",
+      "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
+      "status": "passed",
+      "duration_s": 1.28
+    },
+    {
+      "name": "test_f_mod_000_health_status_is_ok",
+      "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
+      "status": "passed",
+      "duration_s": 0.014
+    },
+    {
+      "name": "test_f_mod_000_health_version_present",
+      "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
+      "status": "passed",
+      "duration_s": 0.006
+    },
+    {
+      "name": "test_f_mod_000_health_db_connected",
+      "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
+      "status": "passed",
+      "duration_s": 0.008
+    },
+    {
+      "name": "test_f_mod_000_health_schema_fields",
+      "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
+      "status": "passed",
+      "duration_s": 0.005
+    },
+    {
+      "name": "test_f_mod_000_encrypt_returns_non_empty_string",
+      "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
+      "status": "passed",
+      "duration_s": 0.084
+    },
+    {
+      "name": "test_f_mod_000_encrypt_differs_from_plaintext",
+      "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_decrypt_roundtrip",
+      "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_encrypt_different_nonce_each_call",
+      "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_encrypt_unicode_roundtrip",
+      "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_alembic_upgrade_head_exits_zero",
+      "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
+      "status": "passed",
+      "duration_s": 2.355
+    },
+    {
+      "name": "test_f_mod_000_alembic_creates_all_five_tables",
+      "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
+      "status": "passed",
+      "duration_s": 1.097
+    },
+    {
+      "name": "test_f_mod_000_alembic_database_empty_after_migration",
+      "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
+      "status": "passed",
+      "duration_s": 1.22
+    },
+    {
+      "name": "test_f_mod_000_env_example_exists",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvExample",
+      "status": "passed",
+      "duration_s": 0.0
+    },
+    {
+      "name": "test_f_mod_000_env_example_contains_all_six_vars",
+      "classname": "tests.test_f_mod_000.TestFMod000EnvExample",
+      "status": "passed",
+      "duration_s": 0.001
+    }
+  ],
   "failures": [],
-  "stdout": "",
-  "stderr": "warning: `--extra dev` has no effect when used outside of a project\nC:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Scripts\\python.exe: No module named pytest\r\n",
-  "timestamp": "2026-09-01T15:03:48.929398+00:00",
+  "stdout": "nt::test_f_mod_000_health_db_connected PASSED [ 42%]\r\ntests/test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_schema_fields PASSED [ 47%]\r\ntests/test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_returns_non_empty_string PASSED [ 52%]\r\ntests/test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_differs_from_plaintext PASSED [ 57%]\r\ntests/test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_decrypt_roundtrip PASSED [ 63%]\r\ntests/test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_different_nonce_each_call PASSED [ 68%]\r\ntests/test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_unicode_roundtrip PASSED [ 73%]\r\ntests/test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_upgrade_head_exits_zero PASSED [ 78%]\r\ntests/test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_creates_all_five_tables PASSED [ 84%]\r\ntests/test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_database_empty_after_migration PASSED [ 89%]\r\ntests/test_f_mod_000.py::TestFMod000EnvExample::test_f_mod_000_env_example_exists PASSED [ 94%]\r\ntests/test_f_mod_000.py::TestFMod000EnvExample::test_f_mod_000_env_example_contains_all_six_vars PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-3-8f356398-a5mznjf6\\junit.xml -\r\n======================== 19 passed, 1 warning in 8.52s ========================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 1.39s\n",
+  "timestamp": "2026-09-01T15:06:42.222701+00:00",
   "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
-  "subject_unchanged": true,
+  "error": "Subject was modified during evaluation (non-ephemeral changes): backend/instayt.db",
+  "subject_unchanged": false,
   "schema_version": 2,
   "producer": "run_feature_tests",
   "subject": {
@@ -25,11 +141,11 @@
     "rel_path": ".",
     "branch": "develop",
     "commit_sha": "43c6698c0d2f4429ecaee37adca015140e0d17b98bb56043466c0ddcee7ca658",
-    "head_sha": "97b91f950063b9ad024e357cc3e529cd93104eb3",
+    "head_sha": "f924d28530e96170189577fd16264af5b4a782cd",
     "clean": true
   },
   "inputs": {
-    "contract_hash": "91c38ba6b83b325b1b6510498110df970528d24f79c9a198786f2b4d255d05ed",
+    "contract_hash": "609a6647087f9c222848ad1a24bd58ea38dde1525964b27f274df58a9881f879",
     "test_input_hash": "374e9a75290add6fdfd021f3c13414bcdc1f29abf046a1e8c3b4a9287500dfca",
     "test_paths": [
       "backend/tests/test_f_mod_000.py"
@@ -37,12 +153,16 @@
   },
   "execution": {
     "actor": "implementer",
-    "attempt_id": "F-MOD-000-attempt-2",
+    "attempt_id": "F-MOD-000-attempt-3",
     "argv": [
       "uv",
       "run",
-      "--extra",
-      "dev",
+      "--with",
+      "pytest",
+      "--with",
+      "httpx",
+      "--with",
+      "pytest-anyio",
       "--directory",
       "backend",
       "python",
@@ -52,32 +172,35 @@
       "-v"
     ],
     "cwd": ".",
-    "started_at": "2026-09-01T15:03:37.743259+00:00",
-    "finished_at": "2026-09-01T15:03:49.862065+00:00",
-    "exit_code": 1
+    "started_at": "2026-09-01T15:06:04.721069+00:00",
+    "finished_at": "2026-09-01T15:06:43.114652+00:00",
+    "exit_code": 0
   },
-  "status": "fail",
+  "status": "no_signal",
   "artifacts": {
     "junit_xml": {
-      "present": false
+      "present": true,
+      "name": "junit.xml",
+      "count": 1,
+      "sha256": "23d73d4dca277c5bf09fbcb8e41c5bab8c9b0c420c7c65838ae8797699ebb6f5"
     },
     "failure_bundle": {
-      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-2-6e4a4f2a",
+      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-3-8f356398",
       "manifest": "reproduction.json",
-      "manifest_sha256": "091aad79ea79e286c58953e50cf43f5795a6811ba7bc408ae6d72ebd9f00fdbb"
+      "manifest_sha256": "e1334d56d0bb48275631af4ab474743c1706177629225b19654454a00d5ad224"
     }
   },
-  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-2-6e4a4f2a",
+  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-3-8f356398",
   "setup_status": "not_applicable",
   "cleanup": {
     "transport": "none",
     "action": "cleanup_namespace",
-    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-2-6e4a4f2a",
+    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-3-8f356398",
     "removed": [],
     "leftover": [],
     "errors": [],
     "stopped": true,
-    "timestamp": "2026-09-01T15:03:49.862087+00:00"
+    "timestamp": "2026-09-01T15:06:43.114675+00:00"
   },
   "attestation": {
     "method": "subprocess",
@@ -94,16 +217,16 @@
       "--actor",
       "implementer",
       "--attempt-id",
-      "F-MOD-000-attempt-2"
+      "F-MOD-000-attempt-3"
     ],
-    "exit_code": 1,
-    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stderr_sha256": "13fecd3c1124bc762e9974a878305ec1cd22742b15a9bac88c17ff1ae4ff8509",
-    "duration_ms": 11184,
-    "host_pid": 5972,
-    "timestamp": "2026-09-01T15:03:50.075863+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "3f0f396266e57b4d6f529831a2df60298f65a23744f5d5189b4f391d5820cdf0",
+    "stderr_sha256": "ec0f516a6b953013ea8ef586f71ae1f25197f02c595a400e41dd1c972b6fe15b",
+    "duration_ms": 37470,
+    "host_pid": 300,
+    "timestamp": "2026-09-01T15:06:44.072951+00:00",
     "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
     "schema_version": 1,
-    "signature": "3d0e378c23c1ed359a76247dcaffacba4616e0a97bb436f1f8860725bdfe71d1"
+    "signature": "780fb8503fc57ed06fbbabdae8e7cc48521cbcab544baac74cfbb721cad3f0a4"
   }
 }
