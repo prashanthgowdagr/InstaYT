@@ -25,6 +25,12 @@
         "backend \u2014 default",
         "frontend \u2014 default"
       ],
+      "test_config": {
+        "command": "uv run --directory backend pytest tests/ -v",
+        "test_paths": [
+          "backend/tests/test_f_mod_000.py"
+        ]
+      },
       "applicable_standards": [
         {
           "total_rules": 33,
