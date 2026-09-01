@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: "InstaYT — Walking Skeleton (MOD-000)"
+  version: "1.0.0"
+  description: |
+    Bootstrap health endpoint. Proves Docker Compose, FastAPI, and env checker are running.
+
+paths:
+  "/health":
+    get:
+      operationId: "get_health"
+      summary: "Health check — confirms the backend is running."
+      responses:
+        "200":
+          description: "Service is healthy."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required: ["status", "version"]
+      properties:
+        status:
+          type: string
+          description: "Always 'ok' when healthy."
+        version:
+          type: string
+          description: "Application version string."
+        db:
+          type: string
+          description: "Database status ('connected' or error message)."
