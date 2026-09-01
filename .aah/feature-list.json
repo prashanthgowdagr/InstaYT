@@ -1,0 +1,381 @@
+{
+  "features": [
+    {
+      "status": "pending",
+      "id": "F-MOD-000",
+      "title": "Walking Skeleton: Docker Compose + FastAPI + React Bootstrap",
+      "module_ref": "MOD-000",
+      "description": "MOD-000 establishes the entire runnable baseline for InstaYT: a Docker Compose scaffold that boots a FastAPI backend and a React/Vite frontend from a single `docker compose up`, with no business logic. Every capability defined in the `infra`, `api`, `ui`, and `security` layers of `.aah/architecture/module-map.yaml` (entry `id: MOD-000`) must be in place before any downstream module can be built.\n\n**Stack:** Python 3.11 / FastAPI / SQLAlchemy / Alembic / SQLite (backend); React 18 / TypeScript / Vite / Tailwind CSS / shadcn/ui / React Router (frontend). Both runtimes run inside Docker containers; FFmpeg is bundled into the backend image (no host install). See `.aah/architecture/architecture-overview.md` \u00a73 Backend/Frontend Split and \u00a77 Folder Structure for the canonical layout.\n\n**Infra layer** \u2014 `docker-compose.yml` defines two services: `backend` (FastAPI, port 8000) and `frontend` (nginx serving the compiled Vite SPA, port 5173). The backend `Dockerfile` installs FFmpeg inside the image. The frontend `Dockerfile` builds the Vite app and serves it via nginx. Both Dockerfiles live at `backend/Dockerfile` and `frontend/Dockerfile` respectively.\n\n**API layer** \u2014 `backend/main.py` bootstraps the FastAPI application. `config/env_check.py` is called from the entrypoint before any other module reads configuration; it validates every required environment variable at boot and raises `ERR_CDR_78_EX_CONFIG` naming all missing variables and directing the user to `cp .env.example .env`. A single `GET /health` endpoint returns `{\"status\": \"ok\", \"version\": \"...\", \"db\": \"connected\"}` (schema: `HealthResponse` in `.aah/architecture/schema/MOD-000-api-schema.yaml`). Alembic migrations scaffold is initialised in `backend/db/migrations/`; the initial migration creates all five tables (`ingest_jobs`, `process_jobs`, `metadata_drafts`, `uploads`, `app_settings`) as specified in `.aah/architecture/data-model.md` \u00a72 Per-Module Extensions. A seed/fixture step runs `alembic upgrade head` against a fresh SQLite database so subsequent modules can execute tests without re-migrating.\n\n**UI layer** \u2014 The React app is bootstrapped with Vite + TypeScript in `frontend/`. React Router is configured with named route placeholders for `/` (ingest), `/processing`, `/metadata`, `/upload`, `/history`, and `/settings`. Tailwind CSS and shadcn/ui are installed and configured. A top-level layout component wraps all routes and renders the persistent chrome: a TopNav bar (logo left, History and Settings links right) and the 4-step tab-strip stepper directly below it \u2014 matching the `[F]` chrome and `[E]` stepper regions shown in `.aah/architecture/applications_wireframes/_direction-B.html` and governed by the `direction.rules` in `.aah/architecture/design-spec.yaml`. The visual identity is `frontend-design` (dark mode, token_source: generated); implement using the resolved palette, type, spacing, and radius tokens from `design-spec.yaml` \u2014 the `direction.comp` reference file is `.aah/architecture/design/direction.html`.\n\n**Security layer** \u2014 `backend/services/encryption_service.py` exposes `encrypt(plaintext: str) -> str` and `decrypt(ciphertext: str) -> str`. The AES key is derived deterministically from the machine's hardware ID combined with the `ENCRYPTION_KEY_SALT` environment variable. This module is a shared utility consumed by MOD-004 (OAuth refresh token) and MOD-006 (Gemini API key). See `.aah/architecture/architecture-overview.md` \u00a75 Cross-Cutting Concerns (Encryption row).\n\n**Environment configuration** \u2014 MOD-000 seeds both `.env.example` (with safe placeholder values, committed) and the `config/env_check.py` required list with all six variables that the full application needs. See `.aah/architecture/data-model.md` \u00a72 MOD-004 (OAUTH_TOKEN_FILE) for the token file path convention.\n\n**Behavioral expectations:**\n\n- Given `docker compose up` is run from the repository root with a valid `.env` file present, when both containers start, then both reach a healthy state with no startup errors; `GET http://localhost:8000/health` returns HTTP 200 and `GET http://localhost:5173` returns HTTP 200.\n- Given the backend `Dockerfile`, when the image is built, then `ffmpeg -version` executes successfully inside the container, confirming FFmpeg is bundled.\n- Given the FastAPI app entrypoint (`backend/main.py`), when the backend container starts, then `config/env_check.py` is invoked before any route handler or ORM session is initialised.\n- Given any single required env variable (`DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OAUTH_TOKEN_FILE`, `FRONTEND_URL`, or `ENCRYPTION_KEY_SALT`) is absent from the environment, when the backend starts, then startup is halted with exit code non-zero, the error output contains the literal string `ERR_CDR_78_EX_CONFIG`, every missing variable name is listed, and the message instructs the user to run `cp .env.example .env`.\n- Given all six required env variables are present and the SQLite database file is accessible, when `GET /health` is called, then the response is HTTP 200 with a JSON body matching the `HealthResponse` schema in `schema/MOD-000-api-schema.yaml` (`status: \"ok\"`, `db: \"connected\"`).\n- Given the Alembic migrations scaffold, when `alembic upgrade head` is run against a fresh SQLite file, then all five tables (`ingest_jobs`, `process_jobs`, `metadata_drafts`, `uploads`, `app_settings`) are created without error and their columns match the schemas in `.aah/architecture/data-model.md` \u00a72.\n- Given the seed/fixture step is run after `alembic upgrade head`, then a SQLite database file exists at the path specified by `DATABASE_URL` with all tables present and empty, ready for downstream module tests.\n- Given the `frontend` container starts (or `npm run dev` runs in `frontend/`), when the app loads in a browser, then the React SPA is served at `http://localhost:5173` with no JavaScript console errors on initial load.\n- Given React Router is configured, when the app loads, then routes `/`, `/processing`, `/metadata`, `/upload`, `/history`, and `/settings` are registered and each renders without a runtime error (pages may be empty stubs at this stage).\n- Given the top-level layout component, when any route renders, then the DOM contains the TopNav bar (logo text, History link, Settings link) and the 4-step stepper immediately below it, matching the `[F]` and `[E]` region structure defined in `.aah/architecture/applications_wireframes/_direction-B.html`.\n- Given shadcn/ui is configured, when a component file imports from `@/components/ui`, then the import resolves without a module-not-found error at both dev and build time.\n- Given `ENCRYPTION_KEY_SALT` is set in the environment, when `encryption_service.encrypt(plaintext)` is called with any non-empty string, then it returns a non-empty ciphertext string that is not equal to the plaintext.\n- Given a ciphertext produced by `encryption_service.encrypt(plaintext)` on the same machine with the same `ENCRYPTION_KEY_SALT`, when `encryption_service.decrypt(ciphertext)` is called, then it returns the original plaintext exactly.\n- Given `.env.example` in the repository root, then it contains a safe placeholder entry (no real secret value) for each of the six variables: `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OAUTH_TOKEN_FILE`, `FRONTEND_URL`, and `ENCRYPTION_KEY_SALT`; and `config/env_check.py` includes each of these six names in its required variable list.\n- Given the resolved design system (`frontend-design`, dark mode) and `direction.rules` from `.aah/architecture/design-spec.yaml`, when the top-level layout component renders any of its named states (e.g. active step underline, focused nav link), then only tokens from the palette, type, spacing, and radius scales defined in `design-spec.yaml` are applied \u2014 no ad hoc hex colour values or raw pixel values outside those token definitions are present in the component's styles.",
+      "layers": [
+        "infra",
+        "api",
+        "ui",
+        "security"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: get_health\n    schema_file: schema/MOD-000-api-schema.yaml\n    request_schema: ~\n    response_schema: HealthResponse\n```",
+      "required_env": [
+        "DATABASE_URL",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "OAUTH_TOKEN_FILE",
+        "FRONTEND_URL",
+        "ENCRYPTION_KEY_SALT"
+      ],
+      "lint_config": [
+        "backend \u2014 default",
+        "frontend \u2014 default"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-001",
+      "title": "Video Ingestion from URL or File Upload",
+      "module_ref": "MOD-001",
+      "description": "MOD-001 implements the Video Ingestion module for InstaYT. It accepts a public Instagram Reel URL (downloaded via yt-dlp) or a directly uploaded local video file, validates format and duration, stores the video to a temp directory, writes an `ingest_jobs` record to SQLite, and returns an ingest job ID with status. The React frontend polls for status and auto-advances the 4-step stepper on completion.\n\n**Stack:** FastAPI (Python 3.11), SQLAlchemy, Alembic, yt-dlp, python-magic (backend); React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui (frontend). See `architecture-overview.md` \u00a73 (Backend/Frontend Split) and \u00a77 (Folder Structure) for the repo layout and canonical file paths (`backend/api/ingest.py`, `backend/services/yt_dlp_service.py`, `frontend/src/pages/IngestPage.tsx`).\n\n**API layer** (`backend/api/ingest.py`): Three endpoints defined in `schema/MOD-001-api-schema.yaml` \u2014 `POST /api/ingest/url` (yt-dlp download, public instagram.com URLs only), `POST /api/ingest/upload` (multipart file, MP4/MOV/AVI, max 500 MB), and `GET /api/ingest/{id}/status` (polling). URL validation rejects non-instagram.com domains with HTTP 422. yt-dlp is invoked as an async subprocess with a 120-second timeout. After download or upload, MIME type (via python-magic) and duration are validated before transitioning `ingest_jobs.status` to `ready`. Status transitions are: `pending \u2192 downloading \u2192 validating \u2192 ready | error`. All errors are returned as `ErrorResponse` (`{error, message, details}`). The full step-by-step flow and error cases are in `application-flow.md \u00a7MOD-001`.\n\n**DB layer** (`backend/db/models.py` + Alembic migration): Adds the `ingest_jobs` table \u2014 the root anchor of the linear FK chain (`ingest_jobs \u2192 process_jobs \u2192 metadata_drafts \u2192 uploads`). Full schema and access patterns are in `data-model.md \u00a72 MOD-001`. Fields: `id` (UUID PK), `source_type` (ENUM: url, file), `source_url` (TEXT nullable), `file_path` (TEXT), `duration_s` (INTEGER nullable), `status` (ENUM: pending, downloading, validating, ready, error), `error_message` (TEXT nullable), `created_at` (DATETIME).\n\n**UI layer** (`frontend/src/pages/IngestPage.tsx`): Implements screen `01-ingest` per wireframe `.aah/architecture/applications_wireframes/01-ingest.html` (the authoritative layout reference) and the design contract at `.aah/architecture/design-spec.yaml` (ui_system: `frontend-design`, direction label: \"The Split\", mode: dark). The visual source of truth for the direction is `.aah/architecture/design/direction.html`. The screen has five named regions:\n\n- **[F] TopNav** \u2014 logo left, \"History\" and \"Settings\" nav links right; no backend call.\n- **[E] Stepper** \u2014 4-step tab-strip directly below the TopNav (full-width, not floating); Step 1 active (electric green `#22C55E` underline + filled badge), Steps 2\u20134 future (dimmed). States: `active`, `future`, `complete`.\n- **[A] URL Input** (hero, left panel, 1fr) \u2014 URL paste input (`placeholder: https://www.instagram.com/reel/\u2026`) + \"Download Reel\" primary CTA; calls `POST /api/ingest/url`. States: `empty`, `filled`, `submitting`, `error`.\n- **[C] Upload Zone** (right panel, 1fr) \u2014 drag-and-drop dropzone + \"Browse Files\" secondary button; accepts MP4/MOV/AVI up to 500 MB; calls `POST /api/ingest/upload`. States: `idle`, `drag-over`, `uploading`, `error`.\n- **[D] Status Bar** (full-width row below the split grid) \u2014 polls `GET /api/ingest/{id}/status`; auto-advances the stepper on `status=ready`. States: `hidden`, `downloading`, `validating`, `ready`, `error`.\n\nDesign tokens are sourced exclusively from `design-spec.yaml`: ink `#080D08`, surface `#0E170E`, card `#162416`, accent `#22C55E`, accent-bright `#86EFAC`, text `#ECFCE5`, text-muted `#6EE7B7`, border `#1A3020`; page-padding 40px, section-gap 20\u201328px, panel-internal 24\u201328px, card-radius 12px, inner-radius 8px.\n\n**Behavioral expectations:**\n\n- Given a valid public instagram.com Reel URL, when the user submits it, then `POST /api/ingest/url` returns HTTP 202 with `{id, status: \"pending\"}` and the backend begins the yt-dlp download.\n- Given a URL whose domain is not instagram.com, when submitted, then `POST /api/ingest/url` returns HTTP 422 with an `ErrorResponse` whose `message` is \"URL must be a public instagram.com Reel\".\n- Given a yt-dlp subprocess exits with a non-zero code (private or deleted Reel), when the error is detected, then `ingest_jobs.status` is set to `\"error\"` and `error_message` is populated from yt-dlp stderr.\n- Given a yt-dlp download runs for more than 120 seconds, when the subprocess timeout fires, then `ingest_jobs.status` is set to `\"error\"` with `error_message` \"Download timed out \u2014 check your connection\".\n- Given a valid local video file (MP4, MOV, or AVI) whose size does not exceed 500 MB, when uploaded via `POST /api/ingest/upload`, then the API returns HTTP 202 with an `IngestJobResponse` containing the job `id` and initial `status`.\n- Given a file whose size exceeds 500 MB, when submitted, then `POST /api/ingest/upload` returns HTTP 422 with `message` \"File exceeds 500MB limit\".\n- Given a file whose MIME type is not `video/*`, when uploaded, then `POST /api/ingest/upload` returns HTTP 422 with `message` \"Downloaded file is not a supported video format\".\n- Given a successful download or upload, when MIME type and duration validation pass, then `ingest_jobs.status` transitions `pending \u2192 downloading \u2192 validating \u2192 ready` and `duration_s` is populated with the integer second count.\n- Given a valid ingest job UUID, when `GET /api/ingest/{id}/status` is called, then it returns the current `IngestJobResponse`; given an unknown UUID, it returns HTTP 404 with an `ErrorResponse`.\n- Given `DATABASE_URL` is set in the environment, when the backend starts, then the `ingest_jobs` table exists in SQLite as created by the Alembic migration added in this module.\n- Given `DATABASE_URL` is absent from the environment, when the backend starts, then `config/env_check.py` halts with `ERR_CDR_78_EX_CONFIG` naming `DATABASE_URL` and directs the user to run `cp .env.example .env`; `DATABASE_URL` is listed in `.env.example` with a safe placeholder value.\n- Given the 01-ingest screen loads, when region [F] (TopNav) renders, then the InstaYT logo appears on the left and \"History\" and \"Settings\" links appear on the right, with no backend calls made.\n- Given the 01-ingest screen loads, when region [E] (Stepper) renders, then Step 1 (Ingest) displays the active state (electric green underline, filled step-number badge) and Steps 2\u20134 display the future state (dimmed text, unfilled badge).\n- Given region [A] (URL Input), when the input field is empty the submit button is in the `empty` state; when the user enters a URL and clicks \"Download Reel\" the panel transitions to `submitting`; when the API returns an error the panel enters the `error` state with an inline error message visible.\n- Given region [C] (Upload Zone), when a file is dragged over the dropzone then it enters `drag-over` state; when a valid file is dropped it enters `uploading` state and calls `POST /api/ingest/upload`; when the file fails format or size validation it enters `error` state with a descriptive message.\n- Given a submitted ingest job, when region [D] (Status Bar) polls `GET /api/ingest/{id}/status`, then it cycles through states `downloading \u2192 validating \u2192 ready`; on `status=ready` the stepper auto-advances to Step 2 (Process); on `status=error` the status bar shows the `error_message` from the ingest job.\n- Given the design system defined in `design-spec.yaml` (ui_system: `frontend-design`, direction: \"The Split\", mode: dark) and the direction rules therein, when each required state from screen `01-ingest`'s region spec (`empty`/`filled`/`submitting`/`error` for [A]; `idle`/`drag-over`/`uploading`/`error` for [C]; `hidden`/`downloading`/`validating`/`ready`/`error` for [D]) renders, then only tokens from the resolved palette, type, spacing, and radius defined in `design-spec.yaml` are applied \u2014 no ad hoc hex values or pixel sizes outside the token set.",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-000"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: ingest_from_url\n    schema_file: schema/MOD-001-api-schema.yaml\n    request_schema: IngestUrlRequest\n    response_schema: IngestJobResponse\n  - operation_id: ingest_from_upload\n    schema_file: schema/MOD-001-api-schema.yaml\n    request_schema: IngestUploadRequest\n    response_schema: IngestJobResponse\n  - operation_id: get_ingest_status\n    schema_file: schema/MOD-001-api-schema.yaml\n    request_schema: null\n    response_schema: IngestJobResponse\n```",
+      "required_env": [
+        "DATABASE_URL"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-002",
+      "title": "FFmpeg Video Processing and Trim UI",
+      "module_ref": "MOD-002",
+      "description": "MOD-002 implements the FFmpeg conversion pipeline and the React trim control that converts an ingested video into a YouTube Shorts-spec MP4. The backend (FastAPI, Python 3.11, SQLAlchemy, Alembic, FFmpeg via subprocess) exposes two endpoints \u2014 `POST /api/process/{ingest_id}` and `GET /api/process/{process_id}/status` \u2014 and persists state in the `process_jobs` table. The frontend (React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui) renders the 02-processing screen.\n\nRead the following authoritative documents before implementing:\n\n- `.aah/architecture/architecture-overview.md` \u2014 system boundaries, FFmpeg bundled in Docker image, folder layout (`backend/api/process.py`, `backend/services/ffmpeg_service.py`)\n- `.aah/architecture/data-model.md \u00a72 MOD-002` \u2014 `process_jobs` schema and FK chain to `ingest_jobs`\n- `.aah/architecture/application-flow.md \u00a7MOD-002` \u2014 step-by-step flow, sequence diagram, error and edge cases\n- `.aah/architecture/applications_wireframes/02-processing.html` \u2014 screen 02-processing: regions [F] TopNav, [E] Stepper, [A] hero (source info card + trim control + Process button), [B] conditional trim sliders, [C] output preview panel, [D] progress bar\n- `.aah/architecture/design-spec.yaml` \u2014 ui_system `frontend-design`, direction label \"The Split\" (`direction.comp: design/direction.html`), screen id `02-processing`, token palette (color, type, spacing, radius); guidance ref `frontend_guidance.md` must be read by the implementer before writing any component\n- `.aah/architecture/design/direction.html` \u2014 visual source of truth for \"The Split\" two-column layout (3fr left / 2fr right), tab-strip stepper, electric green accent (#22C55E) on active chrome\n\n**FFmpeg pipeline specification (from `application-flow.md \u00a7MOD-002` step 5):** apply trim \u2192 scale to 9:16 with a blurred-background pillarbox (scale source to fit 9:16 canvas, Gaussian-blur a scaled copy as background layer, overlay original centered) \u2192 encode H.264 1080\u00d71920 ~8 Mbps \u2192 write output MP4. Extract thumbnail at 1s after pipeline completes (non-fatal on failure).\n\n**Behavioral expectations**\n\nAPI layer:\n\n- Given an ingest job exists with status=ready, when `POST /api/process/{ingest_id}` is called (with or without `trim_start`/`trim_end`), then a 202 response is returned with a `ProcessJobResponse` and a `process_jobs` row is created with status=converting.\n- Given an ingest job exists with status != ready (e.g. pending, error), when `POST /api/process/{ingest_id}` is called, then a 404 response is returned.\n- Given `trim_start` and `trim_end` are provided where `trim_end - trim_start > 60`, when `POST /api/process/{ingest_id}` is called, then a 422 response is returned with message \"Trim window must be 60 seconds or less\".\n- Given `trim_end <= trim_start`, when `POST /api/process/{ingest_id}` is called, then a 422 response is returned.\n- Given the `file_path` from the parent `ingest_jobs` record does not exist on disk, when `POST /api/process/{ingest_id}` is called, then a 404 response is returned with message \"Source video not found \u2014 please re-ingest\".\n- Given the FFmpeg subprocess exits with code 0, when `POST /api/process/{ingest_id}` has been accepted, then `process_jobs.status` transitions to done, `output_path` is set to the output MP4 absolute path, and `thumbnail_path` / `thumbnail_url` are set if thumbnail extraction succeeds (absence of thumbnail does not set status=error).\n- Given the FFmpeg subprocess exits with a non-zero code, when converting, then `process_jobs.status` transitions to error and `process_jobs.error_message` contains the captured stderr text.\n- Given a valid `process_id`, when `GET /api/process/{process_id}/status` is called, then a 200 response returns `ProcessJobResponse` with the current status field (pending/converting/done/error) and, when status=done, non-null `output_path` and `thumbnail_url`.\n- Given an unknown `process_id`, when `GET /api/process/{process_id}/status` is called, then a 404 response is returned.\n- Given any source video aspect ratio, when the FFmpeg pipeline completes successfully, then the output file is 1080\u00d71920, encoded H.264, with a 9:16 blurred-background pillarbox, and duration \u2264 60s.\n\nDB layer:\n\n- Given the MOD-002 Alembic migration runs, then the `process_jobs` table exists with columns: `id` (UUID PK), `ingest_id` (UUID FK \u2192 `ingest_jobs.id`), `trim_start` (INTEGER NOT NULL DEFAULT 0), `trim_end` (INTEGER nullable), `output_path` (TEXT nullable), `thumbnail_path` (TEXT nullable), `status` (TEXT NOT NULL DEFAULT 'pending'), `created_at` (DATETIME NOT NULL).\n- Given multiple `POST /api/process/{ingest_id}` calls for the same `ingest_id`, then each call creates a distinct `process_jobs` row (no upsert; duplicate submissions are safe).\n\nUI layer (screen 02-processing \u2014 `.aah/architecture/applications_wireframes/02-processing.html`):\n\n- Given the 02-processing screen loads with a source video of duration \u2264 60s, when the ProcessingPage renders, then region [B] (trim control) is not visible and the Convert Video button in region [A] is enabled.\n- Given the 02-processing screen loads with a source video of duration > 60s, when the ProcessingPage renders, then region [B] appears inside region [A] with a timeline range control, start and end thumb handles, typed timestamp inputs (Start / End), and a note displaying the selected segment length vs. the 60s limit.\n- Given the trim control [B] is visible and the user adjusts sliders or types timestamps to a window \u2264 60s, when the Convert Video button is clicked, then `POST /api/process/{ingest_id}` is dispatched with `trim_start` and `trim_end` taken from the control's current values.\n- Given converting is in progress (status=converting), when the [D] progress bar region renders, then it is visible, displays \"Converting\u2026\", and polls `GET /api/process/{id}/status` until status transitions out of converting.\n- Given `GET /api/process/{id}/status` returns status=done with `thumbnail_url` set, when region [C] (output preview) re-renders, then it switches from empty state to ready state showing the 9:16 aspect-ratio thumbnail and the output specs table (format: 1080\u00d71920 H.264, aspect ratio: 9:16 blurred pillarbox, duration: \u2264 60s, bitrate: ~8 Mbps, status: done).\n- Given `GET /api/process/{id}/status` returns status=error, when the page updates, then region [A] renders the error state and displays the `error_message` from the response.\n- Given region [E] (stepper) renders on the 02-processing screen, then Step 1 (Ingest) shows as done with a checkmark indicator and Step 2 (Process) shows as active with the electric green (#22C55E) 2px underline accent at the bottom of the step tab, per `design-spec.yaml direction.rules`.\n\nTheme-conformance:\n\n- Given the resolved design system in `design-spec.yaml` (ui_system: frontend-design, direction rules: \"The Split\") and the screen states specified for screen `02-processing` (region [A] states: idle/converting/done/error; region [B] states: hidden/visible; region [C] states: empty/ready; region [D] states: hidden/active/done/error), when each state renders, then only tokens from the `design-spec.yaml` resolved token set are used (color: ink #080D08, surface #0E170E, card #162416, accent #22C55E, accent_bright #86EFAC, accent_glow rgba(34,197,94,0.2), text #ECFCE5, text_muted #6EE7B7, text_dim #4B6F5A, border #1A3020; type: system-ui/-apple-system/sans-serif and ui-monospace/monospace; spacing: page-padding 40px, section-gap 20\u201328px, panel-internal 24\u201328px, field-gap 14\u201316px; radius: card 12px, inner 8px, pill 999px) \u2014 no ad hoc hex values or hardcoded pixel sizes outside this set.\n\nEnvironment:\n\n- Given `DATABASE_URL` is absent from the environment, when the FastAPI application starts, then `config/env_check.py` raises `ERR_CDR_78_EX_CONFIG` naming `DATABASE_URL` as missing and instructs the user to run `cp .env.example .env`; `DATABASE_URL` must be present in `.env.example` with a safe placeholder (e.g. `sqlite:///./instayt.db`).",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-001"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: start_processing\n    schema_file: schema/MOD-002-api-schema.yaml\n    request_schema: ProcessRequest\n    response_schema: ProcessJobResponse\n  - operation_id: get_process_status\n    schema_file: schema/MOD-002-api-schema.yaml\n    request_schema: ~\n    response_schema: ProcessJobResponse\n```",
+      "required_env": [
+        "DATABASE_URL"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-003",
+      "title": "AI Metadata Generation and Editing",
+      "module_ref": "MOD-003",
+      "description": "MOD-003 implements the AI metadata generation and editing step of the InstaYT workflow. It runs on the FastAPI backend (`backend/api/metadata.py`, `backend/services/gemini_service.py`) with a React 18/TypeScript page (`frontend/src/pages/MetadataPage.tsx`) styled with Tailwind CSS and shadcn/ui.\n\n**End-to-end flow** (full sequence in `.aah/architecture/application-flow.md \u00a7MOD-003`):\n\n1. The user arrives at the `03-metadata-editor` screen after video processing completes. They optionally type a niche hint, then click Generate Metadata.\n2. `POST /api/metadata/generate` accepts `{process_id, niche_hint}` and immediately returns 202 with `{metadata_id, status: \"generating\"}`. The backend then runs generation asynchronously.\n3. The backend looks up the `process_jobs` record to obtain `output_path` (see `.aah/architecture/data-model.md \u00a72 MOD-002`), then reads the Gemini API key from `app_settings.gemini_api_key` and decrypts it using `services/encryption_service.py` (the MOD-006 encryption utility). No `GEMINI_API_KEY` environment variable exists or is read.\n4. FFmpeg extracts thumbnail frames from the processed video. The frames and optional niche hint are submitted to the Google Gemini API (free tier, Google AI Studio) via the `google-generativeai` SDK. Gemini returns niche, title, description, hashtags, keywords, and category.\n5. On success the backend inserts a `metadata_drafts` row with `ai_generated=true` and all fields populated. On any Gemini failure (key absent, HTTP error, malformed response) it inserts an empty draft with `ai_generated=false`.\n6. The React page polls `GET /api/metadata/{metadata_id}` until `status != \"generating\"`, then renders the pre-filled editable form. When `ai_generated=false`, a warning banner [C] is shown and the form is empty for manual entry.\n7. The user edits fields and clicks Confirm Metadata \u2192 Upload [I]. The form values are saved via `PUT /api/metadata/{metadata_id}` before the app advances to the `04-upload-result` step.\n\n**Data model:** see `.aah/architecture/data-model.md \u00a72 MOD-003` \u2014 `metadata_drafts` table (id UUID PK, process_id UUID FK \u2192 process_jobs, niche/title/description/hashtags/keywords/category TEXT, ai_generated BOOLEAN, created_at DATETIME).\n\n**UI wireframe:** `.aah/architecture/applications_wireframes/03-metadata-editor.html` defines regions A\u2013I. Region [A] (hero, 3fr left panel) hosts the metadata edit form and AI toolbar. Region [B] is the Generate/Regenerate button toolbar. Region [C] is the AI failure warning banner. Region [D] is the niche/topic field (AI pre-filled, user-editable). Region [G] (2fr right panel) shows the 9:16 video thumbnail and specs. Region [H] is the AI status indicator (UI-only). Region [I] is the Confirm Metadata \u2192 Upload action button.\n\n**Design contract:** `.aah/architecture/design-spec.yaml` screen id `03-metadata-editor`. The resolved design system is `frontend-design`; visual direction follows `direction.rules` (\"Two-column grid layout 3fr/2fr\", \"Tab-strip stepper below topnav\", \"Electric green accent #22C55E on interactive chrome\", \"Comfortable density\"). The visual source of truth for layout and color is the direction comp at `.aah/architecture/applications_wireframes/_direction-B.html`. Guidance is in `frontend_guidance.md` (ref slot). No install step is required (`install: none`).\n\n**Behavioral expectations:**\n\n- Given a valid `process_id` for a `process_jobs` record with `status=done`, when `POST /api/metadata/generate` is called (with or without `niche_hint`), then the API returns 202 with `{metadata_id: <uuid>, status: \"generating\"}` and begins background generation.\n- Given the Gemini API key is present in `app_settings` and Gemini is reachable, when background generation completes, then `GET /api/metadata/{metadata_id}` resolves to `{status: \"ready\", ai_generated: true}` with non-empty niche, title, description, hashtags, keywords, and category fields.\n- Given the Gemini API key is absent from `app_settings`, when `POST /api/metadata/generate` is called, then the backend inserts a `metadata_drafts` row with `ai_generated=false` and all text fields empty; polling `GET /api/metadata/{metadata_id}` resolves to `{status: \"ready\", ai_generated: false}` without returning an error to the client.\n- Given Gemini returns an HTTP error (4xx/5xx) or an unparseable response, when the background job fails, then the backend falls back to inserting an empty draft (`ai_generated=false`); polling resolves to `{status: \"ready\", ai_generated: false}`.\n- Given the Gemini API key exists in `app_settings`, when `gemini_service.py` reads it, then the key is obtained exclusively by calling `services/encryption_service.py` decrypt helper (the MOD-006 utility); no `GEMINI_API_KEY` env var is read.\n- Given `process_id` does not exist in `process_jobs`, when `POST /api/metadata/generate` is called, then the API returns 404 with an `ErrorResponse` of shape `{error, message, details}` per `.aah/architecture/architecture-overview.md \u00a75`.\n- Given a `metadata_id` that does not exist, when `GET /api/metadata/{metadata_id}` or `PUT /api/metadata/{metadata_id}` is called, then the API returns 404 ErrorResponse.\n- Given a `metadata_drafts` record exists, when `PUT /api/metadata/{metadata_id}` is called with a partial `UpdateMetadataRequest`, then only the supplied fields are updated and the response is a full `MetadataDraftResponse` with `status 200`.\n- Given the backend starts, then the Alembic migration for `metadata_drafts` creates the table with the schema in `.aah/architecture/data-model.md \u00a72 MOD-003` (including process_id FK \u2192 process_jobs, ai_generated BOOLEAN, created_at DATETIME).\n- Given `POST /api/metadata/generate` is called multiple times for the same `process_id`, when each call completes, then each creates a new `metadata_drafts` row; previous rows are retained and the latest `metadata_id` is the one the UI uses.\n- Given the `03-metadata-editor` screen loads for a completed process job in idle state (no generation run yet), then: region [A] renders the metadata form with all fields empty and in idle state; region [B] shows the Generate Metadata button in idle state; region [C] (AI failure banner) is hidden; region [D] (Niche field) is empty; region [G] (right panel) displays the 9:16 thumbnail loaded via `GET /api/process/{id}/status`; region [H] (AI status) shows idle; region [I] (Confirm button) is disabled.\n- Given the user clicks Generate Metadata [B], when the 202 response is received and polling is active, then: region [B] transitions to generating state; region [A] transitions to generating state (form inputs disabled); region [H] shows generating.\n- Given Gemini generation succeeds and polling resolves `status=ready` with `ai_generated=true`, then: region [A] transitions to filled state with all form fields populated; region [D] transitions to ai-filled state (badge shows \"AI detected\"); region [H] shows success; region [I] (Confirm button) becomes enabled.\n- Given generation resolves with `ai_generated=false`, when polling returns `status=ready`, then: region [C] (AI failure banner) becomes visible above the form; all form fields remain empty and editable for manual entry; region [H] shows failed; region [I] (Confirm button) becomes enabled so the user can confirm after manually filling fields.\n- Given the user edits the niche field [D] after AI generation, when the field value changes, then region [D] transitions from ai-filled to user-edited state.\n- Given the user clicks Confirm Metadata \u2192 Upload [I], when clicked, then the current form values are submitted via `PUT /api/metadata/{metadata_id}` and, on 200 response, the app advances to the `04-upload-result` step.\n- Given the resolved design system (`frontend-design`) and `direction.rules` from `.aah/architecture/design-spec.yaml`, when any required state for screen `03-metadata-editor` renders \u2014 idle/generating/filled/error for region [A]; hidden/visible for [C]; empty/ai-filled/user-edited for [D]; loading/ready for [G]; idle/generating/success/failed for [H]; disabled/enabled for [I] \u2014 then only tokens from the `tokens` block of `design-spec.yaml` (color, type, spacing, radius) are used; no ad hoc hex values or px values outside the defined token set appear in the component styles.\n- Given `DATABASE_URL` is required by this module's SQLAlchemy operations, then `DATABASE_URL` is listed in `.env.example` with a safe placeholder and registered in `config/env_check.py`'s required list; if the variable is absent at startup, `config/env_check.py` raises `ERR_CDR_78_EX_CONFIG` naming `DATABASE_URL`.",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-002",
+        "F-MOD-006"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: generate_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: GenerateMetadataRequest\n    response_schema: MetadataJobAccepted\n  - operation_id: get_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: null\n    response_schema: MetadataDraftResponse\n  - operation_id: update_metadata\n    schema_file: schema/MOD-003-api-schema.yaml\n    request_schema: UpdateMetadataRequest\n    response_schema: MetadataDraftResponse\n```",
+      "required_env": [
+        "DATABASE_URL"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-004",
+      "title": "YouTube OAuth Authorization and Video Upload",
+      "module_ref": "MOD-004",
+      "description": "MOD-004 implements the Google OAuth 2.0 browser-based authorization flow and YouTube Data API v3 resumable video upload for InstaYT. The module adds `backend/api/auth.py` (OAuth endpoints), `backend/api/upload.py` (upload endpoints), and `frontend/src/pages/UploadPage.tsx` (screen `04-upload-result`). It depends on the MOD-000 `encryption_service.py` for all token encryption/decryption.\n\n**Stack:** Python 3.11 / FastAPI backend; `google-auth-oauthlib` for OAuth 2.0 authorization code flow; `google-api-python-client` for YouTube Data API v3 resumable uploads; React 18 / TypeScript / Tailwind CSS / shadcn/ui frontend; SQLite via SQLAlchemy/Alembic.\n\n**Architecture references \u2014 read before implementing:**\n- Module entry, layers, and demo criteria: `.aah/architecture/module-map.yaml` (id: MOD-004)\n- System context and module DAG: `.aah/architecture/architecture-overview.md` \u00a73\u2013\u00a74\n- `uploads` table schema, OAuth token file storage contract: `.aah/architecture/data-model.md` \u00a72 MOD-004\n- Step-by-step OAuth and upload flow, sequence diagram, error cases, state transitions: `.aah/architecture/application-flow.md` \u00a7MOD-004\n- API contracts: `.aah/architecture/schema/MOD-004-api-schema.yaml`\n- Screen region layout and states: `.aah/architecture/applications_wireframes/04-upload-result.html`\n- Design system tokens, direction rules, and screen spec: `.aah/architecture/design-spec.yaml` (screen `04-upload-result`); visual comp: `.aah/architecture/design/direction.html`; bespoke design guidance reference: `frontend_guidance.md` (referenced via `design-spec.yaml` `guidance.ref`)\n\n**OAuth flow:** `GET /api/auth/youtube` returns `200` with `OAuthInitiateResponse` (`{redirect_url}`); the client opens `redirect_url` in the browser to initiate Google consent. After consent, Google calls `GET /api/auth/youtube/callback?code=<code>`, which exchanges the auth code for a refresh token via Google's token endpoint, encrypts the refresh token using `encryption_service.py` (MOD-000), and writes the ciphertext to the path in `OAUTH_TOKEN_FILE`. The callback response is a `302` redirect to `{FRONTEND_URL}/auth/callback?status=connected` \u2014 not a JSON 200. `GET /api/auth/youtube/status` checks for the presence and readability of the token file and returns `OAuthStatusResponse`. `DELETE /api/auth/youtube` revokes the token with Google and deletes the file.\n\n**Upload flow:** `POST /api/upload` accepts `UploadRequest` (`{metadata_id}`), inserts an `uploads` row (`status=uploading`), decrypts the stored refresh token to obtain an access token, resolves the processed video file path from `process_jobs` via `metadata_drafts`, and initiates a YouTube Data API v3 resumable upload with the confirmed title, description, hashtags (as tags), category, and `#Shorts` appended to the description to classify the video as a YouTube Short. Progress is surfaced via `GET /api/upload/{upload_id}/status` which returns `progress_pct` (0\u2013100) during upload. On success the `uploads` row is updated to `status=success` with `youtube_video_id` and `youtube_url` populated. On failure the row transitions to `status=failed` with `error_message`; manual retry creates a new `uploads` row \u2014 the failed row is retained per `.aah/architecture/application-flow.md` \u00a7MOD-004.8.\n\n**UI (screen `04-upload-result`):** Two-column layout (3fr left / 2fr right) per direction \"The Split\" rules in `.aah/architecture/design-spec.yaml`. Regions per `.aah/architecture/applications_wireframes/04-upload-result.html`:\n- **[B] Google account section** \u2014 `connected` state: shows connected email + Disconnect button (calls `DELETE /api/auth/youtube`); `not-connected` state: shows Connect Google Account button that opens the URL from `GET /api/auth/youtube`. On OAuth callback, reads `?status=connected` from the URL and re-fetches `GET /api/auth/youtube/status` to update this region.\n- **[C] Metadata summary card** \u2014 read-only display of confirmed title, category, hashtags, and duration sourced from `GET /api/metadata/{id}`.\n- **[D] Upload button** \u2014 `disabled` state until `[B]` is `connected`; transitions to `enabled` when connected; `loading` state during active upload.\n- **[G] Upload progress bar** \u2014 polls `GET /api/upload/{upload_id}/status` during upload, reflects `progress_pct`.\n- **[H] Success block** \u2014 shows `youtube_url` as a clickable link; visible only when `status=success`, hidden otherwise.\n- **[I] Error block** \u2014 shows `error_message` and a Retry button (re-calls `POST /api/upload`); visible only when `status=failed`, hidden otherwise.\n\n**Behavioral expectations:**\n\n- Given the app starts with any of `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OAUTH_TOKEN_FILE`, or `FRONTEND_URL` absent, when `config/env_check.py` runs at FastAPI startup, then it raises `ERR_CDR_78_EX_CONFIG` naming every missing variable and the process exits without serving requests.\n- Given each of `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OAUTH_TOKEN_FILE`, and `FRONTEND_URL` is registered in `config/env_check.py`'s required list and present in `.env.example` with a safe placeholder value, when the app boots with all values provided, then it starts without error.\n- Given `GET /api/auth/youtube` is called, when the handler constructs the OAuth authorization URL, then the response is `200` with `{\"redirect_url\": \"<url>\"}` where `redirect_url` begins with `https://accounts.google.com/o/oauth2/`.\n- Given the user completes Google OAuth consent and `GET /api/auth/youtube/callback?code=<code>` is received with a valid code, when the handler exchanges the code for tokens, then the refresh token is encrypted via `encryption_service.py`, written to `OAUTH_TOKEN_FILE`, and the response is a `302` redirect with `Location: {FRONTEND_URL}/auth/callback?status=connected`.\n- Given `GET /api/auth/youtube/callback?code=<code>` is received with a missing or invalid code, when the token exchange fails, then the endpoint returns `400` with an `ErrorResponse` body.\n- Given `GET /api/auth/youtube/status` is called and an encrypted token file exists at `OAUTH_TOKEN_FILE`, when the handler reads and decrypts it, then the response is `200` with `{\"connected\": true, \"email\": \"<account-email>\"}`.\n- Given `GET /api/auth/youtube/status` is called and no token file exists at `OAUTH_TOKEN_FILE`, when the handler checks, then the response is `200` with `{\"connected\": false}`.\n- Given `DELETE /api/auth/youtube` is called when a token file exists, when the handler runs, then the file at `OAUTH_TOKEN_FILE` is deleted and the response is `200` with `{\"connected\": false}`.\n- Given `POST /api/upload` is called with a valid `metadata_id` and `GET /api/auth/youtube/status` returns `connected=true`, when the upload handler runs, then it inserts an `uploads` row (`status=uploading`), decrypts the refresh token, resolves the video path from `process_jobs` via `metadata_drafts`, and initiates a YouTube Data API v3 resumable upload; the response is `202` with an `UploadJobResponse`.\n- Given `POST /api/upload` is called when no valid token file exists, when the handler checks OAuth status, then it returns `400` with an `ErrorResponse`.\n- Given a YouTube resumable upload completes successfully, when `GET /api/upload/{upload_id}/status` is polled, then `status` is `success`, `youtube_video_id` and `youtube_url` are populated, and the `uploads` row reflects these values.\n- Given a YouTube upload fails (quota exceeded, network error, or 401 due to expired token), when the failure is detected, then the `uploads` row is set to `status=failed` with `error_message`, and `GET /api/upload/{upload_id}/status` returns `status=failed` with the error detail.\n- Given a manual retry after a failed upload, when `POST /api/upload` is called again with the same `metadata_id`, then a new `uploads` row is created (`status=uploading`) and the previous failed row is retained.\n- Given the 04-upload-result screen loads, when `GET /api/auth/youtube/status` returns `connected=false`, then region `[B]` renders the `not-connected` state (Connect Google Account button), region `[D]` is in the `disabled` state, and regions `[G]`, `[H]`, `[I]` show no upload activity.\n- Given the 04-upload-result screen loads, when `GET /api/auth/youtube/status` returns `connected=true`, then region `[B]` renders the `connected` state (email + Disconnect button) and region `[D]` is in the `enabled` state.\n- Given the React router loads `{FRONTEND_URL}/auth/callback?status=connected`, when the component mounts, then it re-fetches `GET /api/auth/youtube/status` and transitions region `[B]` to `connected`.\n- Given the user clicks Upload and `POST /api/upload` returns `202`, when polling `GET /api/upload/{upload_id}/status`, then region `[G]` displays an active progress bar reflecting `progress_pct` and region `[D]` is in the `loading` state.\n- Given `GET /api/upload/{upload_id}/status` returns `status=success`, when the UI processes the response, then region `[H]` becomes visible with the `youtube_url` link, region `[I]` remains hidden, and region `[G]` shows a completed progress bar.\n- Given `GET /api/upload/{upload_id}/status` returns `status=failed`, when the UI processes the response, then region `[I]` becomes visible with `error_message` and a Retry button, and region `[H]` remains hidden.\n- Given any required state (`idle`, `uploading`, `done`, `error`, `connected`, `not-connected`, `disabled`, `enabled`, `loading`, `hidden`, `visible`, `loaded`) renders across regions `[A]`\u2013`[I]` of screen `04-upload-result`, when the component renders, then only tokens from `.aah/architecture/design-spec.yaml` (`tokens.color`, `tokens.type`, `tokens.spacing`, `tokens.radius`) are applied \u2014 no ad hoc hex values or raw pixel sizes outside those token definitions.",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-003"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: initiate_youtube_oauth\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthInitiateResponse\n  - operation_id: youtube_oauth_callback\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: null\n  - operation_id: get_youtube_auth_status\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthStatusResponse\n  - operation_id: disconnect_youtube\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthStatusResponse\n  - operation_id: start_upload\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: UploadRequest\n    response_schema: UploadJobResponse\n  - operation_id: get_upload_status\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: UploadJobResponse\n```",
+      "required_env": [
+        "DATABASE_URL",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "OAUTH_TOKEN_FILE",
+        "FRONTEND_URL"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-005",
+      "title": "Upload History Dashboard with Paginated Uploads Table",
+      "module_ref": "MOD-005",
+      "description": "MOD-005 delivers the Upload History Dashboard: a secondary screen accessible from the persistent top-nav bar that presents the user with a complete, filterable, sortable, and paginated record of all past YouTube upload attempts. The stack is **Python 3.11 / FastAPI / SQLAlchemy** on the backend and **React 18 / TypeScript / Tailwind CSS + shadcn/ui** on the frontend (see `.aah/architecture/architecture-overview.md \u00a73 Backend / Frontend Split`).\n\n**Backend \u2014 `backend/api/history.py`**\n\nOne read-only FastAPI route is added. `GET /api/history` accepts optional query parameters: `status` (filter to `pending`, `uploading`, `success`, or `failed`), `sort` (`newest` default, or `oldest`), `page` (1-indexed, default `1`), and `per_page` (default `20`, max `100`). The handler performs a parameterized SELECT on the `uploads` table LEFT JOINed with `metadata_drafts` on `uploads.metadata_id = metadata_drafts.id` to resolve the video title alongside each upload record. Results are ordered by `uploads.created_at DESC` by default. No new tables are introduced; see `.aah/architecture/data-model.md \u00a72 MOD-005` for the read schema and `.aah/architecture/data-model.md \u00a74 Storage & Access Patterns` for the `uploads` indexing strategy. The response conforms to `HistoryListResponse` in `schema/MOD-005-api-schema.yaml`.\n\n**Frontend \u2014 `frontend/src/pages/HistoryPage.tsx`**\n\nThe page component implements wireframe screen `05-history-dashboard` (`.aah/architecture/applications_wireframes/05-history-dashboard.html`). It is registered at the `/history` React Router route accessible via the persistent TopNav History link. Layout and visual identity follow the \"The Split\" direction described in `.aah/architecture/design-spec.yaml \u2192 direction` and `.aah/architecture/design/direction.html`; all visual tokens are drawn exclusively from `design-spec.yaml \u2192 tokens` (color, type, spacing, radius). The screen has four labelled regions per `design-spec.yaml \u2192 screens[05-history-dashboard]`:\n\n- **[A] History table** (hero, full-width) \u2014 columns: thumbnail placeholder, title (from `metadata_drafts`), upload date, colour-coded status badge, YouTube link, and an actions column. States: `loading`, `populated`, `empty` (delegates to region [C]).\n- **[B] Filter bar** \u2014 status filter pills (All / Success / Failed) and a sort select (Newest first / Oldest first). Translates selection into `status=` and `sort=` query params on `GET /api/history`. States: `all`, `filtered`.\n- **[C] Empty state** \u2014 hidden when rows exist; visible when `total=0`. States: `hidden`, `visible`.\n- **[D] Pagination bar** \u2014 \"Showing X of Y uploads\" count and previous / page-number / next buttons. Translates clicks into `page=` and `per_page=` query params. States: `first-page`, `middle`, `last-page`.\n\nThe status badge is a reusable pill component rendering colour-coded labels for `pending`, `uploading`, `success`, and `failed`. YouTube links are rendered as anchor elements when `youtube_url` is non-null (`status=success`); the cell shows `\u2014` for all other statuses.\n\n**Behavioral expectations**\n\n- Given the user clicks the History link in the persistent TopNav from any screen, when `HistoryPage` mounts at `/history`, then `GET /api/history?page=1&per_page=20` is issued and region [A] renders in the `loading` state (skeleton or spinner) until the response resolves.\n- Given `GET /api/history` returns one or more records, when the response resolves, then region [A] renders in the `populated` state with one row per `HistoryItem`: thumbnail placeholder, `title` from `metadata_drafts` (falls back to an em-dash when the field is empty), `created_at` formatted as `YYYY-MM-DD HH:mm`, a colour-coded status badge for the upload's `status` value, and a clickable anchor to `youtube_url` when `status=success` or `\u2014` otherwise.\n- Given the history table is in the `populated` state, when the user clicks the `Success` filter pill in region [B], then `GET /api/history?status=success&page=1&per_page=20` is issued, the table re-renders with only `success` rows, and the `Success` pill is styled active; clicking `All` clears the filter and re-fetches without a `status` parameter.\n- Given the history table is in the `populated` state, when the user selects `Oldest first` in the sort select in region [B], then `GET /api/history?sort=oldest` is issued and rows are ordered ascending by `created_at`; the default `Newest first` orders descending.\n- Given `GET /api/history` returns `total=0`, when the response resolves, then region [A] enters the `empty` state, region [C] becomes visible showing the message \"Your upload history will appear here after you publish your first YouTube Short\", and region [D] is not rendered.\n- Given the total record count exceeds `per_page`, when the user clicks a page-number button or the Next button in region [D], then `GET /api/history?page=<n>&per_page=20` is issued and the table re-renders with that page's rows; the pagination bar displays the correct \"Showing X of Y uploads\" summary.\n- Given `GET /api/history` returns a 5xx response, when the error is received by the frontend, then an error banner is displayed in the page body and the table region is not rendered.\n- Given `GET /api/history` is called with optional `status`, `sort`, `page`, and `per_page` query parameters, when `backend/api/history.py` executes, then it performs a parameterized SELECT on `uploads` LEFT JOIN `metadata_drafts` using SQLAlchemy ORM bind parameters (PY-SEC-002), applies any `status` filter via a bind parameter, orders by `uploads.created_at` in the requested direction, and returns a `HistoryListResponse` with `items`, `total`, `page`, `per_page`, and `total_pages` fields; `per_page` defaults to `20` and is capped at `100`.\n- Given the application starts, when `DATABASE_URL` is absent from the environment, then `config/env_check.py` exits with `ERR_CDR_78_EX_CONFIG` naming `DATABASE_URL`; `DATABASE_URL` is present in `.env.example` with a safe placeholder (this registration is introduced by MOD-000; MOD-005 depends on it being in place before this module's code runs).\n- Given the resolved design system is `frontend-design` (see `.aah/architecture/design-spec.yaml`) with direction rules and token palette defined in `design-spec.yaml \u2192 tokens`, when each required state of region [A] (`loading`, `populated`, `empty`) renders in `HistoryPage.tsx`, then only tokens from `design-spec.yaml \u2192 tokens` (color, type, spacing, radius) are used; no ad hoc hex values or pixel sizes outside the defined spacing scale appear in component styles.",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-004"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: list_upload_history\n    schema_file: schema/MOD-005-api-schema.yaml\n    request_schema: null\n    response_schema: HistoryListResponse\n```",
+      "required_env": [
+        "DATABASE_URL"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    },
+    {
+      "status": "pending",
+      "id": "F-MOD-006",
+      "title": "Settings Page and Gemini API Key Storage",
+      "module_ref": "MOD-006",
+      "description": "MOD-006 delivers the Settings page and the two backend API endpoints that securely store and retrieve the Gemini API key. The backend is implemented in `backend/api/settings.py` (FastAPI router) using SQLAlchemy ORM against the `app_settings` SQLite table. The frontend is `frontend/src/pages/SettingsPage.tsx` (React 18 + TypeScript, Tailwind CSS + shadcn/ui). All encryption and decryption of the Gemini API key delegates to the `encryption_service.py` utility introduced by MOD-000 \u2014 see `architecture-overview.md \u00a75 Cross-Cutting Concerns` and `data-model.md \u00a72 MOD-006`.\n\n**Backend \u2014 `backend/api/settings.py`** registers two routes:\n\n- `GET /api/settings` \u2014 reads the `app_settings` row with `key='gemini_api_key'` from SQLite. Returns `gemini_key_set: false` when absent, or `gemini_key_set: true` with `gemini_key_masked` (format `...XXXX`, last 4 chars of the plaintext key) when present. The raw ciphertext is never returned.\n- `PUT /api/settings/gemini-key` \u2014 validates that the submitted plaintext key begins with `AIzaSy` (returns HTTP 422 `ErrorResponse` otherwise), encrypts it via `encryption_service.encrypt()`, and UPSERTs the `app_settings` row (`key='gemini_api_key'`). Returns the same `SettingsResponse` shape on success.\n\nBoth endpoints obtain the SQLAlchemy session via `DATABASE_URL`. The encryption utility derives the machine-bound AES key from `ENCRYPTION_KEY_SALT`. Both env vars must be registered in `config/env_check.py`'s required list and declared in `.env.example` \u2014 see `CLAUDE.md \u00a7Environment Configuration`.\n\n**Database** \u2014 MOD-006 adds one Alembic migration creating the `app_settings` table: `key TEXT PK`, `value_encrypted TEXT`, `created_at DATETIME`, `updated_at DATETIME`. Full schema in `data-model.md \u00a72 MOD-006`. This is a standalone key-value store (no FK relationships). The only key written by this module is `gemini_api_key`.\n\n**Frontend \u2014 `frontend/src/pages/SettingsPage.tsx`** implements screen `06-settings` from `.aah/architecture/applications_wireframes/06-settings.html` and satisfies all regions defined in `.aah/architecture/design-spec.yaml` (screen id `06-settings`). The visual source of truth for card styling, two-column grid layout, and token usage is `.aah/architecture/design/direction.html`. The design system is `frontend-design` (`install: none`); resolve `guidance.ref` (`frontend_guidance.md`) from `design-spec.yaml` for component conventions.\n\nRegions:\n\n- **[F] TopNav** \u2014 persistent top nav bar with Settings link active. Shared chrome from MOD-000 scaffold; no data call.\n- **[A] hero \u2014 Gemini API key card (left column)** \u2014 on mount calls `GET /api/settings`. In `not-set` state: placeholder input and a hint banner prompting the user to add a key before generating metadata. In `set` state: password-type input displaying the masked key value, a Show/Hide toggle switching input `type` between `password` and `text`, a key-saved status indicator (\"API key saved \u00b7 encrypted in SQLite\"), and a Save Key button. In `editing` state: user is actively typing a new key. In `saving` state: Save Key button shows a loading indicator and the input is disabled while `PUT /api/settings/gemini-key` is in flight. Data: `GET /api/settings` \u00b7 `PUT /api/settings/gemini-key`.\n- **[B] Google account card (right column)** \u2014 on mount calls `GET /api/auth/youtube/status` (MOD-004). In `connected` state: shows account email and a Disconnect button (calls `DELETE /api/auth/youtube` from MOD-004). In `not-connected` state: shows a Connect Google Account button (calls `GET /api/auth/youtube` from MOD-004 to retrieve the OAuth redirect URL and opens it). Data: `GET /api/auth/youtube/status` \u00b7 `DELETE /api/auth/youtube` \u00b7 `GET /api/auth/youtube`.\n- **[C] App info card (right column, below [B])** \u2014 static rows for version, stack (FastAPI + React/Docker), database (SQLite local), encryption (machine-derived key). No backend call; always visible.\n\n**Behavioral expectations:**\n\n- Given `DATABASE_URL` or `ENCRYPTION_KEY_SALT` is absent from the environment, when the FastAPI app boots, then `config/env_check.py` raises `ERR_CDR_78_EX_CONFIG` naming every missing variable and pointing to `cp .env.example .env`; the application does not start.\n- Given both `DATABASE_URL` and `ENCRYPTION_KEY_SALT` are present and declared in `.env.example`, when the app boots, then no `ERR_CDR_78_EX_CONFIG` is raised.\n- Given no Gemini API key has been saved, when `GET /api/settings` is called, then the response is `{\"gemini_key_set\": false}` with HTTP 200 and no `gemini_key_masked` field.\n- Given a Gemini API key has previously been saved, when `GET /api/settings` is called, then the response is `{\"gemini_key_set\": true, \"gemini_key_masked\": \"...XXXX\"}` where `XXXX` is the last 4 characters of the original plaintext key, with HTTP 200.\n- Given a plaintext key that starts with `AIzaSy`, when `PUT /api/settings/gemini-key` is called with `{\"key\": \"<plaintext>\"}`, then `encryption_service.encrypt()` is called on the plaintext, the `app_settings` row for `key='gemini_api_key'` is upserted (INSERT or UPDATE \u2014 no duplicate rows), and the response is `SettingsResponse` with `gemini_key_set: true` and the correct masked suffix, HTTP 200.\n- Given a key was previously saved, when `PUT /api/settings/gemini-key` is called with a new valid key, then the existing row is updated and the new masked suffix is reflected in the response; the old row is not retained.\n- Given a submitted key that does not start with `AIzaSy`, when `PUT /api/settings/gemini-key` is called, then HTTP 422 `ErrorResponse` is returned with a `message` that includes \"API key must start with AIzaSy\"; no write to `app_settings` occurs.\n- Given the `06-settings` page loads and `GET /api/settings` returns `gemini_key_set: false`, when region [A] renders, then the `not-set` state is shown: the input displays placeholder text and a hint banner is visible prompting the user to save a key before generating metadata.\n- Given `GET /api/settings` returns `gemini_key_set: true`, when region [A] renders, then the `set` state is shown: the input renders in `password` type displaying the masked key; clicking Show switches it to `text` type; clicking Hide reverts it to `password` type.\n- Given the user types a valid key in region [A] and clicks Save Key, when `PUT /api/settings/gemini-key` returns HTTP 200, then region [A] transitions to the `set` state and the displayed masked key updates to reflect the new key's last 4 characters.\n- Given `GET /api/auth/youtube/status` returns `{\"connected\": true, \"email\": \"user@example.com\"}`, when region [B] renders, then the `connected` state shows the email address and a Disconnect button.\n- Given region [B] is in the `connected` state and the user clicks Disconnect, when `DELETE /api/auth/youtube` returns success, then region [B] transitions to the `not-connected` state showing a Connect Google Account button.\n- Given region [B] is in the `not-connected` state and the user clicks Connect Google Account, when `GET /api/auth/youtube` is called and returns `{\"redirect_url\": \"...\"}`, then the browser navigates to that URL to initiate the OAuth flow.\n- Given `GET /api/auth/youtube/status` returns `{\"connected\": false}`, when region [B] renders, then the `not-connected` state is shown with the Connect Google Account button and no email or Disconnect button.\n- Given region [C] renders under any API state, then the App info card is always visible with static text for version, stack, database, and encryption; no backend call is made for this region.\n- Given the `frontend-design` system with \"The Split\" direction rules and dark mode as defined in `.aah/architecture/design-spec.yaml`, when each required state from screen `06-settings` renders (`not-set`, `set`, `editing`, `saving` for region [A]; `connected`, `not-connected` for region [B]), then only tokens from the resolved dark palette (`ink`, `surface`, `card`, `accent`, `text_muted`, `border`), type scale (`display`, `body`, `mono`), spacing (`page-padding: 40px`, `section-gap: 20\u201328px`, `panel-internal: 24\u201328px`, `field-gap: 14\u201316px`), and radius (`card: 12px`, `inner: 8px`, `pill: 999px`) are used \u2014 no ad hoc hex or pixel values outside that token set.",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-000"
+      ],
+      "api_contracts": "```yaml\nproduces:\n  - operation_id: get_settings\n    schema_file: schema/MOD-006-api-schema.yaml\n    request_schema: null\n    response_schema: SettingsResponse\n  - operation_id: save_gemini_key\n    schema_file: schema/MOD-006-api-schema.yaml\n    request_schema: SaveGeminiKeyRequest\n    response_schema: SettingsResponse\nconsumes:\n  - operation_id: get_youtube_auth_status\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthStatusResponse\n  - operation_id: disconnect_youtube\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthStatusResponse\n  - operation_id: initiate_youtube_oauth\n    schema_file: schema/MOD-004-api-schema.yaml\n    request_schema: null\n    response_schema: OAuthInitiateResponse\n```",
+      "required_env": [
+        "DATABASE_URL",
+        "ENCRYPTION_KEY_SALT"
+      ],
+      "applicable_standards": [
+        {
+          "total_rules": 19,
+          "critical": [
+            "PY-SEC-001",
+            "PY-SEC-002",
+            "PY-SEC-003",
+            "RX-SEC-001",
+            "RX-SEC-002"
+          ],
+          "high": [
+            "PY-SEC-004",
+            "PY-TEST-001",
+            "PY-ERR-001",
+            "RX-ARCH-001",
+            "RX-ARCH-002",
+            "RX-A11Y-001"
+          ],
+          "medium": [
+            "PY-ERR-002",
+            "PY-PERF-001",
+            "PY-PERF-002",
+            "RX-A11Y-002",
+            "RX-PERF-001"
+          ],
+          "low": [
+            "PY-CONV-001",
+            "PY-CONV-002",
+            "PY-CONV-003"
+          ]
+        }
+      ],
+      "passes": false
+    }
+  ]
+}
