@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — History Dashboard | InstaYT</title>
+<style>
+:root {
+  --ch-ink:#080D08;--ch-surface:#0E170E;--ch-card:#162416;
+  --ch-accent:#22C55E;--ch-text:#ECFCE5;--ch-muted:#6EE7B7;--ch-dim:#4B6F5A;--ch-border:#1A3020;
+  --cv-bg:#1C1C1E;--cv-surface:#242428;--cv-card:#2D2D30;
+  --cv-border:#3A3A3E;--cv-text:#E5E5E7;--cv-muted:#8E8E93;--cv-dim:#48484A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ch-ink);color:var(--ch-text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:52px;background:var(--ch-surface);border-bottom:1px solid var(--ch-border)}
+.topnav-logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.topnav-logo em{color:var(--ch-accent);font-style:normal}
+.topnav-links{display:flex;gap:8px}
+.topnav-links a{color:var(--ch-muted);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.topnav-links a.active{color:var(--ch-text);background:var(--ch-card)}
+.tag-c{font-size:10px;color:var(--ch-accent);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:.4px}
+
+/* Canvas */
+.cv{background:var(--cv-bg);flex:1;display:flex;flex-direction:column;padding:32px 40px}
+.page-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:22px;font-weight:700;color:var(--cv-text);letter-spacing:-.5px}
+.cv-btn-primary{background:var(--cv-dim);color:var(--cv-text);font-weight:700;font-size:13px;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;opacity:.75}
+
+/* Filter bar */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.filter-bar-label{font-size:11px;font-weight:700;color:var(--cv-muted);text-transform:uppercase;letter-spacing:.5px}
+.filter-pill{background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:999px;padding:6px 16px;font-size:12px;color:var(--cv-muted);cursor:pointer;font-weight:500}
+.filter-pill.active{border-color:var(--cv-muted);color:var(--cv-text)}
+.filter-spacer{flex:1}
+.sort-select{background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--cv-text);outline:none;appearance:none}
+
+/* Table */
+.table-wrap{border:1px solid var(--cv-border);border-radius:12px;overflow:hidden;flex:1}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--cv-surface)}
+th{padding:11px 16px;font-size:11px;font-weight:700;color:var(--cv-muted);text-align:left;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--cv-border)}
+tbody tr{border-bottom:1px solid var(--cv-border);transition:background .1s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--cv-surface)}
+td{padding:14px 16px;font-size:13px;color:var(--cv-text);vertical-align:middle}
+
+.thumb-sm{width:36px;height:64px;border-radius:4px;background:var(--cv-dim);display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.5;flex-shrink:0}
+.title-cell{display:flex;align-items:center;gap:12px}
+.title-text{font-weight:500;color:var(--cv-text)}
+.date-cell{color:var(--cv-muted);font-size:12px;font-family:monospace}
+.yt-link{color:var(--cv-muted);text-decoration:underline;font-size:12px}
+
+/* Status badges */
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.badge-success{background:var(--cv-card);color:var(--cv-muted);border:1px solid var(--cv-border)}
+.badge-failed{background:var(--cv-card);color:var(--cv-muted);border:1px solid var(--cv-border)}
+.badge-uploading{background:var(--cv-card);color:var(--cv-muted);border:1px solid var(--cv-border)}
+
+/* Re-upload action [suggested] */
+.action-btn{font-size:12px;color:var(--cv-dim);background:transparent;border:1px solid var(--cv-border);border-radius:6px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.action-btn:hover{color:var(--cv-muted)}
+
+/* Empty state */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 0;gap:14px;color:var(--cv-dim)}
+.empty-icon{font-size:40px;opacity:.3}
+.empty-title{font-size:18px;font-weight:700;color:var(--cv-muted)}
+.empty-desc{font-size:13px;color:var(--cv-dim);text-align:center;max-width:280px;line-height:1.5}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 0 4px}
+.page-info{font-size:12px;color:var(--cv-muted)}
+.page-btns{display:flex;gap:6px}
+.page-btn{background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:6px;padding:6px 14px;font-size:12px;color:var(--cv-muted);cursor:pointer}
+.page-btn.active{color:var(--cv-text)}
+
+.legend{margin-top:24px;border:1px solid var(--cv-border);border-radius:10px;overflow:hidden}
+.leg-h{background:var(--cv-surface);padding:8px 16px;font-size:11px;font-weight:700;color:var(--cv-muted);letter-spacing:.8px;text-transform:uppercase}
+.leg-r{display:flex;gap:10px;padding:7px 16px;border-top:1px solid var(--cv-border);font-size:11px;align-items:baseline}
+.leg-t{min-width:28px;font-weight:700;color:var(--cv-muted)}
+.leg-role{min-width:90px;color:var(--cv-text);font-weight:500}
+.leg-d{color:var(--cv-muted)}
+.vp{font-size:11px;color:var(--cv-dim);text-align:center;padding:14px 0 8px;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-logo">Insta<em>YT</em> <span class="tag-c">[F]</span></div>
+  <div class="topnav-links">
+    <a href="#" class="active">History</a>
+    <a href="#">Settings</a>
+  </div>
+</nav>
+
+<div class="cv">
+  <div class="page-header">
+    <div><div class="page-title">Upload history <span class="tag-c">[A] hero</span></div><div style="font-size:13px;color:var(--cv-muted);margin-top:4px">All past uploads to your YouTube channel</div></div>
+    <button class="cv-btn-primary">+ New Short</button>
+  </div>
+
+  <!-- [B] Filter bar -->
+  <div class="filter-bar">
+    <span class="filter-bar-label">Filter <span class="tag-c">[B]</span></span>
+    <button class="filter-pill active">All</button>
+    <button class="filter-pill">Success</button>
+    <button class="filter-pill">Failed</button>
+    <div class="filter-spacer"></div>
+    <select class="sort-select"><option>Newest first</option></select>
+  </div>
+
+  <!-- [A] ★ History table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Video</th>
+          <th>Upload date</th>
+          <th>Status</th>
+          <th>YouTube link</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="title-cell"><div class="thumb-sm">🎬</div><span class="title-text">5 Exercises That Will Transform Your Physique</span></div></td>
+          <td><span class="date-cell">2026-09-01 14:32</span></td>
+          <td><span class="badge badge-success">Success</span></td>
+          <td><a href="#" class="yt-link">youtube.com/shorts/abc123</a></td>
+          <td><button class="action-btn">Re-upload <span class="tag-c">[suggested]</span></button></td>
+        </tr>
+        <tr>
+          <td><div class="title-cell"><div class="thumb-sm">🎬</div><span class="title-text">Morning Routine That Changed My Life</span></div></td>
+          <td><span class="date-cell">2026-08-30 09:15</span></td>
+          <td><span class="badge badge-success">Success</span></td>
+          <td><a href="#" class="yt-link">youtube.com/shorts/def456</a></td>
+          <td><button class="action-btn">Re-upload</button></td>
+        </tr>
+        <tr>
+          <td><div class="title-cell"><div class="thumb-sm">🎬</div><span class="title-text">3 Protein Recipes Under 5 Minutes</span></div></td>
+          <td><span class="date-cell">2026-08-28 18:47</span></td>
+          <td><span class="badge badge-failed">Failed</span></td>
+          <td><span style="font-size:12px;color:var(--cv-dim)">—</span></td>
+          <td><button class="action-btn">Retry</button></td>
+        </tr>
+        <tr>
+          <td><div class="title-cell"><div class="thumb-sm">🎬</div><span class="title-text">How I Gained 10 lbs of Muscle in 3 Months</span></div></td>
+          <td><span class="date-cell">2026-08-25 11:02</span></td>
+          <td><span class="badge badge-uploading">Uploading</span></td>
+          <td><span style="font-size:12px;color:var(--cv-dim)">Pending…</span></td>
+          <td><span style="font-size:12px;color:var(--cv-dim)">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- [C] Empty state (shown when no history) — rendered at reduced opacity as hint -->
+    <div class="empty-state" style="display:none">
+      <div class="empty-icon">📹</div>
+      <div class="empty-title">No uploads yet</div>
+      <div class="empty-desc">Your upload history will appear here after you publish your first YouTube Short.</div>
+    </div>
+  </div>
+
+  <!-- [D] Pagination -->
+  <div class="pagination">
+    <div class="page-info">Showing 4 of 4 uploads <span class="tag-c">[D]</span></div>
+    <div class="page-btns">
+      <button class="page-btn">← Previous</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">Next →</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-h">Region Legend · Spine: "Review all past uploads to your channel"</div>
+    <div class="leg-r"><span class="leg-t">[F]</span><span class="leg-role">TopNav</span><span class="leg-d">History link is active. States: —</span></div>
+    <div class="leg-r"><span class="leg-t">[A] ★</span><span class="leg-role">History table</span><span class="leg-d">GET /api/history (paginated, JOINs metadata_drafts for title). States: loading, populated, empty (→[C]).</span></div>
+    <div class="leg-r"><span class="leg-t">[B]</span><span class="leg-role">Filter bar</span><span class="leg-d">GET /api/history?status=. States: all, success, failed. Sort: newest/oldest.</span></div>
+    <div class="leg-r"><span class="leg-t">[C]</span><span class="leg-role">Empty state</span><span class="leg-d">No backend call. States: hidden (has data), visible (no data).</span></div>
+    <div class="leg-r"><span class="leg-t">[D]</span><span class="leg-role">Pagination</span><span class="leg-d">GET /api/history?page=&per_page=. States: first page, middle, last.</span></div>
+    <div class="leg-r"><span class="leg-t">[suggested]</span><span class="leg-role">Re-upload</span><span class="leg-d">Navigates to Ingest step with pre-filled video id. No new backend endpoint needed.</span></div>
+  </div>
+  <div class="vp">viewport: desktop-first (1280px min)</div>
+</div>
+</body>
+</html>

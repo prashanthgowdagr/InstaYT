@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 — Settings | InstaYT</title>
+<style>
+:root {
+  --ch-ink:#080D08;--ch-surface:#0E170E;--ch-card:#162416;
+  --ch-accent:#22C55E;--ch-text:#ECFCE5;--ch-muted:#6EE7B7;--ch-dim:#4B6F5A;--ch-border:#1A3020;
+  --cv-bg:#1C1C1E;--cv-surface:#242428;--cv-card:#2D2D30;
+  --cv-border:#3A3A3E;--cv-text:#E5E5E7;--cv-muted:#8E8E93;--cv-dim:#48484A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ch-ink);color:var(--ch-text);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:52px;background:var(--ch-surface);border-bottom:1px solid var(--ch-border)}
+.topnav-logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.topnav-logo em{color:var(--ch-accent);font-style:normal}
+.topnav-links{display:flex;gap:8px}
+.topnav-links a{color:var(--ch-muted);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.topnav-links a.active{color:var(--ch-text);background:var(--ch-card)}
+.tag-c{font-size:10px;color:var(--ch-accent);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:4px;padding:2px 6px;font-weight:700;letter-spacing:.4px}
+
+/* Canvas */
+.cv{background:var(--cv-bg);flex:1;display:flex;flex-direction:column;padding:32px 40px}
+.page-title{font-size:22px;font-weight:700;color:var(--cv-text);letter-spacing:-.5px;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--cv-muted);margin-bottom:28px}
+
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.settings-card{background:var(--cv-card);border:1px solid var(--cv-border);border-radius:12px;overflow:hidden}
+.card-header{padding:20px 24px 16px;border-bottom:1px solid var(--cv-border)}
+.card-header-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--cv-muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.card-header-title{font-size:16px;font-weight:700;color:var(--cv-text)}
+.card-body{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+
+/* Key status indicator */
+.key-status{display:flex;align-items:center;gap:8px;font-size:13px}
+.key-dot{width:8px;height:8px;border-radius:50%;background:var(--cv-muted);flex-shrink:0}
+.key-dot.set{background:var(--cv-muted)}
+.key-dot.unset{background:var(--cv-dim)}
+.key-status-label{color:var(--cv-muted);font-weight:500}
+
+/* Masked key input */
+.input-row{display:flex;gap:8px}
+.cv-input{background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:8px;padding:11px 14px;font-size:14px;color:var(--cv-text);outline:none;flex:1;font-family:monospace}
+.cv-input::placeholder{color:var(--cv-dim)}
+.show-toggle{background:transparent;border:1.5px solid var(--cv-border);border-radius:8px;padding:11px 14px;color:var(--cv-muted);cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap}
+
+.form-label{font-size:12px;font-weight:600;color:var(--cv-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.form-hint{font-size:12px;color:var(--cv-dim);margin-top:4px;line-height:1.5}
+
+.cv-btn{background:var(--cv-dim);color:var(--cv-text);font-weight:700;font-size:13px;border:none;border-radius:8px;padding:11px 20px;cursor:pointer;opacity:.75;width:100%}
+.cv-btn-danger{background:transparent;color:var(--cv-muted);font-weight:600;font-size:13px;border:1.5px solid var(--cv-border);border-radius:8px;padding:10px 20px;cursor:pointer;width:100%}
+
+/* OAuth section */
+.oauth-profile{display:flex;align-items:center;gap:12px}
+.oauth-avatar{width:44px;height:44px;border-radius:50%;background:var(--cv-surface);border:1px solid var(--cv-border);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--cv-muted)}
+.oauth-name{font-size:14px;font-weight:600;color:var(--cv-text)}
+.oauth-email{font-size:12px;color:var(--cv-muted)}
+.connected-badge{font-size:11px;color:var(--cv-muted);background:var(--cv-surface);border:1px solid var(--cv-border);border-radius:999px;padding:3px 10px;font-weight:600;margin-top:4px;display:inline-block}
+.divider{height:1px;background:var(--cv-border);margin:4px 0}
+
+/* Connect state (shown when NOT connected) */
+.cv-btn-connect{display:flex;align-items:center;gap:10px;background:var(--cv-surface);border:1.5px solid var(--cv-border);border-radius:8px;padding:12px 16px;cursor:pointer;color:var(--cv-text);font-weight:600;font-size:14px;width:100%}
+.g-icon{font-size:16px;opacity:.7}
+
+/* App info card */
+.info-rows{display:flex;flex-direction:column;gap:0}
+.info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--cv-border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-k{color:var(--cv-muted)}
+.info-v{color:var(--cv-text);font-family:monospace;font-size:12px}
+
+.legend{margin-top:28px;border:1px solid var(--cv-border);border-radius:10px;overflow:hidden}
+.leg-h{background:var(--cv-surface);padding:8px 16px;font-size:11px;font-weight:700;color:var(--cv-muted);letter-spacing:.8px;text-transform:uppercase}
+.leg-r{display:flex;gap:10px;padding:7px 16px;border-top:1px solid var(--cv-border);font-size:11px;align-items:baseline}
+.leg-t{min-width:28px;font-weight:700;color:var(--cv-muted)}
+.leg-role{min-width:80px;color:var(--cv-text);font-weight:500}
+.leg-d{color:var(--cv-muted)}
+.vp{font-size:11px;color:var(--cv-dim);text-align:center;padding:14px 0 8px;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-logo">Insta<em>YT</em> <span class="tag-c">[F]</span></div>
+  <div class="topnav-links">
+    <a href="#">History</a>
+    <a href="#" class="active">Settings</a>
+  </div>
+</nav>
+
+<div class="cv">
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Manage your API key and connected Google account.</div>
+
+  <div class="split-grid">
+    <!-- [A] ★ Gemini API key -->
+    <div class="settings-card">
+      <div class="card-header">
+        <div class="card-header-label"><span>★ AI Provider <span class="tag-c">[A] hero</span></span></div>
+        <div class="card-header-title">Gemini API Key</div>
+      </div>
+      <div class="card-body">
+        <!-- Key status -->
+        <div class="key-status">
+          <div class="key-dot set"></div>
+          <span class="key-status-label">API key saved · encrypted in SQLite</span>
+        </div>
+
+        <!-- Masked key input -->
+        <div>
+          <div class="form-label">API Key</div>
+          <div class="input-row">
+            <input class="cv-input" type="password" value="AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" />
+            <button class="show-toggle">Show</button>
+          </div>
+          <div class="form-hint">Google AI Studio API key (free tier). Encrypted with a machine-derived key — never leaves your device.</div>
+        </div>
+
+        <button class="cv-btn">Save Key</button>
+
+        <!-- Not-set state hint -->
+        <div style="opacity:.35;font-size:12px;color:var(--cv-dim);font-style:italic">[Not-set state: above shows placeholder text + warning banner asking user to add key before generating metadata]</div>
+      </div>
+    </div>
+
+    <!-- [B] Google account -->
+    <div>
+      <div class="settings-card" style="margin-bottom:16px">
+        <div class="card-header">
+          <div class="card-header-label"><span>YouTube Connection <span class="tag-c">[B]</span></span></div>
+          <div class="card-header-title">Google Account</div>
+        </div>
+        <div class="card-body">
+          <!-- Connected state -->
+          <div class="oauth-profile">
+            <div class="oauth-avatar">👤</div>
+            <div>
+              <div class="oauth-name">Creator Account</div>
+              <div class="oauth-email">creator@gmail.com</div>
+              <div class="connected-badge">Connected · refresh token encrypted</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <button class="cv-btn-danger">Disconnect Google Account</button>
+
+          <!-- Not-connected state hint -->
+          <div style="opacity:.35;font-size:11px;color:var(--cv-dim);font-style:italic;margin-top:4px">[Not-connected: shows Connect Google Account button → OAuth flow]</div>
+          <button class="cv-btn-connect" style="opacity:.3"><span class="g-icon">G</span> Connect Google Account</button>
+        </div>
+      </div>
+
+      <!-- [C] App info -->
+      <div class="settings-card">
+        <div class="card-header">
+          <div class="card-header-label"><span>App Info <span class="tag-c">[C]</span></span></div>
+          <div class="card-header-title">InstaYT</div>
+        </div>
+        <div class="card-body">
+          <div class="info-rows">
+            <div class="info-row"><span class="info-k">Version</span><span class="info-v">1.0.0</span></div>
+            <div class="info-row"><span class="info-k">Stack</span><span class="info-v">FastAPI + React (Docker)</span></div>
+            <div class="info-row"><span class="info-k">Database</span><span class="info-v">SQLite (local)</span></div>
+            <div class="info-row"><span class="info-k">Encryption</span><span class="info-v">Machine-derived key</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-h">Region Legend · Spine: "Configure API key and Google account"</div>
+    <div class="leg-r"><span class="leg-t">[F]</span><span class="leg-role">TopNav</span><span class="leg-d">Settings link is active. States: —</span></div>
+    <div class="leg-r"><span class="leg-t">[A] ★</span><span class="leg-role">Gemini key</span><span class="leg-d">GET/PUT /api/settings/gemini-key. States: not-set (warning), set (masked), show/hide toggle.</span></div>
+    <div class="leg-r"><span class="leg-t">[B]</span><span class="leg-role">Google account</span><span class="leg-d">GET /api/auth/youtube/status. States: connected (shows email + Disconnect), not-connected (Connect button → OAuth flow).</span></div>
+    <div class="leg-r"><span class="leg-t">[C]</span><span class="leg-role">App info</span><span class="leg-d">Static. No backend call.</span></div>
+  </div>
+  <div class="vp">viewport: desktop-first (1280px min)</div>
+</div>
+</body>
+</html>

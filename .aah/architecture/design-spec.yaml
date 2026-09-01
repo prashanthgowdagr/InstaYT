@@ -1,0 +1,411 @@
+schema_version: 1
+ui_system: frontend-design
+token_source: generated
+component_model: composition
+guidance:
+  ref: frontend_guidance.md
+install: none
+binding:
+  raw_hex: within-tokens
+mode: dark
+
+direction:
+  label: "The Split"
+  rules:
+    - "Two-column grid layout on content-rich screens — primary action left (3fr), supporting/status right (2fr)"
+    - "Tab-strip stepper spanning full width directly below the top nav bar (not floating)"
+    - "Electric green accent (#22C55E) on interactive chrome: active step underline, focused inputs, primary CTAs"
+    - "Comfortable density — generous padding within panels, breathing room between sections"
+  comp: design/direction.html
+
+tokens:
+  color:
+    ink: "#080D08"
+    surface: "#0E170E"
+    card: "#162416"
+    accent: "#22C55E"
+    accent_bright: "#86EFAC"
+    accent_glow: "rgba(34,197,94,0.2)"
+    text: "#ECFCE5"
+    text_muted: "#6EE7B7"
+    text_dim: "#4B6F5A"
+    border: "#1A3020"
+  type:
+    display: "system-ui, -apple-system, sans-serif"
+    body: "system-ui, -apple-system, sans-serif"
+    mono: "ui-monospace, monospace"
+  spacing:
+    - "page-padding: 40px (horizontal)"
+    - "section-gap: 20–28px between panels"
+    - "panel-internal: 24–28px"
+    - "field-gap: 14–16px between form fields"
+  radius:
+    card: "12px"
+    inner: "8px"
+    pill: "999px"
+
+intake:
+  expression: balanced
+  density_default: comfortable
+  feature_appetite: recommend-the-standouts
+
+screens:
+  - id: 01-ingest
+    entry: true
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-001
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar — logo left, History + Settings links right"
+        states: []
+        data: null
+      - tag: E
+        role: navigation
+        compose: "4-step tab-strip stepper below topnav (Steps: Ingest active, Process/Metadata/Upload future)"
+        states:
+          - active
+          - future
+          - complete
+        data: null
+      - tag: A
+        role: primary
+        compose: "left panel (1fr) — URL paste input with submit button, label, hint text"
+        states:
+          - empty
+          - filled
+          - submitting
+          - error
+        data: "POST /api/ingest/url"
+      - tag: C
+        role: secondary
+        compose: "right panel (1fr) — file upload dropzone (drag-and-drop + browse button)"
+        states:
+          - idle
+          - drag-over
+          - uploading
+          - error
+        data: "POST /api/ingest/upload"
+      - tag: D
+        role: status
+        compose: "full-width status bar below grid — shows download progress, ready, error"
+        states:
+          - hidden
+          - downloading
+          - validating
+          - ready
+          - error
+        data: "GET /api/ingest/{id}/status"
+
+  - id: 02-processing
+    entry: false
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-002
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar"
+        states: []
+        data: null
+      - tag: E
+        role: navigation
+        compose: "stepper — Step 1 done, Step 2 active"
+        states:
+          - active
+          - done
+          - future
+        data: null
+      - tag: A
+        role: primary
+        compose: "left panel (3fr) — source video info card + trim slider control (shown when >60s) + Process button"
+        states:
+          - idle
+          - converting
+          - done
+          - error
+        data: "POST /api/process/{id}"
+      - tag: B
+        role: conditional
+        compose: "trim start/end sliders with typed timestamp inputs — rendered inside [A], visible only when source duration > 60s"
+        states:
+          - hidden
+          - visible
+        data: null
+      - tag: C
+        role: secondary
+        compose: "right panel (2fr) — 9:16 thumbnail placeholder + output specs table"
+        states:
+          - empty
+          - ready
+        data: "GET /api/process/{id}/status"
+      - tag: D
+        role: status
+        compose: "progress bar below grid — shown during FFmpeg run"
+        states:
+          - hidden
+          - active
+          - done
+          - error
+        data: "GET /api/process/{id}/status"
+
+  - id: 03-metadata-editor
+    entry: false
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-003
+      - MOD-006
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar"
+        states: []
+        data: null
+      - tag: E
+        role: navigation
+        compose: "stepper — Steps 1–2 done, Step 3 active"
+        states:
+          - active
+          - done
+          - future
+        data: null
+      - tag: A
+        role: primary
+        compose: "left panel (3fr) — metadata edit form: niche field, title, description, hashtags, keywords, category; Generate/Regenerate buttons in toolbar above form"
+        states:
+          - idle
+          - generating
+          - filled
+          - error
+        data: "POST /api/metadata/generate · GET /api/metadata/{id}"
+      - tag: B
+        role: action
+        compose: "Generate Metadata button + Regenerate button (suggested) in AI toolbar above form"
+        states:
+          - idle
+          - generating
+          - done
+          - error
+        data: "POST /api/metadata/generate"
+      - tag: C
+        role: alert
+        compose: "AI failure warning banner — shown above form when Gemini unavailable"
+        states:
+          - hidden
+          - visible
+        data: null
+      - tag: D
+        role: input
+        compose: "Niche / Topic field — AI pre-filled (editable) inside metadata form"
+        states:
+          - empty
+          - ai-filled
+          - user-edited
+        data: "POST /api/metadata/generate (niche field in response)"
+      - tag: G
+        role: secondary
+        compose: "right panel (2fr) — processed video thumbnail preview + video specs"
+        states:
+          - loading
+          - ready
+        data: "GET /api/process/{id}/status"
+      - tag: H
+        role: status
+        compose: "AI status indicator in right panel — idle / generating / success / failed"
+        states:
+          - idle
+          - generating
+          - success
+          - failed
+        data: null
+      - tag: I
+        role: action
+        compose: "Confirm Metadata → Upload button in action bar (bottom of page)"
+        states:
+          - disabled
+          - enabled
+        data: null
+
+  - id: 04-upload-result
+    entry: false
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-004
+      - MOD-006
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar"
+        states: []
+        data: null
+      - tag: E
+        role: navigation
+        compose: "stepper — Steps 1–3 done, Step 4 active"
+        states:
+          - active
+          - done
+        data: null
+      - tag: A
+        role: primary
+        compose: "left panel (3fr) — Google account section + metadata read-only summary + Upload button"
+        states:
+          - idle
+          - uploading
+          - done
+          - error
+        data: "POST /api/upload"
+      - tag: B
+        role: auth
+        compose: "Google account section: connected state (shows email + Disconnect) or not-connected state (shows Connect button → OAuth flow)"
+        states:
+          - connected
+          - not-connected
+        data: "GET /api/auth/youtube/status · GET /api/auth/youtube (OAuth initiate)"
+      - tag: C
+        role: summary
+        compose: "metadata summary read-only card (title, category, hashtags, duration)"
+        states:
+          - loaded
+        data: "GET /api/metadata/{id}"
+      - tag: D
+        role: action
+        compose: "Upload as YouTube Short button — disabled until OAuth connected"
+        states:
+          - disabled
+          - enabled
+          - loading
+        data: "POST /api/upload"
+      - tag: G
+        role: status
+        compose: "right panel (2fr) — upload progress bar"
+        states:
+          - idle
+          - uploading
+          - done
+          - error
+        data: "GET /api/upload/{id}/status"
+      - tag: H
+        role: result
+        compose: "success block in right panel — shows YouTube URL + Open/New Short buttons"
+        states:
+          - hidden
+          - visible
+        data: "GET /api/upload/{id}/status (youtube_url field)"
+      - tag: I
+        role: error
+        compose: "error block in right panel — shows error message + Retry button"
+        states:
+          - hidden
+          - visible
+        data: "POST /api/upload (retry)"
+
+  - id: 05-history-dashboard
+    entry: false
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-005
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar — History link active"
+        states: []
+        data: null
+      - tag: A
+        role: primary
+        compose: "full-width upload history table — columns: thumbnail, title, date, status badge (success/failed/uploading), YouTube link, actions"
+        states:
+          - loading
+          - populated
+          - empty
+        data: "GET /api/history"
+      - tag: B
+        role: filter
+        compose: "filter bar above table — status filter pills (All/Success/Failed) + sort select (Newest/Oldest)"
+        states:
+          - all
+          - filtered
+        data: "GET /api/history?status=&sort="
+      - tag: C
+        role: empty-state
+        compose: "empty state below table headers — icon + title + description when no uploads"
+        states:
+          - hidden
+          - visible
+        data: null
+      - tag: D
+        role: pagination
+        compose: "pagination bar below table — page info + previous/next/page number buttons"
+        states:
+          - first-page
+          - middle
+          - last-page
+        data: "GET /api/history?page=&per_page="
+
+  - id: 06-settings
+    entry: false
+    archetype: none
+    density: comfortable
+    mode: dark
+    hero: A
+    modules:
+      - MOD-006
+    regions:
+      - tag: F
+        role: chrome
+        compose: "top nav bar — Settings link active"
+        states: []
+        data: null
+      - tag: A
+        role: primary
+        compose: "Gemini API key card (left column) — masked key input, show/hide toggle, key status indicator, Save Key button"
+        states:
+          - not-set
+          - set
+          - editing
+          - saving
+        data: "GET/PUT /api/settings/gemini-key"
+      - tag: B
+        role: secondary
+        compose: "Google account card (right column) — connected state (email + Disconnect) or not-connected state (Connect button → OAuth)"
+        states:
+          - connected
+          - not-connected
+        data: "GET /api/auth/youtube/status · DELETE /api/auth/youtube"
+      - tag: C
+        role: info
+        compose: "App info card (right column, below B) — static version/stack/db/encryption details"
+        states: []
+        data: null
+
+navigation:
+  model: "persistent-topnav + linear-stepper"
+  entry: "01-ingest"
+  flows:
+    - name: main-workflow
+      path: "01-ingest → 02-processing → 03-metadata-editor → 04-upload-result"
+      mechanism: "4-step stepper — advances on step completion, Back always available"
+    - name: secondary-history
+      path: "any-screen → 05-history-dashboard (via TopNav)"
+      mechanism: "TopNav History link — always accessible"
+    - name: secondary-settings
+      path: "any-screen → 06-settings (via TopNav)"
+      mechanism: "TopNav Settings link — always accessible"
+    - name: oauth-from-upload
+      path: "04-upload-result → Google OAuth → 04-upload-result"
+      mechanism: "inline OAuth connect within Upload step"
