@@ -22,7 +22,7 @@ sequenceDiagram
     participant U as User
     participant FE as React Frontend
     participant API as FastAPI Backend
-    participant YDL as yt-dlp
+    participant YDL as "yt-dlp"
     participant DB as SQLite
 
     U->>FE: Paste Instagram Reel URL
@@ -279,7 +279,7 @@ sequenceDiagram
     participant U as User
     participant FE as React Frontend
     participant API as FastAPI Backend
-    participant GOAUTH as Google OAuth 2.0
+    participant GOAUTH as "Google OAuth 2.0"
     participant YT as YouTube Data API v3
     participant DB as SQLite
 
