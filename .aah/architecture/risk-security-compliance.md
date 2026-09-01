@@ -70,7 +70,7 @@ InstaYT operates entirely on the user's local machine. All inbound traffic comes
 | Session management | Stateless — no server sessions; OAuth refresh token stored in encrypted local file |
 | Authorization model | N/A — single user, no RBAC or ABAC needed |
 | Secret storage — Gemini key | Encrypted in `app_settings` SQLite table (machine-derived AES-256 key) |
-| Secret storage — OAuth token | Encrypted file on local filesystem (machine-derived AES-256 key, file permissions 600) |
+| Secret storage — OAuth token | Encrypted file on local filesystem (machine-derived AES-256 key, file permissions 600). File path set via `OAUTH_TOKEN_FILE` env var — required, validated by `config/env_check.py` at startup. |
 | Encryption key | Derived from machine hardware ID + application salt using PBKDF2/HKDF — never stored, re-derived on demand |
 | Credential rotation | Manual — user re-enters Gemini key in Settings UI; OAuth token renewed via Disconnect/Reconnect flow |
 
