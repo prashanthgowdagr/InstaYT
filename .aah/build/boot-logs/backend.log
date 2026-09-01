@@ -1,9 +1,9 @@
 INFO:     Loading environment from '../.env'
-INFO:     Started server process [11376]
+INFO:     Started server process [15328]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:55669 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55675 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55679 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55684 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50681 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51495 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51508 - "GET /health HTTP/1.1" 200 OK
