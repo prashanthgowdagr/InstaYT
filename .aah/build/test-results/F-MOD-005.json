@@ -1,0 +1,262 @@
+{
+  "feature_id": "F-MOD-005",
+  "passed": true,
+  "exit_code": 0,
+  "command": "uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/test_f_mod_005.py -v",
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "duration_s": 14.471
+  },
+  "test_cases": [
+    {
+      "name": "test_f_mod_005_empty_returns_200",
+      "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
+      "status": "passed",
+      "duration_s": 3.767
+    },
+    {
+      "name": "test_f_mod_005_empty_items_is_list",
+      "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
+      "status": "passed",
+      "duration_s": 0.057
+    },
+    {
+      "name": "test_f_mod_005_empty_total_is_zero",
+      "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
+      "status": "passed",
+      "duration_s": 0.069
+    },
+    {
+      "name": "test_f_mod_005_defaults_page_and_per_page",
+      "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
+      "status": "passed",
+      "duration_s": 0.037
+    },
+    {
+      "name": "test_f_mod_005_populated_returns_two_items",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.112
+    },
+    {
+      "name": "test_f_mod_005_item_has_required_fields",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.15
+    },
+    {
+      "name": "test_f_mod_005_success_item_has_youtube_url",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.135
+    },
+    {
+      "name": "test_f_mod_005_title_from_metadata_drafts",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.103
+    },
+    {
+      "name": "test_f_mod_005_null_title_falls_back_to_empty_string",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.148
+    },
+    {
+      "name": "test_f_mod_005_failed_item_no_youtube_url",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.193
+    },
+    {
+      "name": "test_f_mod_005_created_at_is_formatted_string",
+      "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
+      "status": "passed",
+      "duration_s": 0.118
+    },
+    {
+      "name": "test_f_mod_005_filter_success_returns_one",
+      "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
+      "status": "passed",
+      "duration_s": 0.108
+    },
+    {
+      "name": "test_f_mod_005_filter_failed_returns_two",
+      "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
+      "status": "passed",
+      "duration_s": 0.106
+    },
+    {
+      "name": "test_f_mod_005_no_filter_returns_all",
+      "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
+      "status": "passed",
+      "duration_s": 0.202
+    },
+    {
+      "name": "test_f_mod_005_unknown_status_returns_empty",
+      "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
+      "status": "passed",
+      "duration_s": 0.138
+    },
+    {
+      "name": "test_f_mod_005_default_sort_newest_first",
+      "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
+      "status": "passed",
+      "duration_s": 0.101
+    },
+    {
+      "name": "test_f_mod_005_sort_newest_explicit",
+      "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
+      "status": "passed",
+      "duration_s": 0.09
+    },
+    {
+      "name": "test_f_mod_005_sort_oldest_first",
+      "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
+      "status": "passed",
+      "duration_s": 0.099
+    },
+    {
+      "name": "test_f_mod_005_page_1_per_page_2",
+      "classname": "tests.test_f_mod_005.TestFMod005Pagination",
+      "status": "passed",
+      "duration_s": 0.188
+    },
+    {
+      "name": "test_f_mod_005_page_3_per_page_2_returns_one_item",
+      "classname": "tests.test_f_mod_005.TestFMod005Pagination",
+      "status": "passed",
+      "duration_s": 0.163
+    },
+    {
+      "name": "test_f_mod_005_per_page_capped_at_100",
+      "classname": "tests.test_f_mod_005.TestFMod005Pagination",
+      "status": "passed",
+      "duration_s": 0.166
+    },
+    {
+      "name": "test_f_mod_005_page_beyond_total_returns_empty",
+      "classname": "tests.test_f_mod_005.TestFMod005Pagination",
+      "status": "passed",
+      "duration_s": 0.115
+    },
+    {
+      "name": "test_f_mod_005_total_pages_calculation",
+      "classname": "tests.test_f_mod_005.TestFMod005Pagination",
+      "status": "passed",
+      "duration_s": 0.122
+    },
+    {
+      "name": "test_f_mod_005_route_registered_in_openapi",
+      "classname": "tests.test_f_mod_005.TestFMod005RouteWiring",
+      "status": "passed",
+      "duration_s": 0.106
+    },
+    {
+      "name": "test_f_mod_005_get_is_the_allowed_method",
+      "classname": "tests.test_f_mod_005.TestFMod005RouteWiring",
+      "status": "passed",
+      "duration_s": 0.018
+    }
+  ],
+  "failures": [],
+  "stdout": "test_f_mod_005_sort_newest_explicit PASSED [ 68%]\r\ntests/test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_sort_oldest_first PASSED [ 72%]\r\ntests/test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_1_per_page_2 PASSED [ 76%]\r\ntests/test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_3_per_page_2_returns_one_item PASSED [ 80%]\r\ntests/test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_per_page_capped_at_100 PASSED [ 84%]\r\ntests/test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_beyond_total_returns_empty PASSED [ 88%]\r\ntests/test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_total_pages_calculation PASSED [ 92%]\r\ntests/test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_route_registered_in_openapi PASSED [ 96%]\r\ntests/test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_get_is_the_allowed_method PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\ntests/test_f_mod_005.py: 171 warnings\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\r\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-005-implementer-f-mod-005-attempt-1-a0d96a7c-c4kmy9p8\\junit.xml -\r\n====================== 25 passed, 172 warnings in 14.48s ======================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 2.32s\n",
+  "timestamp": "2026-09-01T19:09:09.689008+00:00",
+  "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
+  "subject_unchanged": true,
+  "schema_version": 2,
+  "producer": "run_feature_tests",
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "a6f20a0b9969f63cc792d2e2d2540cc07d453659550c019e88855c1b8b2a5aa5",
+    "head_sha": "9c4cd0e6982cff3631a1f2d9e0603f30c07f0a8d",
+    "clean": true
+  },
+  "inputs": {
+    "contract_hash": "e76a5aff446b29a997fc70b602b04ca7e3254ef3ea5e62924a9eeba3c5bf98e2",
+    "test_input_hash": "3e625277e25f2175c05bca09dae66e3e3f6c2ab496ba8894863b9b8461c4b0d2",
+    "test_paths": [
+      "backend/tests/test_f_mod_005.py"
+    ]
+  },
+  "execution": {
+    "actor": "implementer",
+    "attempt_id": "F-MOD-005-attempt-1",
+    "argv": [
+      "uv",
+      "run",
+      "--with",
+      "pytest",
+      "--with",
+      "httpx",
+      "--with",
+      "pytest-anyio",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_f_mod_005.py",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-09-01T19:08:27.958247+00:00",
+    "finished_at": "2026-09-01T19:09:11.190167+00:00",
+    "exit_code": 0
+  },
+  "status": "pass",
+  "artifacts": {
+    "junit_xml": {
+      "present": true,
+      "name": "junit.xml",
+      "count": 1,
+      "sha256": "7c2b06fd1c767afe52d47867fda116b94e34d04950d42664653e8c5ca3ce155d"
+    }
+  },
+  "run_id": "aah-projects-w-f-mod-005-implementer-f-mod-005-attempt-1-a0d96a7c",
+  "setup_status": "not_applicable",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-005-implementer-f-mod-005-attempt-1-a0d96a7c",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T19:09:11.190208+00:00"
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_feature_tests",
+      "--feature-id",
+      "F-MOD-005",
+      "--project-path",
+      "C:/Users/prashgr/Music/Projects",
+      "--subject-branch",
+      "develop",
+      "--actor",
+      "implementer",
+      "--attempt-id",
+      "F-MOD-005-attempt-1"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "63355053e23fdf6a88c7562bb5f32460af13322848fb53ebd2835ed66164790e",
+    "stderr_sha256": "4a5dd2241467ee7dccf830a24f0581fb2754b8e26e987c6a20f3df80869d49b6",
+    "duration_ms": 41681,
+    "host_pid": 18304,
+    "timestamp": "2026-09-01T19:09:13.014353+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "e968592e632dd485d1dd0dd626c46cac71152a01fe9b12fc34bb5f603f135635"
+  }
+}
