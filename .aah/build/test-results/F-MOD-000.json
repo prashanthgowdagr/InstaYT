@@ -1,14 +1,24 @@
 {
   "feature_id": "F-MOD-000",
   "passed": false,
-  "error": "Invalid project .env: .env line 32: duplicate key 'DATABASE_URL'; .env line 33: duplicate key 'ENCRYPTION_KEY_SALT'; .env line 34: duplicate key 'FRONTEND_URL'; .env line 35: duplicate key 'GOOGLE_CLIENT_ID'; .env line 36: duplicate key 'GOOGLE_CLIENT_SECRET'; .env line 37: duplicate key 'OAUTH_TOKEN_FILE'",
+  "exit_code": 1,
   "command": "uv run --directory backend python -m pytest tests/ -v",
-  "timestamp": "2026-09-01T14:51:07.092608+00:00",
-  "setup_status": "no_signal",
-  "block": true,
-  "env_validation_errors": [
-    "Invalid project .env: .env line 32: duplicate key 'DATABASE_URL'; .env line 33: duplicate key 'ENCRYPTION_KEY_SALT'; .env line 34: duplicate key 'FRONTEND_URL'; .env line 35: duplicate key 'GOOGLE_CLIENT_ID'; .env line 36: duplicate key 'GOOGLE_CLIENT_SECRET'; .env line 37: duplicate key 'OAUTH_TOKEN_FILE'"
-  ],
+  "summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "duration_s": 0.0
+  },
+  "test_cases": [],
+  "failures": [],
+  "stdout": "",
+  "stderr": "C:\\Users\\prashgr\\Music\\Projects\\backend\\Python\\pythoncore-3.14-64\\python.exe: No module named pytest\r\n",
+  "timestamp": "2026-09-01T14:52:47.473431+00:00",
+  "infra_warning": "Test environment not ready: Failed to install dependencies: Install failed (uv sync --frozen): Using CPython 3.14.7 interpreter at: C:\\Users\\prashgr\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\nerror: failed to remove file `\\\\?\\C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\lib64`: Access is denied. (os error 5)\n. Tests will proceed anyway.",
+  "error": "Subject was modified during evaluation (non-ephemeral changes): backend/%SystemDrive%/, backend/Python/",
+  "subject_unchanged": false,
   "schema_version": 2,
   "producer": "run_feature_tests",
   "subject": {
@@ -16,7 +26,7 @@
     "rel_path": ".",
     "branch": "develop",
     "commit_sha": "43c6698c0d2f4429ecaee37adca015140e0d17b98bb56043466c0ddcee7ca658",
-    "head_sha": "a034bbe69a66e2a93f1304cdb6cb2df03b70329a",
+    "head_sha": "50fe356d2221c4f7984423a62e10fe54e7eff60b",
     "clean": true
   },
   "inputs": {
@@ -41,8 +51,8 @@
       "-v"
     ],
     "cwd": ".",
-    "started_at": "2026-09-01T14:51:04.960010+00:00",
-    "finished_at": "2026-09-01T14:51:07.092636+00:00",
+    "started_at": "2026-09-01T14:52:15.726210+00:00",
+    "finished_at": "2026-09-01T14:52:48.863730+00:00",
     "exit_code": 1
   },
   "status": "no_signal",
@@ -51,21 +61,22 @@
       "present": false
     },
     "failure_bundle": {
-      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+      "dir": "C:\\Users\\prashgr\\Music\\Projects\\.aah\\build\\failure-bundles\\aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-8d7876df",
       "manifest": "reproduction.json",
-      "manifest_sha256": "d4e7d2e1f251d73ad7d5f6decd43298589778dcb2011b43eba3caced24080998"
+      "manifest_sha256": "2940d0c4cda114e4c8cc90f684e445512cbf72505674b4b82e1de7c76911b9a0"
     }
   },
-  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+  "run_id": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-8d7876df",
+  "setup_status": "not_applicable",
   "cleanup": {
     "transport": "none",
     "action": "cleanup_namespace",
-    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-d25fc8bb",
+    "namespace": "aah-projects-w-f-mod-000-implementer-f-mod-000-attempt-1-8d7876df",
     "removed": [],
     "leftover": [],
     "errors": [],
     "stopped": true,
-    "timestamp": "2026-09-01T14:51:07.092645+00:00"
+    "timestamp": "2026-09-01T14:52:48.863749+00:00"
   },
   "attestation": {
     "method": "subprocess",
@@ -86,12 +97,12 @@
     ],
     "exit_code": 1,
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "stderr_sha256": "e14190e345830fa8069bf8b8707b0f2c751b07dc4bdbb40dd69142132c561e52",
-    "duration_ms": 2132,
-    "host_pid": 31916,
-    "timestamp": "2026-09-01T14:51:07.578325+00:00",
+    "stderr_sha256": "4837243f9fd37ca405f8ca72d4b6998964aeca890a76c3386ae6b0ba66df637b",
+    "duration_ms": 31745,
+    "host_pid": 11152,
+    "timestamp": "2026-09-01T14:52:49.129927+00:00",
     "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
     "schema_version": 1,
-    "signature": "95042d948ceddef01f64a914ca326d114ce094551973fddc85840db732c3051a"
+    "signature": "273c36ef2d8a04e4730cf82bc9a22bcef7ddf3332fd7432184096324d8b07313"
   }
 }
