@@ -1,0 +1,11 @@
+feedback_id: "UF-01-01"
+wave: 1
+source: "build-regression"
+started_at: "2026-09-01T19:21:00Z"
+feedback_details: "Regression suite collection failure — all 7 test modules fail with: RuntimeError: The starlette.testclient module requires the httpx2 package to be installed. The regression runner installs from backend/requirements.txt using uv run --with-requirements backend/requirements.txt --with pytest. httpx2 is missing from requirements.txt."
+steps:
+  - phase: direct_repair
+    input: "Add httpx2 to backend/requirements.txt so the regression suite can collect and run TestClient-based tests."
+    output: "Added httpx2 (starlette TestClient), httpx (auth.py OAuth), and full google/filetype/yt-dlp stack to requirements.txt — synced with pyproject.toml. Regression: 144/144 passed, 2 skipped (FFmpeg expected)."
+    completed_at: "2026-09-01T19:40:00Z"
+status: completed

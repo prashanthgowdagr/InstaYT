@@ -1,0 +1,1284 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\prashgr\AppData\Local\Temp\aah-projects-w-regression-regression-attempt-56585597-wpid2ofd\cache\uv\builds-v0\.tmp8sYLTr\Scripts\python.exe
+cachedir: C:\Users\prashgr\AppData\Local\Temp\aah-projects-w-regression-regression-attempt-56585597-wpid2ofd\cache\pytest
+rootdir: C:\Users\prashgr\Music\Projects\backend
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collecting ... collected 146 items
+
+backend\tests\test_f_mod_000.py::TestFMod000EnvCheck::test_f_mod_000_env_check_raises_for_single_missing_var PASSED [  0%]
+backend\tests\test_f_mod_000.py::TestFMod000EnvCheck::test_f_mod_000_env_check_lists_all_missing_vars PASSED [  1%]
+backend\tests\test_f_mod_000.py::TestFMod000EnvCheck::test_f_mod_000_required_env_contains_all_six_vars PASSED [  2%]
+backend\tests\test_f_mod_000.py::TestFMod000EnvCheck::test_f_mod_000_env_check_passes_when_all_vars_present PASSED [  2%]
+backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_returns_200 ERROR [  3%]
+backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_status_is_ok ERROR [  4%]
+backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_version_present ERROR [  4%]
+backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_db_connected ERROR [  5%]
+backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_schema_fields ERROR [  6%]
+backend\tests\test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_returns_non_empty_string PASSED [  6%]
+backend\tests\test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_differs_from_plaintext PASSED [  7%]
+backend\tests\test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_decrypt_roundtrip PASSED [  8%]
+backend\tests\test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_different_nonce_each_call PASSED [  8%]
+backend\tests\test_f_mod_000.py::TestFMod000EncryptionService::test_f_mod_000_encrypt_unicode_roundtrip PASSED [  9%]
+backend\tests\test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_upgrade_head_exits_zero PASSED [ 10%]
+backend\tests\test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_creates_all_five_tables PASSED [ 10%]
+backend\tests\test_f_mod_000.py::TestFMod000AlembicMigrations::test_f_mod_000_alembic_database_empty_after_migration PASSED [ 11%]
+backend\tests\test_f_mod_000.py::TestFMod000EnvExample::test_f_mod_000_env_example_exists PASSED [ 12%]
+backend\tests\test_f_mod_000.py::TestFMod000EnvExample::test_f_mod_000_env_example_contains_all_six_vars PASSED [ 13%]
+backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_unknown_id_returns_404 ERROR [ 13%]
+backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_known_id_returns_200 ERROR [ 14%]
+backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_error_response_has_required_fields ERROR [ 15%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_instagram_domain_returns_422 ERROR [ 15%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_instagram_error_message_content ERROR [ 16%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_returns_202 ERROR [ 17%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_initial_status_pending ERROR [ 17%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_ytdlp_failure_sets_error_status ERROR [ 18%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_http_scheme_returns_422 ERROR [ 19%]
+backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_job_stored_in_db ERROR [ 19%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_video_returns_202 ERROR [ 20%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_returns_job_id ERROR [ 21%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_oversized_returns_422 ERROR [ 21%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_non_video_mime_returns_422 ERROR [ 22%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_unknown_type_returns_422 ERROR [ 23%]
+backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_job_source_type_is_file ERROR [ 23%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_unknown_ingest_id_returns_404 ERROR [ 24%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_non_ready_ingest_returns_404 ERROR [ 25%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_error_status_ingest_returns_404 ERROR [ 26%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_source_file_missing_returns_404 ERROR [ 26%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_window_exceeds_60s_returns_422 ERROR [ 27%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_window_exactly_60s_is_accepted ERROR [ 28%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_end_lte_trim_start_returns_422 ERROR [ 28%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ready_ingest_with_existing_file_returns_202 ERROR [ 29%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_response_has_converting_status ERROR [ 30%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_creates_process_job_row_in_db ERROR [ 30%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_duplicate_submissions_create_distinct_rows ERROR [ 31%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ffmpeg_failure_sets_status_error ERROR [ 32%]
+backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_params_stored_in_db ERROR [ 32%]
+backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_unknown_id_returns_404 ERROR [ 33%]
+backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_known_id_returns_200 ERROR [ 34%]
+backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_response_has_required_fields ERROR [ 34%]
+backend\tests\test_f_mod_002.py::TestFMod002FfmpegPipeline::test_f_mod_002_ffmpeg_success_transitions_to_done SKIPPED [ 35%]
+backend\tests\test_f_mod_002.py::TestFMod002FfmpegPipeline::test_f_mod_002_output_is_1080x1920_h264 SKIPPED [ 36%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_unknown_process_id_returns_404 ERROR [ 36%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_unknown_process_id_error_response_shape ERROR [ 37%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_valid_process_id_returns_202 ERROR [ 38%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_returns_metadata_id ERROR [ 39%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_returns_generating_status ERROR [ 39%]
+backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_with_niche_hint_returns_202 ERROR [ 40%]
+backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_status_resolves_to_ready ERROR [ 41%]
+backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_ai_generated_false ERROR [ 41%]
+backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_text_fields_empty ERROR [ 42%]
+backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_read_from_app_settings_not_env PASSED [ 43%]
+backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_multiple_generates_create_separate_rows ERROR [ 43%]
+backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_unknown_id_returns_404 ERROR [ 44%]
+backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_unknown_id_error_response_shape ERROR [ 45%]
+backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_known_id_returns_200 ERROR [ 45%]
+backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_response_contains_required_fields ERROR [ 46%]
+backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_returns_correct_process_id ERROR [ 47%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_unknown_id_returns_404 ERROR [ 47%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_unknown_id_error_response_shape ERROR [ 48%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_known_id_returns_200 ERROR [ 49%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_updates_supplied_fields ERROR [ 50%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_updates_all_text_fields ERROR [ 50%]
+backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_returns_full_response ERROR [ 51%]
+backend\tests\test_f_mod_004.py::TestFMod004EnvVars::test_f_mod_004_google_client_id_in_required_env PASSED [ 52%]
+backend\tests\test_f_mod_004.py::TestFMod004EnvVars::test_f_mod_004_google_client_secret_in_required_env PASSED [ 52%]
+backend\tests\test_f_mod_004.py::TestFMod004EnvVars::test_f_mod_004_oauth_token_file_in_required_env PASSED [ 53%]
+backend\tests\test_f_mod_004.py::TestFMod004EnvVars::test_f_mod_004_frontend_url_in_required_env PASSED [ 54%]
+backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_returns_200 ERROR [ 54%]
+backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_response_has_redirect_url ERROR [ 55%]
+backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_redirect_url_starts_with_google ERROR [ 56%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthCallback::test_f_mod_004_callback_missing_code_returns_400 ERROR [ 56%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthCallback::test_f_mod_004_callback_missing_code_error_shape ERROR [ 57%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_no_token_file_returns_connected_false ERROR [ 58%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_no_token_file_response_shape ERROR [ 58%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_with_token_file_returns_connected_true ERROR [ 59%]
+backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_with_token_file_returns_email ERROR [ 60%]
+backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_no_file_returns_connected_false ERROR [ 60%]
+backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_with_file_returns_connected_false ERROR [ 61%]
+backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_deletes_token_file ERROR [ 62%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_no_token_returns_400 ERROR [ 63%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_no_token_error_shape ERROR [ 63%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_invalid_metadata_returns_400 ERROR [ 64%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_valid_returns_202 ERROR [ 65%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_id ERROR [ 65%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_status ERROR [ 66%]
+backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_creates_db_row ERROR [ 67%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_returns_404 ERROR [ 67%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_error_shape ERROR [ 68%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_known_id_returns_200 ERROR [ 69%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_response_has_required_fields ERROR [ 69%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_id_matches ERROR [ 70%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_failed_has_error_message ERROR [ 71%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_creates_new_row ERROR [ 71%]
+backend\tests\test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_retains_failed_row ERROR [ 72%]
+backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_returns_200 ERROR [ 73%]
+backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_items_is_list ERROR [ 73%]
+backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_total_is_zero ERROR [ 74%]
+backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_defaults_page_and_per_page ERROR [ 75%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_populated_returns_two_items ERROR [ 76%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_item_has_required_fields ERROR [ 76%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_success_item_has_youtube_url ERROR [ 77%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_title_from_metadata_drafts ERROR [ 78%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_null_title_falls_back_to_empty_string ERROR [ 78%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_failed_item_no_youtube_url ERROR [ 79%]
+backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_created_at_is_formatted_string ERROR [ 80%]
+backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_filter_success_returns_one ERROR [ 80%]
+backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_filter_failed_returns_two ERROR [ 81%]
+backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_no_filter_returns_all ERROR [ 82%]
+backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_unknown_status_returns_empty ERROR [ 82%]
+backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_default_sort_newest_first ERROR [ 83%]
+backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_sort_newest_explicit ERROR [ 84%]
+backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_sort_oldest_first ERROR [ 84%]
+backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_1_per_page_2 ERROR [ 85%]
+backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_3_per_page_2_returns_one_item ERROR [ 86%]
+backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_per_page_capped_at_100 ERROR [ 86%]
+backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_beyond_total_returns_empty ERROR [ 87%]
+backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_total_pages_calculation ERROR [ 88%]
+backend\tests\test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_route_registered_in_openapi ERROR [ 89%]
+backend\tests\test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_get_is_the_allowed_method ERROR [ 89%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_returns_200 ERROR [ 90%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_gemini_key_set_false ERROR [ 91%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_no_masked_field ERROR [ 91%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_with_key_gemini_key_set_true ERROR [ 92%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_with_key_masked_format ERROR [ 93%]
+backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_raw_ciphertext_in_response ERROR [ 93%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_200 ERROR [ 94%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_gemini_key_set_true ERROR [ 95%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_correct_masked_suffix ERROR [ 95%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422 ERROR [ 96%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_error_message_contains_aizasy ERROR [ 97%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_write_to_db ERROR [ 97%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_upserts_no_duplicate_rows ERROR [ 98%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_response ERROR [ 99%]
+backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_get ERROR [100%]
+
+=================================== ERRORS ====================================
+_ ERROR at setup of TestFMod000HealthEndpoint.test_f_mod_000_health_returns_200 _
+backend\tests\test_f_mod_000.py:113: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod000HealthEndpoint.test_f_mod_000_health_status_is_ok _
+backend\tests\test_f_mod_000.py:113: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod000HealthEndpoint.test_f_mod_000_health_version_present _
+backend\tests\test_f_mod_000.py:113: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod000HealthEndpoint.test_f_mod_000_health_db_connected _
+backend\tests\test_f_mod_000.py:113: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod000HealthEndpoint.test_f_mod_000_health_schema_fields _
+backend\tests\test_f_mod_000.py:113: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001StatusEndpoint.test_f_mod_001_status_unknown_id_returns_404 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001StatusEndpoint.test_f_mod_001_status_known_id_returns_200 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001StatusEndpoint.test_f_mod_001_status_error_response_has_required_fields _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_non_instagram_domain_returns_422 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_non_instagram_error_message_content _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_valid_instagram_returns_202 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_valid_instagram_initial_status_pending _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_ytdlp_failure_sets_error_status _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_non_http_scheme_returns_422 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UrlIngest.test_f_mod_001_url_job_stored_in_db __
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_valid_video_returns_202 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_valid_returns_job_id _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_oversized_returns_422 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_non_video_mime_returns_422 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_unknown_type_returns_422 _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod001UploadIngest.test_f_mod_001_upload_job_source_type_is_file _
+backend\tests\test_f_mod_001.py:63: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_unknown_ingest_id_returns_404 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_non_ready_ingest_returns_404 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_error_status_ingest_returns_404 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_source_file_missing_returns_404 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_trim_window_exceeds_60s_returns_422 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_trim_window_exactly_60s_is_accepted _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_trim_end_lte_trim_start_returns_422 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_ready_ingest_with_existing_file_returns_202 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_response_has_converting_status _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_creates_process_job_row_in_db _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_duplicate_submissions_create_distinct_rows _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_ffmpeg_failure_sets_status_error _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StartProcessing.test_f_mod_002_trim_params_stored_in_db _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StatusEndpoint.test_f_mod_002_status_unknown_id_returns_404 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StatusEndpoint.test_f_mod_002_status_known_id_returns_200 _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod002StatusEndpoint.test_f_mod_002_status_response_has_required_fields _
+backend\tests\test_f_mod_002.py:51: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_unknown_process_id_returns_404 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_unknown_process_id_error_response_shape _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_valid_process_id_returns_202 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_returns_metadata_id _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_returns_generating_status _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GenerateEndpoint.test_f_mod_003_generate_with_niche_hint_returns_202 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003BackgroundGeneration.test_f_mod_003_gemini_key_absent_status_resolves_to_ready _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003BackgroundGeneration.test_f_mod_003_gemini_key_absent_ai_generated_false _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003BackgroundGeneration.test_f_mod_003_gemini_key_absent_text_fields_empty _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003BackgroundGeneration.test_f_mod_003_multiple_generates_create_separate_rows _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GetMetadata.test_f_mod_003_get_unknown_id_returns_404 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GetMetadata.test_f_mod_003_get_unknown_id_error_response_shape _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GetMetadata.test_f_mod_003_get_known_id_returns_200 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GetMetadata.test_f_mod_003_get_response_contains_required_fields _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003GetMetadata.test_f_mod_003_get_returns_correct_process_id _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_unknown_id_returns_404 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_unknown_id_error_response_shape _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_known_id_returns_200 _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_updates_supplied_fields _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_updates_all_text_fields _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod003UpdateMetadata.test_f_mod_003_put_returns_full_response _
+backend\tests\test_f_mod_003.py:53: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004InitiateOAuth.test_f_mod_004_initiate_oauth_returns_200 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004InitiateOAuth.test_f_mod_004_initiate_oauth_response_has_redirect_url _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004InitiateOAuth.test_f_mod_004_initiate_oauth_redirect_url_starts_with_google _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthCallback.test_f_mod_004_callback_missing_code_returns_400 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthCallback.test_f_mod_004_callback_missing_code_error_shape _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthStatus.test_f_mod_004_status_no_token_file_returns_connected_false _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthStatus.test_f_mod_004_status_no_token_file_response_shape _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthStatus.test_f_mod_004_status_with_token_file_returns_connected_true _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004OAuthStatus.test_f_mod_004_status_with_token_file_returns_email _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004Disconnect.test_f_mod_004_disconnect_no_file_returns_connected_false _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004Disconnect.test_f_mod_004_disconnect_with_file_returns_connected_false _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004Disconnect.test_f_mod_004_disconnect_deletes_token_file _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_no_token_returns_400 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_no_token_error_shape _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_invalid_metadata_returns_400 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_valid_returns_202 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_response_has_id _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_response_has_status _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004StartUpload.test_f_mod_004_upload_creates_db_row _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_unknown_id_returns_404 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_unknown_id_error_shape _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_known_id_returns_200 _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_response_has_required_fields _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_id_matches _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadStatus.test_f_mod_004_upload_status_failed_has_error_message _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadRetry.test_f_mod_004_upload_retry_creates_new_row _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod004UploadRetry.test_f_mod_004_upload_retry_retains_failed_row _
+backend\tests\test_f_mod_004.py:49: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005EmptyHistory.test_f_mod_005_empty_returns_200 __
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005EmptyHistory.test_f_mod_005_empty_items_is_list _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005EmptyHistory.test_f_mod_005_empty_total_is_zero _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005EmptyHistory.test_f_mod_005_defaults_page_and_per_page _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_populated_returns_two_items _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_item_has_required_fields _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_success_item_has_youtube_url _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_title_from_metadata_drafts _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_null_title_falls_back_to_empty_string _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_failed_item_no_youtube_url _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005PopulatedHistory.test_f_mod_005_created_at_is_formatted_string _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005StatusFilter.test_f_mod_005_filter_success_returns_one _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005StatusFilter.test_f_mod_005_filter_failed_returns_two _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005StatusFilter.test_f_mod_005_no_filter_returns_all _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005StatusFilter.test_f_mod_005_unknown_status_returns_empty _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005SortOrder.test_f_mod_005_default_sort_newest_first _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005SortOrder.test_f_mod_005_sort_newest_explicit __
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+___ ERROR at setup of TestFMod005SortOrder.test_f_mod_005_sort_oldest_first ___
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+__ ERROR at setup of TestFMod005Pagination.test_f_mod_005_page_1_per_page_2 ___
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005Pagination.test_f_mod_005_page_3_per_page_2_returns_one_item _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005Pagination.test_f_mod_005_per_page_capped_at_100 _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005Pagination.test_f_mod_005_page_beyond_total_returns_empty _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005Pagination.test_f_mod_005_total_pages_calculation _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005RouteWiring.test_f_mod_005_route_registered_in_openapi _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod005RouteWiring.test_f_mod_005_get_is_the_allowed_method _
+backend\tests\test_f_mod_005.py:46: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_no_key_returns_200 _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_no_key_gemini_key_set_false _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_no_key_no_masked_field _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_with_key_gemini_key_set_true _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_with_key_masked_format _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006GetSettings.test_f_mod_006_get_no_raw_ciphertext_in_response _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_valid_key_returns_200 _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_valid_key_returns_gemini_key_set_true _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_valid_key_returns_correct_masked_suffix _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422 _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_invalid_key_error_message_contains_aizasy _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_invalid_key_no_write_to_db _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_upserts_no_duplicate_rows _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_update_new_key_reflects_in_response _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+_ ERROR at setup of TestFMod006PutGeminiKey.test_f_mod_006_put_update_new_key_reflects_in_get _
+backend\tests\test_f_mod_006.py:80: in client
+    import main
+backend\main.py:29: in <module>
+    from api.auth import router as auth_router
+backend\api\auth.py:29: in <module>
+    from google_auth_oauthlib.flow import Flow
+E   ModuleNotFoundError: No module named 'google_auth_oauthlib'
+- generated xml file: C:\Users\prashgr\AppData\Local\Temp\aah-regression-yazxm73x.xml -
+=========================== short test summary info ===========================
+ERROR backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_returns_200
+ERROR backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_status_is_ok
+ERROR backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_version_present
+ERROR backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_db_connected
+ERROR backend\tests\test_f_mod_000.py::TestFMod000HealthEndpoint::test_f_mod_000_health_schema_fields
+ERROR backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_unknown_id_returns_404
+ERROR backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_known_id_returns_200
+ERROR backend\tests\test_f_mod_001.py::TestFMod001StatusEndpoint::test_f_mod_001_status_error_response_has_required_fields
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_instagram_domain_returns_422
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_instagram_error_message_content
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_returns_202
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_initial_status_pending
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_ytdlp_failure_sets_error_status
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_http_scheme_returns_422
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_job_stored_in_db
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_video_returns_202
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_returns_job_id
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_oversized_returns_422
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_non_video_mime_returns_422
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_unknown_type_returns_422
+ERROR backend\tests\test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_job_source_type_is_file
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_unknown_ingest_id_returns_404
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_non_ready_ingest_returns_404
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_error_status_ingest_returns_404
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_source_file_missing_returns_404
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_window_exceeds_60s_returns_422
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_window_exactly_60s_is_accepted
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_end_lte_trim_start_returns_422
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ready_ingest_with_existing_file_returns_202
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_response_has_converting_status
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_creates_process_job_row_in_db
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_duplicate_submissions_create_distinct_rows
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_ffmpeg_failure_sets_status_error
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StartProcessing::test_f_mod_002_trim_params_stored_in_db
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_unknown_id_returns_404
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_known_id_returns_200
+ERROR backend\tests\test_f_mod_002.py::TestFMod002StatusEndpoint::test_f_mod_002_status_response_has_required_fields
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_unknown_process_id_returns_404
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_unknown_process_id_error_response_shape
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_valid_process_id_returns_202
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_returns_metadata_id
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_returns_generating_status
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GenerateEndpoint::test_f_mod_003_generate_with_niche_hint_returns_202
+ERROR backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_status_resolves_to_ready
+ERROR backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_ai_generated_false
+ERROR backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_gemini_key_absent_text_fields_empty
+ERROR backend\tests\test_f_mod_003.py::TestFMod003BackgroundGeneration::test_f_mod_003_multiple_generates_create_separate_rows
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_unknown_id_returns_404
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_unknown_id_error_response_shape
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_known_id_returns_200
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_response_contains_required_fields
+ERROR backend\tests\test_f_mod_003.py::TestFMod003GetMetadata::test_f_mod_003_get_returns_correct_process_id
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_unknown_id_returns_404
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_unknown_id_error_response_shape
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_known_id_returns_200
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_updates_supplied_fields
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_updates_all_text_fields
+ERROR backend\tests\test_f_mod_003.py::TestFMod003UpdateMetadata::test_f_mod_003_put_returns_full_response
+ERROR backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_returns_200
+ERROR backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_response_has_redirect_url
+ERROR backend\tests\test_f_mod_004.py::TestFMod004InitiateOAuth::test_f_mod_004_initiate_oauth_redirect_url_starts_with_google
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthCallback::test_f_mod_004_callback_missing_code_returns_400
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthCallback::test_f_mod_004_callback_missing_code_error_shape
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_no_token_file_returns_connected_false
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_no_token_file_response_shape
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_with_token_file_returns_connected_true
+ERROR backend\tests\test_f_mod_004.py::TestFMod004OAuthStatus::test_f_mod_004_status_with_token_file_returns_email
+ERROR backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_no_file_returns_connected_false
+ERROR backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_with_file_returns_connected_false
+ERROR backend\tests\test_f_mod_004.py::TestFMod004Disconnect::test_f_mod_004_disconnect_deletes_token_file
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_no_token_returns_400
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_no_token_error_shape
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_invalid_metadata_returns_400
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_valid_returns_202
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_id
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_response_has_status
+ERROR backend\tests\test_f_mod_004.py::TestFMod004StartUpload::test_f_mod_004_upload_creates_db_row
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_returns_404
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_unknown_id_error_shape
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_known_id_returns_200
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_response_has_required_fields
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_id_matches
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadStatus::test_f_mod_004_upload_status_failed_has_error_message
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_creates_new_row
+ERROR backend\tests\test_f_mod_004.py::TestFMod004UploadRetry::test_f_mod_004_upload_retry_retains_failed_row
+ERROR backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_returns_200
+ERROR backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_items_is_list
+ERROR backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_empty_total_is_zero
+ERROR backend\tests\test_f_mod_005.py::TestFMod005EmptyHistory::test_f_mod_005_defaults_page_and_per_page
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_populated_returns_two_items
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_item_has_required_fields
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_success_item_has_youtube_url
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_title_from_metadata_drafts
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_null_title_falls_back_to_empty_string
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_failed_item_no_youtube_url
+ERROR backend\tests\test_f_mod_005.py::TestFMod005PopulatedHistory::test_f_mod_005_created_at_is_formatted_string
+ERROR backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_filter_success_returns_one
+ERROR backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_filter_failed_returns_two
+ERROR backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_no_filter_returns_all
+ERROR backend\tests\test_f_mod_005.py::TestFMod005StatusFilter::test_f_mod_005_unknown_status_returns_empty
+ERROR backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_default_sort_newest_first
+ERROR backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_sort_newest_explicit
+ERROR backend\tests\test_f_mod_005.py::TestFMod005SortOrder::test_f_mod_005_sort_oldest_first
+ERROR backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_1_per_page_2
+ERROR backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_3_per_page_2_returns_one_item
+ERROR backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_per_page_capped_at_100
+ERROR backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_page_beyond_total_returns_empty
+ERROR backend\tests\test_f_mod_005.py::TestFMod005Pagination::test_f_mod_005_total_pages_calculation
+ERROR backend\tests\test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_route_registered_in_openapi
+ERROR backend\tests\test_f_mod_005.py::TestFMod005RouteWiring::test_f_mod_005_get_is_the_allowed_method
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_returns_200
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_gemini_key_set_false
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_key_no_masked_field
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_with_key_gemini_key_set_true
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_with_key_masked_format
+ERROR backend\tests\test_f_mod_006.py::TestFMod006GetSettings::test_f_mod_006_get_no_raw_ciphertext_in_response
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_200
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_gemini_key_set_true
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_correct_masked_suffix
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_error_message_contains_aizasy
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_write_to_db
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_upserts_no_duplicate_rows
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_response
+ERROR backend\tests\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_get
+================= 19 passed, 2 skipped, 125 errors in 11.40s ==================

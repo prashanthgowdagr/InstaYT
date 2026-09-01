@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "run_id": "aah-projects-w-regression-regression-attempt-56585597",
+  "created_at": "2026-09-01T19:28:57.451419+00:00",
+  "subject": {
+    "commit_sha": "1bf8f7d1e789a1ccc20d36a817161422963e7f36447aeb41603665bbe3582114",
+    "branch": "develop",
+    "rel_path": "."
+  },
+  "execution": {
+    "argv": [
+      "uv",
+      "run",
+      "--python",
+      "3.12",
+      "--with-requirements",
+      "backend/requirements.txt",
+      "--with",
+      "pytest",
+      "python",
+      "-m",
+      "pytest",
+      "backend/tests/",
+      "-v",
+      "--tb=short",
+      "--junitxml=C:UsersprashgrAppDataLocalTempaah-regression-yazxm73x.xml"
+    ],
+    "cwd": ".",
+    "adapter": null,
+    "seed": null,
+    "started_at": "2026-09-01T19:28:57.429252+00:00",
+    "finished_at": "2026-09-01T19:28:57.429255+00:00",
+    "exit_code": 1
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": null,
+    "docker": null
+  },
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-regression-regression-attempt-56585597",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-01T19:28:57.429156+00:00"
+  },
+  "diagnostic": null,
+  "logs": {
+    "stderr": {
+      "file": "stderr.log",
+      "sha256": "21f39587512764ec587ec6824a77da198264404a8d5763c781130becb0036bc8",
+      "bytes": 257
+    },
+    "stdout": {
+      "file": "stdout.log",
+      "sha256": "e77a152d5a049f62b0caf29e1eaa031f1ab029abd76eda85094068d525e4698d",
+      "bytes": 81102
+    }
+  },
+  "dropped_log_streams": [],
+  "retention": {
+    "local_log_days": 30,
+    "metadata_retention": "milestone",
+    "source": "fixed"
+  }
+}

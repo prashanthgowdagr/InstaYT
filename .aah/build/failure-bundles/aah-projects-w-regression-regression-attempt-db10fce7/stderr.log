@@ -1,0 +1,9 @@
+Downloading pygments (1.2MiB)
+Downloading sqlalchemy (2.1MiB)
+Downloading cryptography (3.7MiB)
+Downloading pydantic-core (1.9MiB)
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded sqlalchemy
+ Downloaded pygments
+Installed 36 packages in 3.49s
