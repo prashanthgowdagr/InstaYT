@@ -1,0 +1,9 @@
+{
+  "module": "F-MOD-001-rework-01",
+  "all_healthy": true,
+  "logs": ".aah/build/boot-logs/",
+  "services": [
+    {"name": "backend", "url": "http://localhost:8000/health", "http_code": 200, "healthy": true},
+    {"name": "frontend", "url": "http://localhost:5173", "http_code": 200, "healthy": true}
+  ]
+}

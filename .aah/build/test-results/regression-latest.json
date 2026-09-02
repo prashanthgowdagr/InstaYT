@@ -2,22 +2,22 @@
   "status": "pass",
   "passed": true,
   "exit_code": 0,
-  "command": "uv run --python 3.12 --with-requirements backend/requirements.txt --with pytest python -m pytest backend/tests/ -v --tb=short --junitxml=C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-_z5est17.xml",
-  "total_features_tested": 7,
+  "command": "uv run --python 3.12 --with-requirements backend/requirements.txt --with pytest python -m pytest backend/tests/ -v --tb=short --junitxml=C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-t3x7l0ns.xml",
+  "total_features_tested": 6,
   "summary": {
     "total": 146,
     "passed": 144,
     "failed": 0,
     "skipped": 2,
     "errors": 0,
-    "duration_s": 37.461
+    "duration_s": 78.176
   },
   "test_cases": [
     {
       "name": "test_f_mod_000_env_check_raises_for_single_missing_var",
       "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.031
     },
     {
       "name": "test_f_mod_000_env_check_lists_all_missing_vars",
@@ -29,7 +29,7 @@
       "name": "test_f_mod_000_required_env_contains_all_six_vars",
       "classname": "tests.test_f_mod_000.TestFMod000EnvCheck",
       "status": "passed",
-      "duration_s": 0.0
+      "duration_s": 0.001
     },
     {
       "name": "test_f_mod_000_env_check_passes_when_all_vars_present",
@@ -41,873 +41,873 @@
       "name": "test_f_mod_000_health_returns_200",
       "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
       "status": "passed",
-      "duration_s": 4.159
+      "duration_s": 11.741
     },
     {
       "name": "test_f_mod_000_health_status_is_ok",
       "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_000_health_version_present",
       "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_000_health_db_connected",
       "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_000_health_schema_fields",
       "classname": "tests.test_f_mod_000.TestFMod000HealthEndpoint",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_000_encrypt_returns_non_empty_string",
       "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
       "status": "passed",
-      "duration_s": 0.003
+      "duration_s": 0.001
     },
     {
       "name": "test_f_mod_000_encrypt_differs_from_plaintext",
       "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_000_decrypt_roundtrip",
       "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_000_encrypt_different_nonce_each_call",
       "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_000_encrypt_unicode_roundtrip",
       "classname": "tests.test_f_mod_000.TestFMod000EncryptionService",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_000_alembic_upgrade_head_exits_zero",
       "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
       "status": "passed",
-      "duration_s": 2.26
+      "duration_s": 4.922
     },
     {
       "name": "test_f_mod_000_alembic_creates_all_five_tables",
       "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
       "status": "passed",
-      "duration_s": 1.243
+      "duration_s": 0.808
     },
     {
       "name": "test_f_mod_000_alembic_database_empty_after_migration",
       "classname": "tests.test_f_mod_000.TestFMod000AlembicMigrations",
       "status": "passed",
-      "duration_s": 1.096
+      "duration_s": 0.965
     },
     {
       "name": "test_f_mod_000_env_example_exists",
       "classname": "tests.test_f_mod_000.TestFMod000EnvExample",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_000_env_example_contains_all_six_vars",
       "classname": "tests.test_f_mod_000.TestFMod000EnvExample",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.019
     },
     {
       "name": "test_f_mod_001_status_unknown_id_returns_404",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.043
+      "duration_s": 0.033
     },
     {
       "name": "test_f_mod_001_status_known_id_returns_200",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.073
+      "duration_s": 0.061
     },
     {
       "name": "test_f_mod_001_status_error_response_has_required_fields",
       "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.015
     },
     {
       "name": "test_f_mod_001_url_non_instagram_domain_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.019
     },
     {
       "name": "test_f_mod_001_url_non_instagram_error_message_content",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_001_url_valid_instagram_returns_202",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 5.023
+      "duration_s": 13.38
     },
     {
       "name": "test_f_mod_001_url_valid_instagram_initial_status_pending",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 2.872
+      "duration_s": 5.93
     },
     {
       "name": "test_f_mod_001_url_ytdlp_failure_sets_error_status",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 2.923
+      "duration_s": 11.322
     },
     {
       "name": "test_f_mod_001_url_non_http_scheme_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_001_url_job_stored_in_db",
       "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
       "status": "passed",
-      "duration_s": 4.039
+      "duration_s": 12.094
     },
     {
       "name": "test_f_mod_001_upload_valid_video_returns_202",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.074
+      "duration_s": 0.028
     },
     {
       "name": "test_f_mod_001_upload_valid_returns_job_id",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.073
+      "duration_s": 0.029
     },
     {
       "name": "test_f_mod_001_upload_oversized_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 3.085
+      "duration_s": 1.717
     },
     {
       "name": "test_f_mod_001_upload_non_video_mime_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_001_upload_unknown_type_returns_422",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_001_upload_job_source_type_is_file",
       "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
       "status": "passed",
-      "duration_s": 0.09
+      "duration_s": 0.032
     },
     {
       "name": "test_f_mod_002_unknown_ingest_id_returns_404",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.019
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_002_non_ready_ingest_returns_404",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.023
+      "duration_s": 0.011
     },
     {
       "name": "test_f_mod_002_error_status_ingest_returns_404",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.024
+      "duration_s": 0.019
     },
     {
       "name": "test_f_mod_002_source_file_missing_returns_404",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.029
+      "duration_s": 0.013
     },
     {
       "name": "test_f_mod_002_trim_window_exceeds_60s_returns_422",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.02
+      "duration_s": 0.012
     },
     {
       "name": "test_f_mod_002_trim_window_exactly_60s_is_accepted",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.101
+      "duration_s": 0.076
     },
     {
       "name": "test_f_mod_002_trim_end_lte_trim_start_returns_422",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.041
+      "duration_s": 0.016
     },
     {
       "name": "test_f_mod_002_ready_ingest_with_existing_file_returns_202",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.088
+      "duration_s": 0.032
     },
     {
       "name": "test_f_mod_002_response_has_converting_status",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.092
+      "duration_s": 0.078
     },
     {
       "name": "test_f_mod_002_creates_process_job_row_in_db",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.115
+      "duration_s": 0.04
     },
     {
       "name": "test_f_mod_002_duplicate_submissions_create_distinct_rows",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.165
+      "duration_s": 0.06
     },
     {
       "name": "test_f_mod_002_ffmpeg_failure_sets_status_error",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.094
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_002_trim_params_stored_in_db",
       "classname": "tests.test_f_mod_002.TestFMod002StartProcessing",
       "status": "passed",
-      "duration_s": 0.101
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_002_status_unknown_id_returns_404",
       "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.014
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_002_status_known_id_returns_200",
       "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.107
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_002_status_response_has_required_fields",
       "classname": "tests.test_f_mod_002.TestFMod002StatusEndpoint",
       "status": "passed",
-      "duration_s": 0.107
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_002_ffmpeg_success_transitions_to_done",
       "classname": "tests.test_f_mod_002.TestFMod002FfmpegPipeline",
       "status": "skipped",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_002_output_is_1080x1920_h264",
       "classname": "tests.test_f_mod_002.TestFMod002FfmpegPipeline",
       "status": "skipped",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_003_generate_unknown_process_id_returns_404",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.028
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_003_generate_unknown_process_id_error_response_shape",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.015
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_003_generate_valid_process_id_returns_202",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.064
+      "duration_s": 0.028
     },
     {
       "name": "test_f_mod_003_generate_returns_metadata_id",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.068
+      "duration_s": 0.029
     },
     {
       "name": "test_f_mod_003_generate_returns_generating_status",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.062
+      "duration_s": 0.027
     },
     {
       "name": "test_f_mod_003_generate_with_niche_hint_returns_202",
       "classname": "tests.test_f_mod_003.TestFMod003GenerateEndpoint",
       "status": "passed",
-      "duration_s": 0.067
+      "duration_s": 0.026
     },
     {
       "name": "test_f_mod_003_gemini_key_absent_status_resolves_to_ready",
       "classname": "tests.test_f_mod_003.TestFMod003BackgroundGeneration",
       "status": "passed",
-      "duration_s": 0.081
+      "duration_s": 0.03
     },
     {
       "name": "test_f_mod_003_gemini_key_absent_ai_generated_false",
       "classname": "tests.test_f_mod_003.TestFMod003BackgroundGeneration",
       "status": "passed",
-      "duration_s": 0.075
+      "duration_s": 0.032
     },
     {
       "name": "test_f_mod_003_gemini_key_absent_text_fields_empty",
       "classname": "tests.test_f_mod_003.TestFMod003BackgroundGeneration",
       "status": "passed",
-      "duration_s": 0.079
+      "duration_s": 0.036
     },
     {
       "name": "test_f_mod_003_gemini_key_read_from_app_settings_not_env",
       "classname": "tests.test_f_mod_003.TestFMod003BackgroundGeneration",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_003_multiple_generates_create_separate_rows",
       "classname": "tests.test_f_mod_003.TestFMod003BackgroundGeneration",
       "status": "passed",
-      "duration_s": 0.114
+      "duration_s": 0.065
     },
     {
       "name": "test_f_mod_003_get_unknown_id_returns_404",
       "classname": "tests.test_f_mod_003.TestFMod003GetMetadata",
       "status": "passed",
-      "duration_s": 0.013
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_003_get_unknown_id_error_response_shape",
       "classname": "tests.test_f_mod_003.TestFMod003GetMetadata",
       "status": "passed",
-      "duration_s": 0.013
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_003_get_known_id_returns_200",
       "classname": "tests.test_f_mod_003.TestFMod003GetMetadata",
       "status": "passed",
-      "duration_s": 0.112
+      "duration_s": 0.032
     },
     {
       "name": "test_f_mod_003_get_response_contains_required_fields",
       "classname": "tests.test_f_mod_003.TestFMod003GetMetadata",
       "status": "passed",
-      "duration_s": 0.1
+      "duration_s": 0.036
     },
     {
       "name": "test_f_mod_003_get_returns_correct_process_id",
       "classname": "tests.test_f_mod_003.TestFMod003GetMetadata",
       "status": "passed",
-      "duration_s": 0.082
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_003_put_unknown_id_returns_404",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.012
+      "duration_s": 0.007
     },
     {
       "name": "test_f_mod_003_put_unknown_id_error_response_shape",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.012
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_003_put_known_id_returns_200",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.087
+      "duration_s": 0.054
     },
     {
       "name": "test_f_mod_003_put_updates_supplied_fields",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.108
+      "duration_s": 0.045
     },
     {
       "name": "test_f_mod_003_put_updates_all_text_fields",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.091
+      "duration_s": 0.037
     },
     {
       "name": "test_f_mod_003_put_returns_full_response",
       "classname": "tests.test_f_mod_003.TestFMod003UpdateMetadata",
       "status": "passed",
-      "duration_s": 0.091
+      "duration_s": 0.04
     },
     {
       "name": "test_f_mod_004_google_client_id_in_required_env",
       "classname": "tests.test_f_mod_004.TestFMod004EnvVars",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_004_google_client_secret_in_required_env",
       "classname": "tests.test_f_mod_004.TestFMod004EnvVars",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_004_oauth_token_file_in_required_env",
       "classname": "tests.test_f_mod_004.TestFMod004EnvVars",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_004_frontend_url_in_required_env",
       "classname": "tests.test_f_mod_004.TestFMod004EnvVars",
       "status": "passed",
-      "duration_s": 0.001
+      "duration_s": 0.0
     },
     {
       "name": "test_f_mod_004_initiate_oauth_returns_200",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 0.008
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_004_initiate_oauth_response_has_redirect_url",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 0.005
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_004_initiate_oauth_redirect_url_starts_with_google",
       "classname": "tests.test_f_mod_004.TestFMod004InitiateOAuth",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.002
     },
     {
       "name": "test_f_mod_004_callback_missing_code_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthCallback",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.002
     },
     {
       "name": "test_f_mod_004_callback_missing_code_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthCallback",
       "status": "passed",
-      "duration_s": 0.005
+      "duration_s": 0.002
     },
     {
       "name": "test_f_mod_004_status_no_token_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.005
+      "duration_s": 0.002
     },
     {
       "name": "test_f_mod_004_status_no_token_file_response_shape",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.005
+      "duration_s": 0.002
     },
     {
       "name": "test_f_mod_004_status_with_token_file_returns_connected_true",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.031
+      "duration_s": 0.022
     },
     {
       "name": "test_f_mod_004_status_with_token_file_returns_email",
       "classname": "tests.test_f_mod_004.TestFMod004OAuthStatus",
       "status": "passed",
-      "duration_s": 0.026
+      "duration_s": 0.012
     },
     {
       "name": "test_f_mod_004_disconnect_no_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_004_disconnect_with_file_returns_connected_false",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 0.874
+      "duration_s": 1.669
     },
     {
       "name": "test_f_mod_004_disconnect_deletes_token_file",
       "classname": "tests.test_f_mod_004.TestFMod004Disconnect",
       "status": "passed",
-      "duration_s": 0.234
+      "duration_s": 0.288
     },
     {
       "name": "test_f_mod_004_upload_no_token_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.01
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_004_upload_no_token_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_004_upload_invalid_metadata_returns_400",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.02
+      "duration_s": 0.011
     },
     {
       "name": "test_f_mod_004_upload_valid_returns_202",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.077
+      "duration_s": 0.05
     },
     {
       "name": "test_f_mod_004_upload_response_has_id",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.057
+      "duration_s": 0.078
     },
     {
       "name": "test_f_mod_004_upload_response_has_status",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.114
+      "duration_s": 0.052
     },
     {
       "name": "test_f_mod_004_upload_creates_db_row",
       "classname": "tests.test_f_mod_004.TestFMod004StartUpload",
       "status": "passed",
-      "duration_s": 0.061
+      "duration_s": 0.041
     },
     {
       "name": "test_f_mod_004_upload_status_unknown_id_returns_404",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_004_upload_status_unknown_id_error_shape",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.009
+      "duration_s": 0.005
     },
     {
       "name": "test_f_mod_004_upload_status_known_id_returns_200",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.066
+      "duration_s": 0.039
     },
     {
       "name": "test_f_mod_004_upload_status_response_has_required_fields",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.074
+      "duration_s": 0.037
     },
     {
       "name": "test_f_mod_004_upload_status_id_matches",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.077
+      "duration_s": 0.052
     },
     {
       "name": "test_f_mod_004_upload_status_failed_has_error_message",
       "classname": "tests.test_f_mod_004.TestFMod004UploadStatus",
       "status": "passed",
-      "duration_s": 0.069
+      "duration_s": 0.038
     },
     {
       "name": "test_f_mod_004_upload_retry_creates_new_row",
       "classname": "tests.test_f_mod_004.TestFMod004UploadRetry",
       "status": "passed",
-      "duration_s": 0.083
+      "duration_s": 0.052
     },
     {
       "name": "test_f_mod_004_upload_retry_retains_failed_row",
       "classname": "tests.test_f_mod_004.TestFMod004UploadRetry",
       "status": "passed",
-      "duration_s": 0.11
+      "duration_s": 0.072
     },
     {
       "name": "test_f_mod_005_empty_returns_200",
       "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
       "status": "passed",
-      "duration_s": 0.024
+      "duration_s": 0.031
     },
     {
       "name": "test_f_mod_005_empty_items_is_list",
       "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
       "status": "passed",
-      "duration_s": 0.029
+      "duration_s": 0.007
     },
     {
       "name": "test_f_mod_005_empty_total_is_zero",
       "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
       "status": "passed",
-      "duration_s": 0.022
+      "duration_s": 0.014
     },
     {
       "name": "test_f_mod_005_defaults_page_and_per_page",
       "classname": "tests.test_f_mod_005.TestFMod005EmptyHistory",
       "status": "passed",
-      "duration_s": 0.017
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_005_populated_returns_two_items",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.039
+      "duration_s": 0.023
     },
     {
       "name": "test_f_mod_005_item_has_required_fields",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.04
+      "duration_s": 0.031
     },
     {
       "name": "test_f_mod_005_success_item_has_youtube_url",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.037
+      "duration_s": 0.032
     },
     {
       "name": "test_f_mod_005_title_from_metadata_drafts",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.039
+      "duration_s": 0.04
     },
     {
       "name": "test_f_mod_005_null_title_falls_back_to_empty_string",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.031
+      "duration_s": 0.02
     },
     {
       "name": "test_f_mod_005_failed_item_no_youtube_url",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.024
+      "duration_s": 0.039
     },
     {
       "name": "test_f_mod_005_created_at_is_formatted_string",
       "classname": "tests.test_f_mod_005.TestFMod005PopulatedHistory",
       "status": "passed",
-      "duration_s": 0.037
+      "duration_s": 0.021
     },
     {
       "name": "test_f_mod_005_filter_success_returns_one",
       "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
       "status": "passed",
-      "duration_s": 0.04
+      "duration_s": 0.028
     },
     {
       "name": "test_f_mod_005_filter_failed_returns_two",
       "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
       "status": "passed",
-      "duration_s": 0.045
+      "duration_s": 0.026
     },
     {
       "name": "test_f_mod_005_no_filter_returns_all",
       "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
       "status": "passed",
-      "duration_s": 0.04
+      "duration_s": 0.025
     },
     {
       "name": "test_f_mod_005_unknown_status_returns_empty",
       "classname": "tests.test_f_mod_005.TestFMod005StatusFilter",
       "status": "passed",
-      "duration_s": 0.04
+      "duration_s": 0.022
     },
     {
       "name": "test_f_mod_005_default_sort_newest_first",
       "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
       "status": "passed",
-      "duration_s": 0.038
+      "duration_s": 0.018
     },
     {
       "name": "test_f_mod_005_sort_newest_explicit",
       "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
       "status": "passed",
-      "duration_s": 0.04
+      "duration_s": 0.018
     },
     {
       "name": "test_f_mod_005_sort_oldest_first",
       "classname": "tests.test_f_mod_005.TestFMod005SortOrder",
       "status": "passed",
-      "duration_s": 0.048
+      "duration_s": 0.019
     },
     {
       "name": "test_f_mod_005_page_1_per_page_2",
       "classname": "tests.test_f_mod_005.TestFMod005Pagination",
       "status": "passed",
-      "duration_s": 0.073
+      "duration_s": 0.036
     },
     {
       "name": "test_f_mod_005_page_3_per_page_2_returns_one_item",
       "classname": "tests.test_f_mod_005.TestFMod005Pagination",
       "status": "passed",
-      "duration_s": 0.056
+      "duration_s": 0.033
     },
     {
       "name": "test_f_mod_005_per_page_capped_at_100",
       "classname": "tests.test_f_mod_005.TestFMod005Pagination",
       "status": "passed",
-      "duration_s": 0.039
+      "duration_s": 0.034
     },
     {
       "name": "test_f_mod_005_page_beyond_total_returns_empty",
       "classname": "tests.test_f_mod_005.TestFMod005Pagination",
       "status": "passed",
-      "duration_s": 0.043
+      "duration_s": 0.03
     },
     {
       "name": "test_f_mod_005_total_pages_calculation",
       "classname": "tests.test_f_mod_005.TestFMod005Pagination",
       "status": "passed",
-      "duration_s": 0.048
+      "duration_s": 0.03
     },
     {
       "name": "test_f_mod_005_route_registered_in_openapi",
       "classname": "tests.test_f_mod_005.TestFMod005RouteWiring",
       "status": "passed",
-      "duration_s": 0.039
+      "duration_s": 0.042
     },
     {
       "name": "test_f_mod_005_get_is_the_allowed_method",
       "classname": "tests.test_f_mod_005.TestFMod005RouteWiring",
       "status": "passed",
-      "duration_s": 0.005
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_006_get_no_key_returns_200",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.014
+      "duration_s": 0.009
     },
     {
       "name": "test_f_mod_006_get_no_key_gemini_key_set_false",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.011
+      "duration_s": 0.007
     },
     {
       "name": "test_f_mod_006_get_no_key_no_masked_field",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.013
+      "duration_s": 0.006
     },
     {
       "name": "test_f_mod_006_get_with_key_gemini_key_set_true",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.053
+      "duration_s": 0.016
     },
     {
       "name": "test_f_mod_006_get_with_key_masked_format",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.031
+      "duration_s": 0.035
     },
     {
       "name": "test_f_mod_006_get_no_raw_ciphertext_in_response",
       "classname": "tests.test_f_mod_006.TestFMod006GetSettings",
       "status": "passed",
-      "duration_s": 0.027
+      "duration_s": 0.043
     },
     {
       "name": "test_f_mod_006_put_valid_key_returns_200",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.022
+      "duration_s": 0.034
     },
     {
       "name": "test_f_mod_006_put_valid_key_returns_gemini_key_set_true",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.017
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_006_put_valid_key_returns_correct_masked_suffix",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.016
+      "duration_s": 0.008
     },
     {
       "name": "test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.007
+      "duration_s": 0.003
     },
     {
       "name": "test_f_mod_006_put_invalid_key_error_message_contains_aizasy",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.006
+      "duration_s": 0.004
     },
     {
       "name": "test_f_mod_006_put_invalid_key_no_write_to_db",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.022
+      "duration_s": 0.012
     },
     {
       "name": "test_f_mod_006_put_upserts_no_duplicate_rows",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.045
+      "duration_s": 0.021
     },
     {
       "name": "test_f_mod_006_put_update_new_key_reflects_in_response",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.038
+      "duration_s": 0.019
     },
     {
       "name": "test_f_mod_006_put_update_new_key_reflects_in_get",
       "classname": "tests.test_f_mod_006.TestFMod006PutGeminiKey",
       "status": "passed",
-      "duration_s": 0.053
+      "duration_s": 0.079
     }
   ],
   "failures": [],
-  "stdout_tail": "raw_ciphertext_in_response PASSED [ 93%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_200 PASSED [ 94%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_gemini_key_set_true PASSED [ 95%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_correct_masked_suffix PASSED [ 95%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422 PASSED [ 96%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_error_message_contains_aizasy PASSED [ 97%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_write_to_db PASSED [ 97%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_upserts_no_duplicate_rows PASSED [ 98%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_response PASSED [ 99%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_get PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\ntests/test_f_mod_005.py: 171 warnings\r\n  C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-177eba26-11iqqj62\\cache\\uv\\archive-v0\\D6IdDLOVccyf7LO7\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\r\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-_z5est17.xml -\r\n================ 144 passed, 2 skipped, 171 warnings in 37.47s ================\r\n",
-  "stderr_tail": "Downloading pygments (1.2MiB)\nDownloading yt-dlp (3.0MiB)\nDownloading google-ai-generativelanguage (1.3MiB)\nDownloading cryptography (3.7MiB)\nDownloading sqlalchemy (2.1MiB)\nDownloading grpcio (4.9MiB)\nDownloading pydantic-core (1.9MiB)\nDownloading google-api-python-client (15.3MiB)\n Downloaded pydantic-core\n Downloaded grpcio\n Downloaded cryptography\n Downloaded sqlalchemy\n Downloaded pygments\n Downloaded google-ai-generativelanguage\n Downloaded google-api-python-client\n Downloaded yt-dlp\nInstalled 64 packages in 10.18s\n",
-  "timestamp": "2026-09-01T19:32:19.942046+00:00",
+  "stdout_tail": "raw_ciphertext_in_response PASSED [ 93%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_200 PASSED [ 94%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_gemini_key_set_true PASSED [ 95%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_valid_key_returns_correct_masked_suffix PASSED [ 95%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422 PASSED [ 96%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_error_message_contains_aizasy PASSED [ 97%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_invalid_key_no_write_to_db PASSED [ 97%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_upserts_no_duplicate_rows PASSED [ 98%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_response PASSED [ 99%]\r\nbackend\\tests\\test_f_mod_006.py::TestFMod006PutGeminiKey::test_f_mod_006_put_update_new_key_reflects_in_get PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\ntests/test_f_mod_005.py: 171 warnings\r\n  C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-regression-regression-attempt-2ce5f228-500aj40d\\cache\\uv\\archive-v0\\kF9Gc00M35JFCUwV\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\r\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-regression-t3x7l0ns.xml -\r\n=========== 144 passed, 2 skipped, 171 warnings in 78.18s (0:01:18) ===========\r\n",
+  "stderr_tail": "Downloading pygments (1.2MiB)\nDownloading sqlalchemy (2.1MiB)\nDownloading google-api-python-client (15.3MiB)\nDownloading yt-dlp (3.0MiB)\nDownloading google-ai-generativelanguage (1.3MiB)\nDownloading cryptography (3.7MiB)\nDownloading grpcio (4.9MiB)\nDownloading pydantic-core (1.9MiB)\n Downloaded pygments\n Downloaded google-ai-generativelanguage\n Downloaded pydantic-core\n Downloaded sqlalchemy\n Downloaded yt-dlp\n Downloaded cryptography\n Downloaded grpcio\n Downloaded google-api-python-client\nInstalled 64 packages in 7.93s\n",
+  "timestamp": "2026-09-02T13:12:41.579374+00:00",
   "subject": {
     "branch": "develop",
-    "commit_sha": "e588c89826c6aaee367a8ef4b7e107d6ed5b1e185bad6d8e4259753868479a9e"
+    "commit_sha": "09182fba4c7a8b08a360ca7b13541f9e7343478157cc734ef530b01cf3c49f25"
   },
   "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
   "cleanup": {
     "transport": "none",
     "action": "cleanup_namespace",
-    "namespace": "aah-projects-w-regression-regression-attempt-177eba26",
+    "namespace": "aah-projects-w-regression-regression-attempt-2ce5f228",
     "removed": [],
     "leftover": [],
     "errors": [],
     "stopped": true,
-    "timestamp": "2026-09-01T19:32:19.942197+00:00"
+    "timestamp": "2026-09-02T13:12:41.579494+00:00"
   },
   "attestation": {
     "method": "subprocess",
@@ -921,13 +921,13 @@
       "develop"
     ],
     "exit_code": 0,
-    "stdout_sha256": "88b63eb9e8da9a44cd459d906a611bfdbf50d19e632972c0ca496ea8d2e77384",
-    "stderr_sha256": "1941ba3eaedfbfe11d044f4fccf02f6447a6bbedbaa4196b4d0a576263e882a4",
-    "duration_ms": 100667,
-    "host_pid": 7552,
-    "timestamp": "2026-09-01T19:32:24.588726+00:00",
+    "stdout_sha256": "152ade960d988825faad8cf7bff97c506749a042b602e83bde4972a9d99e896e",
+    "stderr_sha256": "b58e94f631e7b365e8902dcb61e209930207d8f96449f92039143f643d7760dd",
+    "duration_ms": 335130,
+    "host_pid": 27408,
+    "timestamp": "2026-09-02T13:12:45.130282+00:00",
     "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
     "schema_version": 1,
-    "signature": "7091ee9ad73cde457b8037dc8ce8d8ad5cc1b11bcdec59729b4d54d3c0d0e5a0"
+    "signature": "5f47012c4d2a0e551cff901dbb591552597333c13c13ae21a50c03275d6e90e9"
   }
 }
