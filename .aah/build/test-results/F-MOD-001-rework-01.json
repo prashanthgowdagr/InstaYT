@@ -1,0 +1,208 @@
+{
+  "feature_id": "F-MOD-001-rework-01",
+  "passed": true,
+  "exit_code": 0,
+  "command": "uv run --with pytest --with httpx --with pytest-anyio --directory backend python -m pytest tests/test_f_mod_001.py -v",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "duration_s": 23.036
+  },
+  "test_cases": [
+    {
+      "name": "test_f_mod_001_status_unknown_id_returns_404",
+      "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
+      "status": "passed",
+      "duration_s": 3.19
+    },
+    {
+      "name": "test_f_mod_001_status_known_id_returns_200",
+      "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
+      "status": "passed",
+      "duration_s": 0.044
+    },
+    {
+      "name": "test_f_mod_001_status_error_response_has_required_fields",
+      "classname": "tests.test_f_mod_001.TestFMod001StatusEndpoint",
+      "status": "passed",
+      "duration_s": 0.006
+    },
+    {
+      "name": "test_f_mod_001_url_non_instagram_domain_returns_422",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 0.004
+    },
+    {
+      "name": "test_f_mod_001_url_non_instagram_error_message_content",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 0.007
+    },
+    {
+      "name": "test_f_mod_001_url_valid_instagram_returns_202",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 4.486
+    },
+    {
+      "name": "test_f_mod_001_url_valid_instagram_initial_status_pending",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 3.243
+    },
+    {
+      "name": "test_f_mod_001_url_ytdlp_failure_sets_error_status",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 3.315
+    },
+    {
+      "name": "test_f_mod_001_url_non_http_scheme_returns_422",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 0.004
+    },
+    {
+      "name": "test_f_mod_001_url_job_stored_in_db",
+      "classname": "tests.test_f_mod_001.TestFMod001UrlIngest",
+      "status": "passed",
+      "duration_s": 3.956
+    },
+    {
+      "name": "test_f_mod_001_upload_valid_video_returns_202",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 0.026
+    },
+    {
+      "name": "test_f_mod_001_upload_valid_returns_job_id",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 0.032
+    },
+    {
+      "name": "test_f_mod_001_upload_oversized_returns_422",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 3.224
+    },
+    {
+      "name": "test_f_mod_001_upload_non_video_mime_returns_422",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 0.004
+    },
+    {
+      "name": "test_f_mod_001_upload_unknown_type_returns_422",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 0.003
+    },
+    {
+      "name": "test_f_mod_001_upload_job_source_type_is_file",
+      "classname": "tests.test_f_mod_001.TestFMod001UploadIngest",
+      "status": "passed",
+      "duration_s": 0.08
+    }
+  ],
+  "failures": [],
+  "stdout": "1_url_non_instagram_error_message_content PASSED [ 31%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_returns_202 PASSED [ 37%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_valid_instagram_initial_status_pending PASSED [ 43%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_ytdlp_failure_sets_error_status PASSED [ 50%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_non_http_scheme_returns_422 PASSED [ 56%]\r\ntests/test_f_mod_001.py::TestFMod001UrlIngest::test_f_mod_001_url_job_stored_in_db PASSED [ 62%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_video_returns_202 PASSED [ 68%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_valid_returns_job_id PASSED [ 75%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_oversized_returns_422 PASSED [ 81%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_non_video_mime_returns_422 PASSED [ 87%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_unknown_type_returns_422 PASSED [ 93%]\r\ntests/test_f_mod_001.py::TestFMod001UploadIngest::test_f_mod_001_upload_job_source_type_is_file PASSED [100%]\r\n\r\n============================== warnings summary ===============================\r\n.venv\\Lib\\site-packages\\fastapi\\testclient.py:1\r\n  C:\\Users\\prashgr\\Music\\Projects\\backend\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\r\n    from starlette.testclient import TestClient as TestClient  # noqa\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n- generated xml file: C:\\Users\\prashgr\\AppData\\Local\\Temp\\aah-projects-w-f-mod-001-rework-01-implementer-f-mod-001-rework-01-attempt-1-757337b8-h5frgdi9\\junit.xml -\r\n======================= 16 passed, 1 warning in 23.04s ========================\r\n",
+  "stderr": "Downloading pygments (1.2MiB)\n Downloaded pygments\nInstalled 13 packages in 2.27s\n",
+  "timestamp": "2026-09-02T12:54:27.814659+00:00",
+  "infra_warning": "Test environment not ready: Docker installation/startup failed: Auto-install not supported on Windows. Install Docker manually.. Tests will proceed anyway.",
+  "subject_unchanged": true,
+  "schema_version": 2,
+  "producer": "run_feature_tests",
+  "subject": {
+    "schema_version": 2,
+    "rel_path": ".",
+    "branch": "develop",
+    "commit_sha": "09182fba4c7a8b08a360ca7b13541f9e7343478157cc734ef530b01cf3c49f25",
+    "head_sha": "5d8b27d7b746bd201c5572eeddd76e462a3db053",
+    "clean": true
+  },
+  "inputs": {
+    "contract_hash": "32e85ae146f37550319d6943eda91c427da4a7f795f48a899da8c747d7771a0a",
+    "test_input_hash": "064b089aeeb47241f23538ae3ca3ce559c856db11c7fc2637957604660b9f2bc",
+    "test_paths": [
+      "backend/tests/test_f_mod_001.py"
+    ]
+  },
+  "execution": {
+    "actor": "implementer",
+    "attempt_id": "F-MOD-001-rework-01-attempt-1",
+    "argv": [
+      "uv",
+      "run",
+      "--with",
+      "pytest",
+      "--with",
+      "httpx",
+      "--with",
+      "pytest-anyio",
+      "--directory",
+      "backend",
+      "python",
+      "-m",
+      "pytest",
+      "tests/test_f_mod_001.py",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-09-02T12:53:40.397783+00:00",
+    "finished_at": "2026-09-02T12:54:28.900967+00:00",
+    "exit_code": 0
+  },
+  "status": "pass",
+  "artifacts": {
+    "junit_xml": {
+      "present": true,
+      "name": "junit.xml",
+      "count": 1,
+      "sha256": "7f74c604035cbf3e32b36e5a3dcff6527068db170932d95e696c3495618accda"
+    }
+  },
+  "run_id": "aah-projects-w-f-mod-001-rework-01-implementer-f-mod-001-rework-01-attempt-1-757337b8",
+  "setup_status": "not_applicable",
+  "cleanup": {
+    "transport": "none",
+    "action": "cleanup_namespace",
+    "namespace": "aah-projects-w-f-mod-001-rework-01-implementer-f-mod-001-rework-01-attempt-1-757337b8",
+    "removed": [],
+    "leftover": [],
+    "errors": [],
+    "stopped": true,
+    "timestamp": "2026-09-02T12:54:28.900989+00:00"
+  },
+  "attestation": {
+    "method": "subprocess",
+    "command": [
+      "aah",
+      "run",
+      "core.build.run_feature_tests",
+      "--feature-id",
+      "F-MOD-001-rework-01",
+      "--project-path",
+      "C:\\Users\\prashgr\\Music\\Projects",
+      "--subject-branch",
+      "develop",
+      "--actor",
+      "implementer",
+      "--attempt-id",
+      "F-MOD-001-rework-01-attempt-1"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "b091e07aa7657bf2f586c41f596ee7b41f2d0f230cbda14ee0d2d7f98bff27b7",
+    "stderr_sha256": "bdf385f894b33af1f17726f528ba6c5c977fcd06e21ea35ccaf46c359cb96fc3",
+    "duration_ms": 47392,
+    "host_pid": 6608,
+    "timestamp": "2026-09-02T12:54:29.684313+00:00",
+    "session_secret_sha256": "efc4978b7f1e66a35c2f99157f283b9d655ec92b74727a7d0dd3d3c671f57705",
+    "schema_version": 1,
+    "signature": "c5b08b46225ed86e68c3f48941284d5ba36906496eb87bf3ef9c17d837c416ad"
+  }
+}
