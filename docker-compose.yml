@@ -14,14 +14,20 @@ services:
     environment:
       # Override DATABASE_URL to use the persistent volume path.
       DATABASE_URL: sqlite:////data/instayt.db
+    restart: unless-stopped
     healthcheck:
+      # curl is installed in backend/Dockerfile alongside ffmpeg.
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 15s
 
-  # ── Frontend: Vite → nginx ────────────────────────────────────────────────
+  # ── Frontend: Vite dev server ─────────────────────────────────────────────
+  # Runs the Vite development server (not a production nginx build).
+  # The browser reaches the backend directly at http://localhost:8000 because
+  # both ports are exposed from the host — no reverse-proxy needed for a
+  # local developer tool.
   frontend:
     build:
       context: ./frontend
@@ -31,6 +37,7 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   sqlite_data:

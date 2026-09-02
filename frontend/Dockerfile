@@ -1,10 +1,15 @@
-# InstaYT frontend Dockerfile
+# InstaYT frontend Dockerfile — Vite dev server
 #
 # Build context: frontend/ (set in docker-compose.yml)
-# Two-stage build: Node builder + nginx server.
+# This image runs the Vite development server, which is appropriate for a
+# local developer tool.  The source is baked into the image at build time;
+# the dev server starts on container launch.
+#
+# Hot-reload: if you want live file watching, mount the src directory:
+#   volumes:
+#     - ./frontend/src:/app/src
 
-# ── Stage 1: build the Vite SPA ───────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:20-alpine
 
 WORKDIR /app
 
@@ -12,26 +17,11 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --silent
 
-# Copy source and build.
+# Copy source.
 COPY . .
-RUN npm run build
-
-# ── Stage 2: serve with nginx ─────────────────────────────────────────────────
-FROM nginx:alpine
-
-# Copy compiled SPA assets.
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# nginx config — route all requests to index.html for SPA client-side routing.
-RUN printf 'server {\n\
-  listen 5173;\n\
-  server_name localhost;\n\
-  root /usr/share/nginx/html;\n\
-  index index.html;\n\
-  location / {\n\
-    try_files $uri $uri/ /index.html;\n\
-  }\n\
-}\n' > /etc/nginx/conf.d/default.conf
 
 EXPOSE 5173
-CMD ["nginx", "-g", "daemon off;"]
+
+# Vite is already configured with host: "0.0.0.0" in vite.config.ts,
+# so the dev server binds to all interfaces inside the container.
+CMD ["npm", "run", "dev"]

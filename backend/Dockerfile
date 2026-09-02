@@ -9,9 +9,11 @@
 
 FROM python:3.11-slim
 
-# ── System dependencies: FFmpeg ───────────────────────────────────────────────
+# ── System dependencies: FFmpeg + curl ───────────────────────────────────────
+# curl is required by the docker-compose healthcheck (GET /health).
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Working directory ─────────────────────────────────────────────────────────
