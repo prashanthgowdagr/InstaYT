@@ -1,5 +1,4 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { cn } from "@/lib/utils";
 
 /**
  * Top-level layout component — persistent chrome for all routes.
@@ -160,20 +159,28 @@ function StepperBar() {
                 />
               )}
 
-              {/* Step number badge */}
+              {/* Step number badge — traffic-light color progression:
+                   active  → yellow  (#EAB308)
+                   complete → green  (var(--accent) = #22C55E)
+                   future  → red    (#EF4444) */}
               <span
                 aria-hidden="true"
                 style={{
                   width: "22px",
                   height: "22px",
                   borderRadius: "50%",
-                  background: isActive ? "var(--accent)" : "var(--border)",
+                  background:
+                    state === "active"
+                      ? "#EAB308"
+                      : state === "complete"
+                        ? "var(--accent)"
+                        : "#EF4444",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   fontSize: "11px",
                   fontWeight: 700,
-                  color: isActive ? "#071A0D" : "var(--text-dim)",
+                  color: state === "future" ? "#ffffff" : "#071A0D",
                   flexShrink: 0,
                 }}
               >
