@@ -1,0 +1,14 @@
+{
+  "active_reworks": [
+    {
+      "feedback_id": "UF-01-02",
+      "iteration": 2,
+      "affected_features": [
+        "F-MOD-001-rework-01"
+      ],
+      "attempts": 1,
+      "status": "in_progress",
+      "triggered_at": "2026-09-02T12:37:52.388451+00:00"
+    }
+  ]
+}

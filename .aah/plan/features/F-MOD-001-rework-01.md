@@ -6,3 +6,6 @@
 
 ## Spec File
 - F-MOD-001.md
+
+## Status
+implementing
