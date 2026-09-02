@@ -3,7 +3,7 @@
 > **GATE STATUS: FAILED** — Blocking findings require remediation before release.
 
 **Project:** InstaYT  
-**Scan Time:** 2026-09-02T09:00:19.449570+00:00  
+**Scan Time:** 2026-09-02T14:35:02.822355+00:00  
 **Gate Result:** FAILED (scan_incomplete)
 
 ## Risk Overview
