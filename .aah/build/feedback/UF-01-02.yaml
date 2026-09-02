@@ -24,4 +24,4 @@ steps:
   affected_features:
   - F-MOD-001-rework-01
   output: "Updated F-MOD-001.md behavioral expectations for stepper [E] region: traffic-light color progression (yellow badge=active, green badge=complete, red badge=future) replacing the previous 2-state electric-green/dimmed rendering. Created pointer stub F-MOD-001-rework-01.md (supersedes F-MOD-001, spec_file=F-MOD-001.md). feature-list.json and dag.json rebuilt; rework entry placed in wave 1."
-status: in_progress
+status: completed
