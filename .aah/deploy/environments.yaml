@@ -1,0 +1,56 @@
+# InstaYT — Environment Tier Strategy
+#
+# InstaYT is a local developer tool; there are no cloud environments.
+# This file documents the single environment tier and the approach to
+# configuration, secrets, and data isolation.
+
+project: InstaYT
+delivery_intent: mvp
+deployment_model: local_developer_tool  # no cloud hosting
+
+tiers:
+  local:
+    description: >
+      The only environment tier. Runs entirely on the developer's machine
+      using Docker Compose. All data stays local; no external services are
+      reached except the Google/YouTube OAuth flow and the Gemini API.
+    url:
+      frontend: http://localhost:5173
+      backend_api: http://localhost:8000
+    compose_file: docker-compose.yml
+    secrets_source: .env  # gitignored; copied from .env.example by the developer
+    database:
+      engine: SQLite
+      location: docker_volume  # named volume `sqlite_data`, mounted at /data/instayt.db
+      backup_strategy: manual  # developer copies the volume contents if needed
+    external_dependencies:
+      - name: Google OAuth 2.0
+        purpose: YouTube API access (upload Shorts)
+        credentials_env_vars: [GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, OAUTH_TOKEN_FILE]
+      - name: Google Gemini API
+        purpose: AI-assisted metadata generation
+        credentials_env_vars: []  # key stored encrypted in SQLite; see F003 spec
+    ffmpeg:
+      source: system_package  # installed in backend/Dockerfile via apt-get
+    yt_dlp:
+      source: python_package  # installed via requirements.txt
+
+promotion_policy:
+  # There is no staging or production tier for this tool.
+  # "Promotion" means the developer is happy with the local build and tags a
+  # release in git.
+  stages: [local]
+  merge_to_main_criteria:
+    - All CI checks pass on the feature branch
+    - Manual smoke test of the Docker Compose stack passes locally
+
+ci_environment:
+  description: >
+    GitHub Actions runs the automated test suite and lint checks on every
+    push and pull request. No deployment occurs in CI (local tool only).
+  workflow: .github/workflows/ci.yml
+  secrets_strategy: >
+    Backend pytest conftest.py seeds all required env vars with safe test
+    values, so no GitHub Secrets are needed for the test suite. If real
+    external API calls are required in future integration tests, add the
+    corresponding secrets to the repository's GitHub Secrets store.
