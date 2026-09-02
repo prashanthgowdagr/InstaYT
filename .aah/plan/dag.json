@@ -23,6 +23,18 @@
       ]
     },
     {
+      "id": "F-MOD-001-rework-01",
+      "module_ref": "MOD-001",
+      "layers": [
+        "api",
+        "db",
+        "ui"
+      ],
+      "dependencies": [
+        "F-MOD-000"
+      ]
+    },
+    {
       "id": "F-MOD-002",
       "module_ref": "MOD-002",
       "layers": [
@@ -88,6 +100,10 @@
     {
       "from": "F-MOD-000",
       "to": "F-MOD-001"
+    },
+    {
+      "from": "F-MOD-000",
+      "to": "F-MOD-001-rework-01"
     },
     {
       "from": "F-MOD-000",

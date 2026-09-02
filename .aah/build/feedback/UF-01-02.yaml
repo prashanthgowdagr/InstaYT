@@ -1,0 +1,27 @@
+feedback_id: UF-01-02
+wave: 1
+source: user
+started_at: '2026-09-02T09:40:00Z'
+feedback_details: 'Stepper step progression in the upload/processing flow should use
+  traffic-light colors: red for not-started, yellow for in-progress/current, green
+  for completed. This was deferred during F-MOD-004 implementation and needs to be
+  applied to the stepper component(s) in the frontend.'
+steps:
+- phase: plan
+  input: "Update stepper visual spec in F-MOD-001 to use traffic-light color progression: red badge for future/not-started steps, yellow badge for active/current step, green badge for completed steps. This replaces the current 2-state rendering (electric-green active vs. dimmed gray future) in Layout.tsx StepperBar(). Create a rework entry F-MOD-001-rework-01 that updates the behavioral expectations in F-MOD-001.md and schedules the implementation change to frontend/src/components/Layout.tsx. Blast radius includes all 7 features via DAG (MOD-001 is a root dependency), but the direct spec change is F-MOD-001 only — downstream features are unchanged and regression handles any collateral. After completing your work, write your output + affected_features + completed_at to your step (phase: plan, completed_at: null) in C:/Users/prashgr/Music/Projects/.aah/build/feedback/UF-01-02.yaml"
+  completed_at: "2026-09-02T12:35:00Z"
+  affected_modules:
+  - MOD-000
+  - MOD-001
+  blast_radius_features:
+  - F-MOD-000
+  - F-MOD-001
+  - F-MOD-002
+  - F-MOD-003
+  - F-MOD-004
+  - F-MOD-005
+  - F-MOD-006
+  affected_features:
+  - F-MOD-001-rework-01
+  output: "Updated F-MOD-001.md behavioral expectations for stepper [E] region: traffic-light color progression (yellow badge=active, green badge=complete, red badge=future) replacing the previous 2-state electric-green/dimmed rendering. Created pointer stub F-MOD-001-rework-01.md (supersedes F-MOD-001, spec_file=F-MOD-001.md). feature-list.json and dag.json rebuilt; rework entry placed in wave 1."
+status: in_progress
