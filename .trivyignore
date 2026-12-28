@@ -1,0 +1,4 @@
+# Trivy suppressions. One CVE/secret ID per line, each with a justification and
+# an expiry date, e.g.:
+#   CVE-2024-12345 exp:2027-03-01   # no fix available; not reachable (reason)
+# Keep this file empty unless a finding is reviewed and accepted.
