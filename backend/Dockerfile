@@ -20,14 +20,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # ── Python dependencies ───────────────────────────────────────────────────────
-# setuptools/wheel are build-time tools the app never imports at runtime, and
-# the base image bundles versions with known CVEs (flagged by Trivy, including
-# copies vendored inside them). Remove them once dependencies are installed;
-# pip is kept and upgraded.
+# pip, setuptools and wheel are install-time tools the app never uses at runtime
+# (it only runs alembic and uvicorn). The base image bundles versions with known
+# CVEs, and pip itself vendors setuptools 70.3.0 (CVE-2025-47273, reported by
+# Trivy from pip's bundled SBOM). Remove them once dependencies are installed:
+# smaller attack surface and no package manager in the runtime image.
 COPY backend/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt \
-    && pip uninstall -y setuptools wheel
+    && pip uninstall -y pip setuptools wheel
 
 # ── Application code ──────────────────────────────────────────────────────────
 # Copy backend source tree (includes backend/config/env_check.py → /app/config/).
