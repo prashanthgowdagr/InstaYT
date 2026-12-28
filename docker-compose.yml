@@ -23,17 +23,17 @@ services:
       retries: 5
       start_period: 15s
 
-  # ── Frontend: Vite dev server ─────────────────────────────────────────────
-  # Runs the Vite development server (not a production nginx build).
+  # ── Frontend: static React build served by non-root nginx ─────────────────
   # The browser reaches the backend directly at http://localhost:8000 because
-  # both ports are exposed from the host — no reverse-proxy needed for a
-  # local developer tool.
+  # both ports are exposed from the host — no reverse-proxy needed for a local
+  # developer tool. nginx listens on 8080 inside the container.
+  # For hot-reload development run `npm run dev` in frontend/ instead.
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "5173:5173"
+      - "5173:8080"
     depends_on:
       backend:
         condition: service_healthy
