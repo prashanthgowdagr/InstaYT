@@ -53,9 +53,9 @@ Fill in every variable (see [Environment Variables](#environment-variables)).
 
 ### 4. Start the app
 ```powershell
-docker compose up --build
+docker compose up
 ```
-First build takes 3–5 minutes (downloads Python, Node, FFmpeg layers).
+The first start pulls the published images from Docker Hub (a few minutes).
 
 ### 5. Open in browser
 | Service | URL |
@@ -123,7 +123,7 @@ Fill in every variable (see [Environment Variables](#environment-variables)).
 
 ### 6. Start the app
 ```bash
-docker compose up --build
+docker compose up
 ```
 
 ### 7. Open in browser (from Windows)
@@ -182,7 +182,7 @@ nano .env
 
 ### 4. Start the app
 ```bash
-docker compose up --build -d    # -d runs in background (detached)
+docker compose up -d    # -d runs in background (detached)
 ```
 
 ### 5. Check it's running
@@ -213,6 +213,12 @@ Copy `.env.example` to `.env` and fill in these values:
 | `GOOGLE_CLIENT_ID` | OAuth 2.0 client ID from Google Cloud Console | `123456789-abc.apps.googleusercontent.com` |
 | `GOOGLE_CLIENT_SECRET` | OAuth 2.0 client secret | `GOCSPX-...` |
 | `OAUTH_TOKEN_FILE` | Path inside the container where the OAuth token is stored | `/data/oauth_token.json` |
+| `DOCKERHUB_USERNAME` | Docker Hub account the images are pulled from (Docker Compose only) | `your-dockerhub-username` |
+| `IMAGE_TAG` | *(optional)* Image version to pull; defaults to `latest` | `sha-4e1b860` |
+
+**Building from source instead of pulling:** run
+`docker compose -f docker-compose.yml -f docker-compose.build.yml up --build`
+(nothing is pulled; `DOCKERHUB_USERNAME` must still be set to any value, e.g. `local`).
 
 > **Security note:** `.env` is gitignored and never committed. Real secrets live only in this file.
 
@@ -254,7 +260,8 @@ docker run --rm -v instayt_sqlite_data:/data -v $(pwd):/backup \
 
 ```bash
 git pull
-docker compose up --build -d
+docker compose pull
+docker compose up -d
 ```
 
 Alembic migrations run automatically on container start — no manual DB steps needed.
