@@ -20,11 +20,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # ── Python dependencies ───────────────────────────────────────────────────────
-# Upgrade the packaging tools first: the base image bundles setuptools/wheel
-# versions with known CVEs (e.g. vendored jaraco.context, wheel), flagged by Trivy.
+# setuptools/wheel are build-time tools the app never imports at runtime, and
+# the base image bundles versions with known CVEs (flagged by Trivy, including
+# copies vendored inside them). Remove them once dependencies are installed;
+# pip is kept and upgraded.
 COPY backend/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
-    && pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip uninstall -y setuptools wheel
 
 # ── Application code ──────────────────────────────────────────────────────────
 # Copy backend source tree (includes backend/config/env_check.py → /app/config/).
