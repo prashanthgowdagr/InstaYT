@@ -146,9 +146,7 @@ class TestFMod006PutGeminiKey:
         response = client.put("/api/settings/gemini-key", json={"key": "AIzaSyValid00001"})
         assert response.status_code == 200
 
-    def test_f_mod_006_put_valid_key_returns_gemini_key_set_true(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_006_put_valid_key_returns_gemini_key_set_true(self, client: TestClient) -> None:
         """PUT success response has gemini_key_set: true."""
         response = client.put("/api/settings/gemini-key", json={"key": "AIzaSyValid00002"})
         data = response.json()
@@ -193,9 +191,7 @@ class TestFMod006PutGeminiKey:
         client.put("/api/settings/gemini-key", json={"key": "AIzaSySecondKey0"})
         assert _count_gemini_rows() == 1
 
-    def test_f_mod_006_put_update_new_key_reflects_in_response(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_006_put_update_new_key_reflects_in_response(self, client: TestClient) -> None:
         """Updating with a new key: PUT response masked suffix reflects the new key."""
         _clear_gemini_key()
         client.put("/api/settings/gemini-key", json={"key": "AIzaSyFirstKey01"})
@@ -203,9 +199,7 @@ class TestFMod006PutGeminiKey:
         data = response.json()
         assert data["gemini_key_masked"] == "...9999"
 
-    def test_f_mod_006_put_update_new_key_reflects_in_get(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_006_put_update_new_key_reflects_in_get(self, client: TestClient) -> None:
         """After updating with a new key, GET /api/settings shows the new masked suffix."""
         _clear_gemini_key()
         client.put("/api/settings/gemini-key", json={"key": "AIzaSyFirstKey01"})

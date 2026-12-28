@@ -65,9 +65,9 @@ def db() -> _Session:
 
 def _dt(year: int, month: int, day: int, hour: int = 0, minute: int = 0) -> datetime.datetime:
     """Create a naive UTC datetime for test fixtures (ruff DTZ-safe)."""
-    return datetime.datetime(
-        year, month, day, hour, minute, 0, tzinfo=datetime.UTC
-    ).replace(tzinfo=None)
+    return datetime.datetime(year, month, day, hour, minute, 0, tzinfo=datetime.UTC).replace(
+        tzinfo=None
+    )
 
 
 # ── Seed helpers ──────────────────────────────────────────────────────────────
@@ -239,9 +239,7 @@ class TestFMod005PopulatedHistory:
         success_items = [i for i in data["items"] if i["status"] == "success"]
         assert success_items[0]["title"] == "Workout Transformation Video"
 
-    def test_f_mod_005_null_title_falls_back_to_empty_string(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_005_null_title_falls_back_to_empty_string(self, client: TestClient) -> None:
         response = client.get("/api/history")
         data = response.json()
         failed_items = [i for i in data["items"] if i["status"] == "failed"]
@@ -389,9 +387,7 @@ class TestFMod005Pagination:
         assert data["total_pages"] == 3
         assert len(data["items"]) == 2
 
-    def test_f_mod_005_page_3_per_page_2_returns_one_item(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_005_page_3_per_page_2_returns_one_item(self, client: TestClient) -> None:
         response = client.get("/api/history?page=3&per_page=2")
         assert response.status_code == 200
         data = response.json()
@@ -404,9 +400,7 @@ class TestFMod005Pagination:
         data = response.json()
         assert data["per_page"] == 100  # capped
 
-    def test_f_mod_005_page_beyond_total_returns_empty(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_005_page_beyond_total_returns_empty(self, client: TestClient) -> None:
         response = client.get("/api/history?page=99&per_page=20")
         assert response.status_code == 200
         data = response.json()

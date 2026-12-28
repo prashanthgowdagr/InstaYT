@@ -86,14 +86,22 @@ def run_ffmpeg_pipeline(
         "ffmpeg",
         "-y",  # overwrite without prompting
         *seek_args,
-        "-i", input_path,
-        "-filter_complex", _FILTER_COMPLEX,
-        "-map", "[out]",
-        "-map", "0:a?",  # copy audio if present (optional stream)
-        "-c:v", _VIDEO_CODEC,
-        "-b:v", _VIDEO_BITRATE,
-        "-c:a", _AUDIO_CODEC,
-        "-movflags", "+faststart",
+        "-i",
+        input_path,
+        "-filter_complex",
+        _FILTER_COMPLEX,
+        "-map",
+        "[out]",
+        "-map",
+        "0:a?",  # copy audio if present (optional stream)
+        "-c:v",
+        _VIDEO_CODEC,
+        "-b:v",
+        _VIDEO_BITRATE,
+        "-c:a",
+        _AUDIO_CODEC,
+        "-movflags",
+        "+faststart",
         output_path,
     ]
 
@@ -151,14 +159,20 @@ def extract_thumbnail(
     cmd = [
         "ffmpeg",
         "-y",
-        "-ss", str(at_seconds),
-        "-i", video_path,
-        "-vframes", "1",
-        "-f", "image2",
+        "-ss",
+        str(at_seconds),
+        "-i",
+        video_path,
+        "-vframes",
+        "1",
+        "-f",
+        "image2",
         thumbnail_path,
     ]
 
-    logger.info("Extracting thumbnail from %s at %.1fs → %s", video_path, at_seconds, thumbnail_path)
+    logger.info(
+        "Extracting thumbnail from %s at %.1fs → %s", video_path, at_seconds, thumbnail_path
+    )
     result = subprocess.run(
         cmd,
         capture_output=True,

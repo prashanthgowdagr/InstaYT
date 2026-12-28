@@ -15,6 +15,7 @@ Covers behavioral expectations from the feature spec:
 Naming convention: test_f_mod_002_<short_description> so that
 ``pytest -k f_mod_002`` selects exactly this feature's tests.
 """
+
 from __future__ import annotations
 
 import datetime
@@ -146,11 +147,12 @@ class TestFMod002StartProcessing:
         assert response.status_code == 404
         data = response.json()
         assert "message" in data
-        assert "source video not found" in data["message"].lower() or "re-ingest" in data["message"].lower()
+        assert (
+            "source video not found" in data["message"].lower()
+            or "re-ingest" in data["message"].lower()
+        )
 
-    def test_f_mod_002_trim_window_exceeds_60s_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_trim_window_exceeds_60s_returns_422(self, client: TestClient) -> None:
         """trim_end - trim_start > 60 → HTTP 422 with message about 60 seconds."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -168,9 +170,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_trim_window_exactly_60s_is_accepted(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_trim_window_exactly_60s_is_accepted(self, client: TestClient) -> None:
         """trim_end - trim_start == 60 → NOT 422 (boundary is inclusive)."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -187,9 +187,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_trim_end_lte_trim_start_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_trim_end_lte_trim_start_returns_422(self, client: TestClient) -> None:
         """trim_end <= trim_start → HTTP 422."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -230,9 +228,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_response_has_converting_status(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_response_has_converting_status(self, client: TestClient) -> None:
         """202 response body contains status='converting' at time of dispatch."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy content")
@@ -247,9 +243,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_creates_process_job_row_in_db(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_creates_process_job_row_in_db(self, client: TestClient) -> None:
         """Accepting the request inserts a process_jobs row with ingest_id FK."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy content for db test")
@@ -266,9 +260,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_duplicate_submissions_create_distinct_rows(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_duplicate_submissions_create_distinct_rows(self, client: TestClient) -> None:
         """Multiple POSTs for the same ingest_id create separate process_jobs rows."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -288,9 +280,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_ffmpeg_failure_sets_status_error(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_ffmpeg_failure_sets_status_error(self, client: TestClient) -> None:
         """When FFmpeg exits non-zero (invalid file), process_jobs.status → error.
 
         This works in two environments:
@@ -317,9 +307,7 @@ class TestFMod002StartProcessing:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_trim_params_stored_in_db(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_trim_params_stored_in_db(self, client: TestClient) -> None:
         """Provided trim_start/trim_end are persisted in the process_jobs row."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -347,9 +335,7 @@ class TestFMod002StartProcessing:
 class TestFMod002StatusEndpoint:
     """GET /api/process/{process_id}/status contract."""
 
-    def test_f_mod_002_status_unknown_id_returns_404(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_status_unknown_id_returns_404(self, client: TestClient) -> None:
         """Unknown process_id → HTTP 404 with error response."""
         response = client.get("/api/process/00000000-dead-beef-cafe-000000000000/status")
         assert response.status_code == 404
@@ -357,9 +343,7 @@ class TestFMod002StatusEndpoint:
         assert "error" in data
         assert "message" in data
 
-    def test_f_mod_002_status_known_id_returns_200(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_status_known_id_returns_200(self, client: TestClient) -> None:
         """Known process_id → HTTP 200 with status field."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -380,9 +364,7 @@ class TestFMod002StatusEndpoint:
         finally:
             os.unlink(src)
 
-    def test_f_mod_002_status_response_has_required_fields(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_status_response_has_required_fields(self, client: TestClient) -> None:
         """200 status response includes id and status fields per ProcessJobResponse."""
         with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tf:
             tf.write(b"dummy")
@@ -409,9 +391,7 @@ class TestFMod002StatusEndpoint:
 class TestFMod002FfmpegPipeline:
     """Tests that exercise the actual FFmpeg pipeline — skipped if ffmpeg absent."""
 
-    def test_f_mod_002_ffmpeg_success_transitions_to_done(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_ffmpeg_success_transitions_to_done(self, client: TestClient) -> None:
         """When FFmpeg pipeline succeeds, status → done and output_path is set."""
         # Create a minimal valid test video using ffmpeg itself
         with tempfile.TemporaryDirectory(prefix="instayt_test_002_") as tmpdir:
@@ -419,10 +399,22 @@ class TestFMod002FfmpegPipeline:
             # Generate a 2-second black video with sine audio — minimal valid input
             result = subprocess.run(
                 [
-                    "ffmpeg", "-y",
-                    "-f", "lavfi", "-i", "color=c=black:size=320x240:rate=1:duration=2",
-                    "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
-                    "-c:v", "libx264", "-c:a", "aac", "-t", "2",
+                    "ffmpeg",
+                    "-y",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=black:size=320x240:rate=1:duration=2",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "sine=frequency=440:duration=2",
+                    "-c:v",
+                    "libx264",
+                    "-c:a",
+                    "aac",
+                    "-t",
+                    "2",
                     src_path,
                 ],
                 capture_output=True,
@@ -446,9 +438,7 @@ class TestFMod002FfmpegPipeline:
             assert row["output_path"] is not None
             assert os.path.exists(row["output_path"]), "Output file must exist on disk"
 
-    def test_f_mod_002_output_is_1080x1920_h264(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_002_output_is_1080x1920_h264(self, client: TestClient) -> None:
         """Output file must be 1080x1920 H.264 (checked via ffprobe)."""
         if shutil.which("ffprobe") is None:
             pytest.skip("ffprobe not on PATH")
@@ -457,9 +447,17 @@ class TestFMod002FfmpegPipeline:
             src_path = os.path.join(tmpdir, "test_input.mp4")
             result = subprocess.run(
                 [
-                    "ffmpeg", "-y",
-                    "-f", "lavfi", "-i", "color=c=black:size=320x240:rate=1:duration=2",
-                    "-c:v", "libx264", "-t", "2", src_path,
+                    "ffmpeg",
+                    "-y",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=black:size=320x240:rate=1:duration=2",
+                    "-c:v",
+                    "libx264",
+                    "-t",
+                    "2",
+                    src_path,
                 ],
                 capture_output=True,
                 timeout=30,
@@ -479,10 +477,15 @@ class TestFMod002FfmpegPipeline:
             # Probe output dimensions via ffprobe
             probe = subprocess.run(
                 [
-                    "ffprobe", "-v", "error",
-                    "-select_streams", "v:0",
-                    "-show_entries", "stream=width,height,codec_name",
-                    "-of", "csv=p=0",
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "v:0",
+                    "-show_entries",
+                    "stream=width,height,codec_name",
+                    "-of",
+                    "csv=p=0",
                     row["output_path"],
                 ],
                 capture_output=True,

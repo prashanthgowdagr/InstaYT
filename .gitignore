@@ -180,3 +180,4 @@ pnpm-debug.log*
 .agents/skills/testing-standards/
 .codex/hooks.json
 .codex/.aah-hooks-managed
+*.tsbuildinfo

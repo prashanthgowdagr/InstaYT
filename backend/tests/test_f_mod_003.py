@@ -79,7 +79,9 @@ def _create_ingest_job(status: str = "ready", file_path: str = "/tmp/fake.mp4") 
     return job_id
 
 
-def _create_process_job(ingest_id: str, status: str = "done", output_path: str | None = None) -> str:
+def _create_process_job(
+    ingest_id: str, status: str = "done", output_path: str | None = None
+) -> str:
     """Insert a ProcessJob row into the test DB and return its id."""
     from db.models import ProcessJob
 
@@ -106,11 +108,7 @@ def _count_metadata_drafts(process_id: str) -> int:
 
     engine = create_engine(os.environ["DATABASE_URL"])
     with _Session(engine) as session:
-        return (
-            session.query(MetadataDraft)
-            .filter(MetadataDraft.process_id == process_id)
-            .count()
-        )
+        return session.query(MetadataDraft).filter(MetadataDraft.process_id == process_id).count()
 
 
 def _get_draft(metadata_id: str):  # type: ignore[return]
@@ -164,9 +162,7 @@ def _clear_gemini_key() -> None:
 class TestFMod003GenerateEndpoint:
     """POST /api/metadata/generate contract."""
 
-    def test_f_mod_003_generate_unknown_process_id_returns_404(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_generate_unknown_process_id_returns_404(self, client: TestClient) -> None:
         """Unknown process_id returns HTTP 404."""
         response = client.post(
             "/api/metadata/generate",
@@ -186,9 +182,7 @@ class TestFMod003GenerateEndpoint:
         assert "error" in data
         assert "message" in data
 
-    def test_f_mod_003_generate_valid_process_id_returns_202(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_generate_valid_process_id_returns_202(self, client: TestClient) -> None:
         """Valid process_id for a done process job returns HTTP 202."""
         ingest_id = _create_ingest_job()
         process_id = _create_process_job(ingest_id)
@@ -212,9 +206,7 @@ class TestFMod003GenerateEndpoint:
         assert "metadata_id" in data
         assert len(data["metadata_id"]) > 0
 
-    def test_f_mod_003_generate_returns_generating_status(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_generate_returns_generating_status(self, client: TestClient) -> None:
         """202 response body has status: 'generating' (captured before background task)."""
         ingest_id = _create_ingest_job()
         process_id = _create_process_job(ingest_id)
@@ -226,9 +218,7 @@ class TestFMod003GenerateEndpoint:
         # The response body is set before the background task runs
         assert response.json()["status"] == "generating"
 
-    def test_f_mod_003_generate_with_niche_hint_returns_202(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_generate_with_niche_hint_returns_202(self, client: TestClient) -> None:
         """POST with optional niche_hint still returns 202."""
         ingest_id = _create_ingest_job()
         process_id = _create_process_job(ingest_id)
@@ -246,9 +236,7 @@ class TestFMod003GenerateEndpoint:
 class TestFMod003BackgroundGeneration:
     """Background generation task and Gemini fallback contract."""
 
-    def test_f_mod_003_gemini_key_absent_status_resolves_to_ready(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_gemini_key_absent_status_resolves_to_ready(self, client: TestClient) -> None:
         """When Gemini key is absent, GET resolves to status=ready (no client error)."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -262,9 +250,7 @@ class TestFMod003BackgroundGeneration:
         assert get.status_code == 200
         assert get.json()["status"] == "ready"
 
-    def test_f_mod_003_gemini_key_absent_ai_generated_false(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_gemini_key_absent_ai_generated_false(self, client: TestClient) -> None:
         """When Gemini key is absent, ai_generated is False in the resolved draft."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -276,9 +262,7 @@ class TestFMod003BackgroundGeneration:
         get = client.get(f"/api/metadata/{metadata_id}")
         assert get.json()["ai_generated"] is False
 
-    def test_f_mod_003_gemini_key_absent_text_fields_empty(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_gemini_key_absent_text_fields_empty(self, client: TestClient) -> None:
         """When Gemini key is absent, all text fields are null in the resolved draft."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -310,9 +294,7 @@ class TestFMod003BackgroundGeneration:
         result = generate_metadata(output_path=None, niche_hint=None)
         assert result is None
 
-    def test_f_mod_003_multiple_generates_create_separate_rows(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_multiple_generates_create_separate_rows(self, client: TestClient) -> None:
         """Multiple POST calls for the same process_id create separate metadata_drafts rows."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -343,9 +325,7 @@ class TestFMod003GetMetadata:
         response = client.get(f"/api/metadata/{uuid.uuid4()}")
         assert response.status_code == 404
 
-    def test_f_mod_003_get_unknown_id_error_response_shape(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_get_unknown_id_error_response_shape(self, client: TestClient) -> None:
         """404 body follows ErrorResponse shape {error, message}."""
         response = client.get(f"/api/metadata/{uuid.uuid4()}")
         data = response.json()
@@ -364,9 +344,7 @@ class TestFMod003GetMetadata:
         response = client.get(f"/api/metadata/{metadata_id}")
         assert response.status_code == 200
 
-    def test_f_mod_003_get_response_contains_required_fields(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_get_response_contains_required_fields(self, client: TestClient) -> None:
         """GET response has all MetadataDraftResponse fields."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -379,9 +357,7 @@ class TestFMod003GetMetadata:
         for field in ("id", "process_id", "status", "ai_generated"):
             assert field in data, f"Missing required field: {field}"
 
-    def test_f_mod_003_get_returns_correct_process_id(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_get_returns_correct_process_id(self, client: TestClient) -> None:
         """GET response process_id matches the one used for generation."""
         _clear_gemini_key()
         ingest_id = _create_ingest_job()
@@ -408,9 +384,7 @@ class TestFMod003UpdateMetadata:
         )
         assert response.status_code == 404
 
-    def test_f_mod_003_put_unknown_id_error_response_shape(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_003_put_unknown_id_error_response_shape(self, client: TestClient) -> None:
         """404 body follows ErrorResponse shape {error, message}."""
         response = client.put(
             f"/api/metadata/{uuid.uuid4()}",

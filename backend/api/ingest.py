@@ -13,6 +13,7 @@ Three endpoints (schema: schema/MOD-001-api-schema.yaml):
 Status transitions:
   pending → downloading → validating → ready | error
 """
+
 from __future__ import annotations
 
 import datetime

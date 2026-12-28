@@ -37,8 +37,7 @@ def get_url() -> str:
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError(
-            "DATABASE_URL is not set. "
-            "Run 'cp .env.example .env' and fill in the database URL."
+            "DATABASE_URL is not set. Run 'cp .env.example .env' and fill in the database URL."
         )
     return url
 

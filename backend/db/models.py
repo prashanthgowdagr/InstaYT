@@ -30,9 +30,7 @@ class IngestJob(Base):
         String, nullable=False, default="pending"
     )  # pending|downloading|validating|ready|error
     error_message = Column(String, nullable=True)
-    created_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
 
     process_jobs = relationship("ProcessJob", back_populates="ingest_job")
 
@@ -50,9 +48,7 @@ class ProcessJob(Base):
     thumbnail_path = Column(String, nullable=True)
     status = Column(String, nullable=False, default="pending")  # pending|converting|done|error
     error_message = Column(String, nullable=True)
-    created_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
 
     ingest_job = relationship("IngestJob", back_populates="process_jobs")
     metadata_drafts = relationship("MetadataDraft", back_populates="process_job")
@@ -73,9 +69,7 @@ class MetadataDraft(Base):
     keywords = Column(String, nullable=True)  # comma-separated
     category = Column(String, nullable=True)
     ai_generated = Column(Boolean, nullable=False, default=False)
-    created_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
 
     process_job = relationship("ProcessJob", back_populates="metadata_drafts")
     uploads = relationship("Upload", back_populates="metadata_draft")
@@ -93,12 +87,8 @@ class Upload(Base):
     status = Column(String, nullable=False, default="pending")  # pending|uploading|success|failed
     progress_pct = Column(Integer, nullable=True, default=0)
     error_message = Column(String, nullable=True)
-    created_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
-    updated_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
 
     metadata_draft = relationship("MetadataDraft", back_populates="uploads")
 
@@ -110,9 +100,5 @@ class AppSettings(Base):
 
     key = Column(String, primary_key=True)
     value_encrypted = Column(String, nullable=False)
-    created_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
-    updated_at = Column(
-        DateTime, nullable=False, default=datetime.datetime.utcnow
-    )
+    created_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, nullable=False, default=datetime.datetime.utcnow)
