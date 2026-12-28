@@ -4,6 +4,7 @@ Wraps yt-dlp as a blocking subprocess with a configurable timeout.
 Duration extraction uses ffprobe; returns None gracefully if ffprobe
 is unavailable (duration_s column is nullable).
 """
+
 from __future__ import annotations
 
 import json
@@ -55,9 +56,7 @@ def download_reel(url: str, output_dir: str) -> tuple[str, int | None]:
         raise TimeoutError("Download timed out — check your connection")
 
     if result.returncode != 0:
-        raise RuntimeError(
-            result.stderr.strip() or "yt-dlp failed with non-zero exit code"
-        )
+        raise RuntimeError(result.stderr.strip() or "yt-dlp failed with non-zero exit code")
 
     # Locate the downloaded file
     downloaded = [

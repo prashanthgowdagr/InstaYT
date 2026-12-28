@@ -18,6 +18,7 @@ Two endpoints (schema: schema/MOD-002-api-schema.yaml):
 Status transitions:
   (created as) converting → done | error
 """
+
 from __future__ import annotations
 
 import datetime
@@ -141,9 +142,7 @@ def _bg_run_pipeline(
                 extract_thumbnail(video_path=output_path, thumbnail_path=thumbnail_path)
                 extracted_thumbnail = thumbnail_path
             except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-                logger.warning(
-                    "Thumbnail extraction skipped for %s: %s", process_id, exc
-                )
+                logger.warning("Thumbnail extraction skipped for %s: %s", process_id, exc)
 
             job.status = "done"
             job.output_path = output_path
@@ -158,9 +157,7 @@ def _bg_run_pipeline(
             else:
                 stderr_text = str(exc)
 
-            logger.error(
-                "FFmpeg pipeline failed for process job %s: %s", process_id, stderr_text
-            )
+            logger.error("FFmpeg pipeline failed for process job %s: %s", process_id, stderr_text)
             job.status = "error"
             job.error_message = stderr_text
             db.commit()
@@ -183,8 +180,8 @@ async def start_processing(
     pipeline as a background task.  Returns HTTP 202 immediately.
     """
     # ── 1. Resolve trim params ────────────────────────────────────────────────
-    trim_start: int = (body.trim_start if body and body.trim_start is not None else 0)
-    trim_end: int | None = (body.trim_end if body else None)
+    trim_start: int = body.trim_start if body and body.trim_start is not None else 0
+    trim_end: int | None = body.trim_end if body else None
 
     # ── 2. Validate trim window ───────────────────────────────────────────────
     if trim_end is not None:

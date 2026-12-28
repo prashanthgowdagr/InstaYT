@@ -27,12 +27,12 @@ ERR_CDR_78_EX_CONFIG = "ERR_CDR_78_EX_CONFIG"
 # Variables that MUST be present and non-empty at startup.
 # One entry per line: "NAME",  # purpose — who reads it
 REQUIRED_ENV: tuple[str, ...] = (
-    "DATABASE_URL",          # SQLite connection string for the application database
-    "GOOGLE_CLIENT_ID",      # Google OAuth 2.0 client ID for YouTube authentication
+    "DATABASE_URL",  # SQLite connection string for the application database
+    "GOOGLE_CLIENT_ID",  # Google OAuth 2.0 client ID for YouTube authentication
     "GOOGLE_CLIENT_SECRET",  # Google OAuth 2.0 client secret for YouTube authentication
-    "OAUTH_TOKEN_FILE",      # Filesystem path for encrypted OAuth refresh token
-    "FRONTEND_URL",          # React SPA base URL for OAuth callback redirect
-    "ENCRYPTION_KEY_SALT",   # Salt combined with hardware ID to derive the AES key
+    "OAUTH_TOKEN_FILE",  # Filesystem path for encrypted OAuth refresh token
+    "FRONTEND_URL",  # React SPA base URL for OAuth callback redirect
+    "ENCRYPTION_KEY_SALT",  # Salt combined with hardware ID to derive the AES key
 )
 
 

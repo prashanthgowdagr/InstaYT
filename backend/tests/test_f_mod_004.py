@@ -58,7 +58,9 @@ def _token_file_path() -> Path:
     return Path(os.environ["OAUTH_TOKEN_FILE"])
 
 
-def _write_fake_token(email: str = "test@example.com", refresh_token: str = "fake-refresh-token") -> None:
+def _write_fake_token(
+    email: str = "test@example.com", refresh_token: str = "fake-refresh-token"
+) -> None:
     """Write an encrypted fake token to OAUTH_TOKEN_FILE for tests that require connected state."""
     from services import encryption_service
 
@@ -99,7 +101,9 @@ def _create_ingest_job(status: str = "ready") -> str:
     return job_id
 
 
-def _create_process_job(ingest_id: str, status: str = "done", output_path: str = "/tmp/fake_processed.mp4") -> str:
+def _create_process_job(
+    ingest_id: str, status: str = "done", output_path: str = "/tmp/fake_processed.mp4"
+) -> str:
     from db.models import ProcessJob
 
     job_id = str(uuid.uuid4())
@@ -148,11 +152,7 @@ def _count_uploads(metadata_id: str) -> int:
 
     engine = create_engine(os.environ["DATABASE_URL"])
     with _Session(engine) as session:
-        return (
-            session.query(Upload)
-            .filter(Upload.metadata_id == metadata_id)
-            .count()
-        )
+        return session.query(Upload).filter(Upload.metadata_id == metadata_id).count()
 
 
 def _get_upload(upload_id: str):
@@ -213,7 +213,9 @@ class TestFMod004InitiateOAuth:
         assert isinstance(data["redirect_url"], str)
         assert len(data["redirect_url"]) > 0
 
-    def test_f_mod_004_initiate_oauth_redirect_url_starts_with_google(self, client: TestClient) -> None:
+    def test_f_mod_004_initiate_oauth_redirect_url_starts_with_google(
+        self, client: TestClient
+    ) -> None:
         """redirect_url begins with Google's OAuth endpoint."""
         response = client.get("/api/auth/youtube")
         url = response.json()["redirect_url"]
@@ -247,7 +249,9 @@ class TestFMod004OAuthCallback:
 class TestFMod004OAuthStatus:
     """GET /api/auth/youtube/status contract."""
 
-    def test_f_mod_004_status_no_token_file_returns_connected_false(self, client: TestClient) -> None:
+    def test_f_mod_004_status_no_token_file_returns_connected_false(
+        self, client: TestClient
+    ) -> None:
         """No token file → response has connected=false."""
         _delete_token_file()
         response = client.get("/api/auth/youtube/status")
@@ -260,7 +264,9 @@ class TestFMod004OAuthStatus:
         data = client.get("/api/auth/youtube/status").json()
         assert "connected" in data
 
-    def test_f_mod_004_status_with_token_file_returns_connected_true(self, client: TestClient) -> None:
+    def test_f_mod_004_status_with_token_file_returns_connected_true(
+        self, client: TestClient
+    ) -> None:
         """Encrypted token file present → connected=true."""
         _write_fake_token(email="user@example.com")
         try:
@@ -294,7 +300,9 @@ class TestFMod004Disconnect:
         assert response.status_code == 200
         assert response.json()["connected"] is False
 
-    def test_f_mod_004_disconnect_with_file_returns_connected_false(self, client: TestClient) -> None:
+    def test_f_mod_004_disconnect_with_file_returns_connected_false(
+        self, client: TestClient
+    ) -> None:
         """DELETE with token file present returns {connected: false}."""
         _write_fake_token()
         response = client.delete("/api/auth/youtube")

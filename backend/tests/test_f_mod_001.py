@@ -13,6 +13,7 @@ Covers behavioral expectations from the feature spec:
 Naming convention: test_f_mod_001_<short_description> so that
 ``pytest -k f_mod_001`` selects exactly this feature's tests.
 """
+
 from __future__ import annotations
 
 import os
@@ -30,10 +31,10 @@ PROJECT_ROOT = BACKEND_DIR.parent
 # filetype Mp4 matcher: buf[4:8] == b'ftyp' AND buf[8:12] in (..., b'isom', ...)
 MINIMAL_MP4_BYTES = (
     b"\x00\x00\x00\x18"  # box size: 24 bytes (big-endian uint32)
-    b"ftyp"              # box type at offset 4 → triggers filetype Mp4 match
-    b"isom"              # major brand at offset 8 → in Mp4 matcher's list
+    b"ftyp"  # box type at offset 4 → triggers filetype Mp4 match
+    b"isom"  # major brand at offset 8 → in Mp4 matcher's list
     b"\x00\x00\x02\x00"  # minor version
-    b"isomiso2"          # compatible brands
+    b"isomiso2"  # compatible brands
 )
 
 # Bytes that filetype identifies as image/png (not video)
@@ -96,9 +97,7 @@ class TestFMod001StatusEndpoint:
         assert "status" in data
         assert "source_type" in data
 
-    def test_f_mod_001_status_error_response_has_required_fields(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_status_error_response_has_required_fields(self, client: TestClient) -> None:
         """404 response for unknown job has both 'error' and 'message' fields."""
         response = client.get("/api/ingest/nonexistent-uuid-f-mod-001/status")
         assert response.status_code == 404
@@ -114,9 +113,7 @@ class TestFMod001StatusEndpoint:
 class TestFMod001UrlIngest:
     """POST /api/ingest/url contract."""
 
-    def test_f_mod_001_url_non_instagram_domain_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_non_instagram_domain_returns_422(self, client: TestClient) -> None:
         """Non-instagram.com domain returns HTTP 422 with a descriptive error message."""
         response = client.post(
             "/api/ingest/url",
@@ -127,9 +124,7 @@ class TestFMod001UrlIngest:
         assert "message" in data
         assert "instagram.com" in data["message"].lower() or "instagram" in data["message"]
 
-    def test_f_mod_001_url_non_instagram_error_message_content(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_non_instagram_error_message_content(self, client: TestClient) -> None:
         """Error message is exactly 'URL must be a public instagram.com Reel'."""
         response = client.post(
             "/api/ingest/url",
@@ -139,9 +134,7 @@ class TestFMod001UrlIngest:
         data = response.json()
         assert data["message"] == "URL must be a public instagram.com Reel"
 
-    def test_f_mod_001_url_valid_instagram_returns_202(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_valid_instagram_returns_202(self, client: TestClient) -> None:
         """Valid instagram.com URL returns HTTP 202 with {id, status: 'pending'}."""
         response = client.post(
             "/api/ingest/url",
@@ -152,9 +145,7 @@ class TestFMod001UrlIngest:
         assert "id" in data
         assert len(data["id"]) > 0
 
-    def test_f_mod_001_url_valid_instagram_initial_status_pending(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_valid_instagram_initial_status_pending(self, client: TestClient) -> None:
         """The immediate 202 response contains status='pending' (job just created)."""
         response = client.post(
             "/api/ingest/url",
@@ -165,9 +156,7 @@ class TestFMod001UrlIngest:
         # The API response body is serialized with status=pending at creation time
         assert data["status"] == "pending"
 
-    def test_f_mod_001_url_ytdlp_failure_sets_error_status(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_ytdlp_failure_sets_error_status(self, client: TestClient) -> None:
         """When yt-dlp subprocess fails (any error), job status transitions to 'error'.
 
         This test is reliable in both environments:
@@ -189,9 +178,7 @@ class TestFMod001UrlIngest:
         assert data["error_message"] is not None
         assert len(data["error_message"]) > 0
 
-    def test_f_mod_001_url_non_http_scheme_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_url_non_http_scheme_returns_422(self, client: TestClient) -> None:
         """URL with non-http scheme is rejected."""
         response = client.post(
             "/api/ingest/url",
@@ -220,9 +207,7 @@ class TestFMod001UrlIngest:
 class TestFMod001UploadIngest:
     """POST /api/ingest/upload contract."""
 
-    def test_f_mod_001_upload_valid_video_returns_202(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_valid_video_returns_202(self, client: TestClient) -> None:
         """Valid MP4 upload (≤500MB) returns HTTP 202 with IngestJobResponse."""
         response = client.post(
             "/api/ingest/upload",
@@ -233,9 +218,7 @@ class TestFMod001UploadIngest:
         assert "id" in data
         assert "status" in data
 
-    def test_f_mod_001_upload_valid_returns_job_id(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_valid_returns_job_id(self, client: TestClient) -> None:
         """202 response contains a non-empty job id string."""
         response = client.post(
             "/api/ingest/upload",
@@ -246,9 +229,7 @@ class TestFMod001UploadIngest:
         assert isinstance(data["id"], str)
         assert len(data["id"]) > 0
 
-    def test_f_mod_001_upload_oversized_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_oversized_returns_422(self, client: TestClient) -> None:
         """File exceeding 500MB returns HTTP 422 with message 'File exceeds 500MB limit'."""
         # Simulate size > 500MB by using a 500MB+1B fake payload.
         # We send real bytes to avoid short-circuit in reading.
@@ -277,9 +258,7 @@ class TestFMod001UploadIngest:
         data = response.json()
         assert data["message"] == "File exceeds 500MB limit"
 
-    def test_f_mod_001_upload_non_video_mime_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_non_video_mime_returns_422(self, client: TestClient) -> None:
         """File with non-video MIME type returns HTTP 422 with correct message."""
         response = client.post(
             "/api/ingest/upload",
@@ -289,9 +268,7 @@ class TestFMod001UploadIngest:
         data = response.json()
         assert data["message"] == "Downloaded file is not a supported video format"
 
-    def test_f_mod_001_upload_unknown_type_returns_422(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_unknown_type_returns_422(self, client: TestClient) -> None:
         """File with unrecognized bytes (not a known type) returns HTTP 422."""
         response = client.post(
             "/api/ingest/upload",
@@ -299,9 +276,7 @@ class TestFMod001UploadIngest:
         )
         assert response.status_code == 422
 
-    def test_f_mod_001_upload_job_source_type_is_file(
-        self, client: TestClient
-    ) -> None:
+    def test_f_mod_001_upload_job_source_type_is_file(self, client: TestClient) -> None:
         """Upload job has source_type='file' in status response."""
         response = client.post(
             "/api/ingest/upload",

@@ -23,6 +23,7 @@ Background generation:
 
 See architecture-overview.md §5 and data-model.md §2 MOD-003.
 """
+
 from __future__ import annotations
 
 import datetime
