@@ -1,9 +1,11 @@
 services:
   # ── Backend: FastAPI + SQLAlchemy + Alembic ───────────────────────────────
   backend:
-    build:
-      context: .
-      dockerfile: backend/Dockerfile
+    # Published by CI to Docker Hub after passing the Trivy scan.
+    # DOCKERHUB_USERNAME is required (set it in .env); IMAGE_TAG defaults to latest.
+    # To build from source instead, see docker-compose.build.yml.
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME in .env (see .env.example)}/instayt-backend:${IMAGE_TAG:-latest}
+    pull_policy: always
     ports:
       - "8000:8000"
     env_file:
@@ -29,9 +31,8 @@ services:
   # developer tool. nginx listens on 8080 inside the container.
   # For hot-reload development run `npm run dev` in frontend/ instead.
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME in .env (see .env.example)}/instayt-frontend:${IMAGE_TAG:-latest}
+    pull_policy: always
     ports:
       - "5173:8080"
     depends_on:

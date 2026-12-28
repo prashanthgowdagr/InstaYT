@@ -1,0 +1,22 @@
+# Build the images from source instead of pulling the published ones.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
+#
+# Images are tagged locally (instayt-*:local) and nothing is pulled. Compose still
+# evaluates docker-compose.yml first, so DOCKERHUB_USERNAME must be set to some
+# value (anything works, e.g. DOCKERHUB_USERNAME=local) if it is not in .env.
+
+services:
+  backend:
+    image: instayt-backend:local
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+  frontend:
+    image: instayt-frontend:local
+    pull_policy: build
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
