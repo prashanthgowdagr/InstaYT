@@ -214,6 +214,7 @@ Copy `.env.example` to `.env` and fill in these values:
 | `GOOGLE_CLIENT_SECRET` | OAuth 2.0 client secret | `GOCSPX-...` |
 | `OAUTH_TOKEN_FILE` | Path inside the container where the OAuth token is stored | `/data/oauth_token.json` |
 | `DOCKERHUB_USERNAME` | Docker Hub account the images are pulled from (Docker Compose only) | `your-dockerhub-username` |
+| `GEMINI_MODEL` | *(optional)* Pin a specific Gemini model; by default the newest stable Flash model available to your key is used | `gemini-2.5-flash` |
 | `IMAGE_TAG` | *(optional)* Image version to pull; defaults to `latest` | `sha-4e1b860` |
 
 **Building from source instead of pulling:** run

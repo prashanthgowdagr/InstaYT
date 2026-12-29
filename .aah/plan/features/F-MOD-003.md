@@ -83,6 +83,7 @@ consumes:
 
 ## Required Env Variables
 - DATABASE_URL — SQLite connection string used by SQLAlchemy to read process_jobs and write metadata_drafts
+- GEMINI_MODEL — (optional, not required at startup) pins the Gemini model; when unset the model is discovered from the API and the newest stable Flash model is used
 
 ## Lint Config
 

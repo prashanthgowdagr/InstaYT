@@ -477,3 +477,73 @@ class TestFMod003UpdateMetadata:
         # The id matches what was used in the URL
         assert data["id"] == metadata_id
         assert data["process_id"] == process_id
+
+
+# ── Gemini model selection (pure function, no network) ────────────────────────
+
+
+class TestFMod003GeminiModelRanking:
+    """rank_models() picks the newest stable Flash model from the API's model list."""
+
+    def test_f_mod_003_rank_models_prefers_newest_stable_flash(self) -> None:
+        """Highest-version stable flash model comes first; numeric, not lexical, order."""
+        from services.gemini_service import rank_models
+
+        ranked = rank_models(
+            ["models/gemini-2.5-flash", "models/gemini-10.1-flash", "models/gemini-3.5-flash"]
+        )
+        assert ranked == ["gemini-10.1-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+
+    def test_f_mod_003_rank_models_ignores_non_stable_and_non_flash(self) -> None:
+        """Preview, image, tts, pro and embedding models are never selected."""
+        from services.gemini_service import rank_models
+
+        ranked = rank_models(
+            [
+                "models/gemini-3.5-flash-preview-05-20",
+                "models/gemini-3.5-flash-image",
+                "models/gemini-2.5-flash-preview-tts",
+                "models/gemini-2.5-pro",
+                "models/text-embedding-004",
+                "models/gemini-2.5-flash",
+            ]
+        )
+        assert ranked == ["gemini-2.5-flash"]
+
+    def test_f_mod_003_rank_models_alias_and_lite_come_after_stable_flash(self) -> None:
+        """Order: stable flash, then gemini-flash-latest alias, then flash-lite."""
+        from services.gemini_service import rank_models
+
+        ranked = rank_models(
+            [
+                "gemini-3.5-flash-lite",
+                "gemini-flash-latest",
+                "gemini-2.5-flash",
+                "gemini-2.5-flash-lite",
+            ]
+        )
+        assert ranked == [
+            "gemini-2.5-flash",
+            "gemini-flash-latest",
+            "gemini-3.5-flash-lite",
+            "gemini-2.5-flash-lite",
+        ]
+
+    def test_f_mod_003_rank_models_empty_when_nothing_usable(self) -> None:
+        """No matching models yields an empty list (caller falls back to an empty draft)."""
+        from services.gemini_service import rank_models
+
+        assert rank_models(["models/gemini-2.5-pro", "models/embedding-001"]) == []
+        assert rank_models([]) == []
+
+    def test_f_mod_003_gemini_model_env_override_is_used_verbatim(self) -> None:
+        """GEMINI_MODEL bypasses discovery entirely (no API call needed)."""
+        import os
+
+        from services.gemini_service import _candidate_models
+
+        os.environ["GEMINI_MODEL"] = "models/my-custom-model"
+        try:
+            assert _candidate_models(genai=object()) == ["my-custom-model"]
+        finally:
+            del os.environ["GEMINI_MODEL"]

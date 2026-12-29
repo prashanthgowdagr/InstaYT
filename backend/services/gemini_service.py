@@ -16,10 +16,109 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+import time
 
 logger = logging.getLogger(__name__)
 
 _GEMINI_KEY_SETTING = "gemini_api_key"
+
+# ── Model selection ───────────────────────────────────────────────────────────
+# Google retires Gemini models regularly (gemini-1.5-flash was shut down in
+# Sept 2025), so the model is NOT hard-coded. Order of precedence:
+#   1. GEMINI_MODEL env var (optional explicit override)
+#   2. The newest stable "flash" model that this API key can use, discovered via
+#      the API's model list, falling back to the next candidate if one fails.
+_MODEL_CACHE_TTL_S = 3600
+_MAX_MODEL_ATTEMPTS = 3
+_STABLE_FLASH = re.compile(r"^gemini-(\d+(?:\.\d+)*)-flash(?:-\d{3})?$")
+_STABLE_FLASH_LITE = re.compile(r"^gemini-(\d+(?:\.\d+)*)-flash-lite(?:-\d{3})?$")
+_FLASH_ALIAS = "gemini-flash-latest"
+
+_model_cache: tuple[float, list[str]] | None = None
+
+
+def rank_models(available: list[str]) -> list[str]:
+    """Order model names by preference: newest stable Flash first.
+
+    ``available`` are model names as returned by the API (with or without the
+    ``models/`` prefix). Preview/experimental/image/audio variants never match
+    the stable patterns and are ignored. Preference order:
+
+      1. stable ``gemini-<version>-flash`` models, highest version first
+      2. the ``gemini-flash-latest`` alias
+      3. stable ``gemini-<version>-flash-lite`` models, highest version first
+    """
+
+    def version_key(name: str, pattern: re.Pattern[str]) -> tuple[int, ...]:
+        match = pattern.match(name)
+        return tuple(int(part) for part in match.group(1).split(".")) if match else ()
+
+    names = list(dict.fromkeys(n.removeprefix("models/") for n in available))
+    flash = sorted(
+        (n for n in names if _STABLE_FLASH.match(n)),
+        key=lambda n: version_key(n, _STABLE_FLASH),
+        reverse=True,
+    )
+    alias = [_FLASH_ALIAS] if _FLASH_ALIAS in names else []
+    lite = sorted(
+        (n for n in names if _STABLE_FLASH_LITE.match(n)),
+        key=lambda n: version_key(n, _STABLE_FLASH_LITE),
+        reverse=True,
+    )
+    return [*flash, *alias, *lite]
+
+
+def _candidate_models(genai: object) -> list[str]:
+    """Models to try, best first. Honours GEMINI_MODEL; caches discovery for 1 hour."""
+    global _model_cache
+
+    override = (os.environ.get("GEMINI_MODEL") or "").strip()
+    if override:
+        return [override.removeprefix("models/")]
+
+    now = time.monotonic()
+    if _model_cache is not None and now - _model_cache[0] < _MODEL_CACHE_TTL_S:
+        return _model_cache[1]
+
+    names = [
+        m.name
+        for m in genai.list_models()  # type: ignore[attr-defined]
+        if "generateContent" in getattr(m, "supported_generation_methods", [])
+    ]
+    ranked = rank_models(names)
+    logger.info("Gemini models available to this key (ranked): %s", ranked[:5])
+    if ranked:
+        _model_cache = (now, ranked)
+    return ranked
+
+
+def _generate_with_fallback(genai: object, contents: list[object]) -> object | None:
+    """Call generate_content on the best available model, trying the next on failure."""
+    global _model_cache
+
+    candidates = _candidate_models(genai)
+    if not candidates:
+        logger.warning(
+            "No usable Gemini model found for this API key. Set GEMINI_MODEL to a model "
+            "name from https://ai.google.dev/gemini-api/docs/models"
+        )
+        return None
+
+    last_exc: Exception | None = None
+    for name in candidates[:_MAX_MODEL_ATTEMPTS]:
+        try:
+            model = genai.GenerativeModel(name)  # type: ignore[attr-defined]
+            response = model.generate_content(contents)
+            logger.info("Gemini metadata generated with model %s", name)
+            return response
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            logger.warning("Gemini model %s failed: %s", name, exc)
+
+    _model_cache = None  # force re-discovery next time
+    logger.warning("All Gemini model attempts failed; last error: %s", last_exc)
+    return None
 
 
 def _get_gemini_key() -> str | None:
@@ -52,7 +151,7 @@ def generate_metadata(output_path: str | None, niche_hint: str | None) -> dict |
 
     Extracts a thumbnail frame from the processed video at ``output_path``
     (if available), then submits the frame and optional ``niche_hint`` to
-    the Gemini 1.5 Flash model.
+    a current Gemini Flash model (see ``rank_models``).
 
     Returns a ``dict`` with keys ``niche``, ``title``, ``description``,
     ``hashtags``, ``keywords``, ``category`` on success, or ``None`` on any
@@ -86,8 +185,9 @@ def generate_metadata(output_path: str | None, niche_hint: str | None) -> dict |
         if output_path and os.path.isfile(output_path):
             image_parts = _extract_frame(output_path)
 
-        model = genai.GenerativeModel("gemini-1.5-flash")
-        response = model.generate_content([prompt, *image_parts])
+        response = _generate_with_fallback(genai, [prompt, *image_parts])
+        if response is None:
+            return None
 
         text = response.text.strip()
         # Strip markdown code fences if present
