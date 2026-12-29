@@ -7,7 +7,7 @@ Two endpoints (schema: schema/MOD-006-api-schema.yaml):
                                       or {"gemini_key_set": true, "gemini_key_masked": "...XXXX"}
                                       (last 4 chars of plaintext) when present.
                                       Raw ciphertext is never returned.
-  PUT  /api/settings/gemini-key     — validates key starts with "AIzaSy" (422 otherwise),
+  PUT  /api/settings/gemini-key     — validates key shape (no prefix enforced; 422 otherwise),
                                       encrypts via encryption_service.encrypt(), and UPSERTs
                                       the app_settings row for key='gemini_api_key'.
                                       Returns SettingsResponse on success.
@@ -34,7 +34,10 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/settings", tags=["settings"])
 
 _GEMINI_KEY_SETTING = "gemini_api_key"
-_GEMINI_KEY_PREFIX = "AIzaSy"
+# Google issues API keys in more than one format (e.g. "AIzaSy…" and newer
+# "AQ.…" keys), so only sanity-check the shape; Google itself validates the key.
+_GEMINI_KEY_MIN_LEN = 8
+_GEMINI_KEY_MAX_LEN = 512
 
 
 # ── Pydantic schemas (mirrors schema/MOD-006-api-schema.yaml) ─────────────────
@@ -99,21 +102,25 @@ async def save_gemini_key(
 ) -> JSONResponse:
     """Validate, encrypt, and upsert the Gemini API key.
 
-    The submitted key must begin with ``AIzaSy``; otherwise HTTP 422 is returned
-    with ``ErrorResponse`` containing ``"API key must start with AIzaSy"``.
+    Surrounding whitespace is trimmed. The key is rejected with HTTP 422
+    (``INVALID_GEMINI_KEY``) only if it is empty/too short, too long, or contains
+    whitespace. No prefix is enforced because Google issues keys in several formats.
 
     On success, the ``app_settings`` row for ``key='gemini_api_key'`` is upserted
     (INSERT on first call, UPDATE on subsequent calls — no duplicate rows) and
     ``SettingsResponse`` is returned with ``gemini_key_set: true`` and the correct
     masked suffix.
     """
-    if not body.key.startswith(_GEMINI_KEY_PREFIX):
+    key = body.key.strip()
+    if not (_GEMINI_KEY_MIN_LEN <= len(key) <= _GEMINI_KEY_MAX_LEN) or any(
+        ch.isspace() for ch in key
+    ):
         return _error_response(
             "INVALID_GEMINI_KEY",
-            "API key must start with AIzaSy",
+            "API key looks invalid: it must be a single token without spaces",
         )
 
-    ciphertext = encryption_service.encrypt(body.key)
+    ciphertext = encryption_service.encrypt(key)
     now = datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
 
     row: AppSettings | None = db.get(AppSettings, _GEMINI_KEY_SETTING)
@@ -133,5 +140,5 @@ async def save_gemini_key(
 
     return JSONResponse(
         status_code=200,
-        content={"gemini_key_set": True, "gemini_key_masked": _mask_key(body.key)},
+        content={"gemini_key_set": True, "gemini_key_masked": _mask_key(key)},
     )

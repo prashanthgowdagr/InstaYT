@@ -258,7 +258,7 @@ Poll `GET /api/metadata/{metadata_id}` — when `status=ready` the full metadata
 
 | Field | Type | Required | Validation |
 |-------|------|----------|------------|
-| `key` | string | yes | Must start with `AIzaSy`. Encrypted before storage. |
+| `key` | string | yes | Any Google key format (e.g. `AIzaSy…`, `AQ.…`); no spaces, 8–512 chars. Encrypted before storage. |
 
 **Response (200)** — SettingsResponse
 
