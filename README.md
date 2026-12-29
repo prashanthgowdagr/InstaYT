@@ -233,7 +233,7 @@ InstaYT uses OAuth 2.0 to upload to YouTube on your behalf. One-time setup:
 3. Enable the **YouTube Data API v3**: APIs & Services → Library → search "YouTube Data API v3" → Enable
 4. Create OAuth credentials: APIs & Services → Credentials → Create Credentials → OAuth client ID
    - Application type: **Web application**
-   - Authorised redirect URIs: `http://localhost:8000/api/auth/callback`
+   - Authorised redirect URIs: `http://localhost:8000/api/auth/youtube/callback`
 5. Copy the **Client ID** and **Client Secret** into your `.env`
 6. On first use, click "Connect YouTube" in the app — a browser window opens for consent. The refresh token is encrypted and stored locally.
 
