@@ -6,7 +6,8 @@ Covers behavioral expectations from the feature spec:
   - gemini_key_masked format is "...XXXX" where XXXX is the last 4 chars of plaintext
   - Raw ciphertext is never returned
   - PUT /api/settings/gemini-key with valid AIzaSy key → 200 SettingsResponse
-  - PUT /api/settings/gemini-key with invalid key → 422 with "API key must start with AIzaSy"
+  - PUT /api/settings/gemini-key accepts any Google key format (AIzaSy…, AQ.…)
+  - PUT /api/settings/gemini-key rejects malformed keys (empty, spaces, too short/long) → 422
   - Invalid key does not write to app_settings
   - Saving a key twice UPSERTs (no duplicate rows)
   - Updating key updates masked suffix in GET response
@@ -161,27 +162,38 @@ class TestFMod006PutGeminiKey:
         data = response.json()
         assert data["gemini_key_masked"] == "...0002"
 
-    def test_f_mod_006_put_invalid_key_no_aizasy_prefix_returns_422(
-        self, client: TestClient
-    ) -> None:
-        """PUT with a key that doesn't start with 'AIzaSy' returns HTTP 422."""
-        response = client.put("/api/settings/gemini-key", json={"key": "badkey1234567890"})
-        assert response.status_code == 422
+    def test_f_mod_006_put_accepts_new_aq_format_key(self, client: TestClient) -> None:
+        """Keys in Google's newer 'AQ.' format are accepted (no prefix enforced)."""
+        response = client.put(
+            "/api/settings/gemini-key", json={"key": "AQ.Ab8RN6Jexample-key_0000WXYZ"}
+        )
+        assert response.status_code == 200
+        assert response.json()["gemini_key_masked"] == "...WXYZ"
 
-    def test_f_mod_006_put_invalid_key_error_message_contains_aizasy(
-        self, client: TestClient
-    ) -> None:
-        """422 response message is 'API key must start with AIzaSy'."""
-        response = client.put("/api/settings/gemini-key", json={"key": "invalidKey"})
+    def test_f_mod_006_put_trims_surrounding_whitespace(self, client: TestClient) -> None:
+        """A pasted key with trailing newline/spaces is trimmed before storing."""
+        response = client.put("/api/settings/gemini-key", json={"key": "  AQ.TrimMe00001234\n"})
+        assert response.status_code == 200
+        assert response.json()["gemini_key_masked"] == "...1234"
+
+    def test_f_mod_006_put_malformed_key_returns_422(self, client: TestClient) -> None:
+        """Empty, whitespace-only, too short, or space-containing keys return HTTP 422."""
+        for bad in ("", "   ", "short", "has a space inside 1234567890"):
+            response = client.put("/api/settings/gemini-key", json={"key": bad})
+            assert response.status_code == 422, f"{bad!r} should be rejected"
+            data = response.json()
+            assert data["error"] == "INVALID_GEMINI_KEY"
+            assert "message" in data
+
+    def test_f_mod_006_put_overlong_key_returns_422(self, client: TestClient) -> None:
+        """A key longer than 512 characters is rejected."""
+        response = client.put("/api/settings/gemini-key", json={"key": "A" * 513})
         assert response.status_code == 422
-        data = response.json()
-        assert "message" in data
-        assert "API key must start with AIzaSy" in data["message"]
 
     def test_f_mod_006_put_invalid_key_no_write_to_db(self, client: TestClient) -> None:
-        """Invalid key does not write to app_settings (no row created)."""
+        """A rejected key does not write to app_settings (no row created)."""
         _clear_gemini_key()
-        client.put("/api/settings/gemini-key", json={"key": "notAIzaSyPrefix"})
+        client.put("/api/settings/gemini-key", json={"key": "has a space inside 1234567890"})
         assert _count_gemini_rows() == 0
 
     def test_f_mod_006_put_upserts_no_duplicate_rows(self, client: TestClient) -> None:

@@ -53,7 +53,7 @@ components:
       properties:
         key:
           type: string
-          description: "Plaintext Gemini API key (must start with AIzaSy). Encrypted before storage — never persisted in plaintext."
+          description: "Plaintext Gemini API key (any Google key format, e.g. AIzaSy… or AQ.…; whitespace-free, 8-512 chars). Encrypted before storage — never persisted in plaintext."
 
     SettingsResponse:
       type: object

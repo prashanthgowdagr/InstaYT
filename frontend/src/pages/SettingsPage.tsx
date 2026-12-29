@@ -257,7 +257,7 @@ function GeminiKeyCard() {
             <input
               type={inputType}
               aria-label="Gemini API key"
-              placeholder={isSet ? "" : "AIzaSy…"}
+              placeholder={isSet ? "" : "Paste your Gemini API key"}
               value={inputDisplayValue}
               onChange={(e) => handleInputChange(e.target.value)}
               disabled={isSaving}

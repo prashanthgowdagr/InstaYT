@@ -436,7 +436,7 @@ The user navigates to Settings, pastes their Gemini API key, and clicks Save. Th
 |------|-------|--------|-------|--------|
 | 1 | UI | Load settings page | — | SettingsResponse (gemini_key_set, masked key) |
 | 2 | UI | User pastes Gemini key, clicks Save | plaintext key | — |
-| 3 | API | Validate key format (starts with AIzaSy) | key | Validation pass/fail |
+| 3 | API | Validate key shape (no spaces, 8–512 chars) | key | Validation pass/fail |
 | 4 | API | Encrypt key with machine-derived AES key | plaintext key | ciphertext |
 | 5 | DB | UPSERT app_settings (key='gemini_api_key', value_encrypted) | ciphertext | — |
 | 6 | API | Return SettingsResponse (gemini_key_set=true, masked key) | — | Response |
@@ -445,7 +445,7 @@ The user navigates to Settings, pastes their Gemini API key, and clicks Save. Th
 
 | Scenario | Recovery | User Feedback |
 |----------|----------|---------------|
-| Invalid key format | 422 | "API key must start with AIzaSy" |
+| Invalid key format | 422 | "API key looks invalid: it must be a single token without spaces" |
 | Encryption failure | 500 | "Failed to save key — please retry" |
 
 ---
